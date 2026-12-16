@@ -44,6 +44,9 @@ export interface SubProject {
     start?: Month;
     /** Omit for ongoing work. Only shown when start is set. */
     end?: Month;
+    /** Tags beside the kind of work, as on the engagement cards. */
+    lead?: "lead" | "co-lead";
+    highVelocity?: boolean;
     /** A blog post about it, by its path under /blog. */
     post?: string;
     highlights: string[];
@@ -97,6 +100,8 @@ export const engagements: Engagement[] = [
                 name: "Grant data ingestion application",
                 kind: "Software, AI, and architecture",
                 start: "2026-05",
+                lead: "lead",
+                highVelocity: true,
                 highlights: [
                     "Led client discovery with nonprofit stakeholders, translating operational pain points into requirements and prototypes that defined the application's scope.",
                     "Led roadmap, architecture, client delivery, and full-stack development as the sole active developer for an AI ingestion application in early internal rollout.",
@@ -111,6 +116,8 @@ export const engagements: Engagement[] = [
                 kind: "Software engineering",
                 start: "2025-03",
                 end: "2025-08",
+                lead: "lead",
+                highVelocity: true,
                 highlights: [
                     "Built an internal search platform across 250k keywords and 80k grants using NLP extraction, relevance scoring, and custom indexing.",
                     "Deployed the search platform's React frontend and backend API as Docker microservices on separate compute nodes.",
