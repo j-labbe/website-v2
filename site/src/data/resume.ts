@@ -19,6 +19,8 @@ export interface Engagement {
     start?: Month;
     /** Omit for ongoing work. */
     end?: Month;
+    /** A short red tag beside the sector, with a flame, for standout pace. */
+    highVelocity?: boolean;
     stack: string[];
     highlights: string[];
 }
@@ -91,6 +93,7 @@ export const engagements: Engagement[] = [
         sector: "Pharmaceutical",
         start: "2026-01",
         end: "2026-04",
+        highVelocity: true,
         stack: ["AWS EC2", "Redis", "Docker", "Load testing"],
         highlights: [
             "Led end-to-end design, load testing, releases, and support for a PDF API service on a constrained t2.micro EC2 instance, sized for client-estimated peaks near 800 concurrent users.",
