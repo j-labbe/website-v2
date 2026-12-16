@@ -9,7 +9,7 @@
     <array>
         <string>/bin/zsh</string>
         <string>-lc</string>
-        <string>cd "$HOME/.local/share/jacklabbe-ai-activity" &amp;&amp; git pull -q --ff-only &amp;&amp; pnpm install --frozen-lockfile --silent &amp;&amp; pnpm --filter @jacklabbe/pipeline ai-activity --upload</string>
+        <string>export PATH="$HOME/Library/pnpm:/opt/homebrew/bin:$PATH"; cd "$HOME/.local/share/jacklabbe-ai-activity" &amp;&amp; git pull -q --ff-only &amp;&amp; pnpm install --frozen-lockfile --silent &amp;&amp; pnpm --filter @jacklabbe/pipeline ai-activity --upload</string>
     </array>
     <!-- 00:30 local time, after the day ends and before the site's 06:30 UTC deploy. A missed run happens on wake. -->
     <key>StartCalendarInterval</key>

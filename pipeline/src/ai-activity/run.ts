@@ -12,9 +12,8 @@ import { execFileSync } from "node:child_process";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
-import { percentileScores, type AiActivityFile } from "@jacklabbe/shared";
+import { activityWindow, percentileScores, type AiActivityFile } from "@jacklabbe/shared";
 
-const DAYS = 365;
 const TIME_ZONE = process.env.ACTIVITY_TIME_ZONE ?? "America/New_York";
 const OUTPUT = resolve(import.meta.dirname, "../../output/ai-activity.json");
 const BUCKET_OBJECT = "jacklabbe-data/ai-activity.json";
@@ -35,7 +34,7 @@ function clickhouseUrl(): string {
  * Active 15-minute periods per local day. Counting periods with any request, rather than requests or tokens, measures
  * time spent working and isn't inflated when several capture sources record the same request.
  */
-async function activePeriodsPerDay(): Promise<Map<string, number>> {
+async function activePeriodsPerDay(start: string, end: string): Promise<Map<string, number>> {
     const passwordFile = home(process.env.PROX_CAPTURE_CLICKHOUSE_PASSWORD_FILE ?? "~/.prox-clickhouse-password");
     const url = new URL(clickhouseUrl());
     url.searchParams.set("database", process.env.PROX_CAPTURE_CLICKHOUSE_DATABASE ?? "prox");
@@ -43,7 +42,8 @@ async function activePeriodsPerDay(): Promise<Map<string, number>> {
     url.searchParams.set("max_execution_time", "120");
     url.searchParams.set("max_memory_usage", String(500 * 1024 * 1024));
     url.searchParams.set("param_tz", TIME_ZONE);
-    url.searchParams.set("param_days", String(DAYS));
+    url.searchParams.set("param_start", start);
+    url.searchParams.set("param_end", end);
 
     const response = await fetch(url, {
         method: "POST",
@@ -53,7 +53,8 @@ async function activePeriodsPerDay(): Promise<Map<string, number>> {
         },
         body: `SELECT toString(toDate(ts, {tz:String})) AS day, uniqExact(toStartOfFifteenMinutes(ts)) AS periods
                FROM usage
-               WHERE ts >= now() - INTERVAL {days:UInt32} DAY
+               WHERE ts >= toDateTime({start:Date}, {tz:String}) - INTERVAL 1 DAY
+                 AND toDate(ts, {tz:String}) BETWEEN {start:Date} AND {end:Date}
                GROUP BY day
                FORMAT JSONEachRow`,
         signal: AbortSignal.timeout(150_000),
@@ -69,21 +70,18 @@ async function activePeriodsPerDay(): Promise<Map<string, number>> {
     return counts;
 }
 
-/** "YYYY-MM-DD" for a moment, in the activity time zone. */
-function localDay(date: Date): string {
-    return new Intl.DateTimeFormat("en-CA", { timeZone: TIME_ZONE }).format(date);
-}
-
 async function main() {
-    const counts = await activePeriodsPerDay();
+    const { start, end } = activityWindow(TIME_ZONE);
+    const counts = await activePeriodsPerDay(start, end);
+    // An empty answer means something is wrong upstream; keep the last good file rather than publish nothing.
+    if (counts.size === 0) throw new Error(`No AI activity found from ${start} to ${end}`);
     const scores = percentileScores(counts);
-    const now = new Date();
 
     const file: AiActivityFile = {
-        generatedAt: now.toISOString(),
+        generatedAt: new Date().toISOString(),
         timeZone: TIME_ZONE,
-        rangeStart: localDay(new Date(now.getTime() - (DAYS - 1) * 86_400_000)),
-        rangeEnd: localDay(now),
+        rangeStart: start,
+        rangeEnd: end,
         days: [...scores]
             .map(([date, score]) => ({ date, score: Math.max(1, Math.round(score * 100)) }))
             .sort((a, b) => a.date.localeCompare(b.date)),

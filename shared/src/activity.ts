@@ -23,6 +23,26 @@ export interface ActivityDay {
     score: number;
 }
 
+/** Days in the activity window. */
+export const ACTIVITY_DAYS = 365;
+
+/**
+ * The window both the exporter and the site use: the last 365 complete days in a time zone, ending yesterday, as
+ * "YYYY-MM-DD". Ending yesterday keeps a half-finished today out of the chart and out of the ranking.
+ */
+export function activityWindow(timeZone: string, now = new Date()): { start: string; end: string } {
+    const today = new Intl.DateTimeFormat("en-CA", { timeZone }).format(now);
+    const end = shiftDay(today, -1);
+    return { start: shiftDay(end, -(ACTIVITY_DAYS - 1)), end };
+}
+
+/** "YYYY-MM-DD" moved by a number of calendar days. */
+export function shiftDay(day: string, delta: number): string {
+    const date = new Date(`${day}T00:00:00Z`);
+    date.setUTCDate(date.getUTCDate() + delta);
+    return date.toISOString().slice(0, 10);
+}
+
 /**
  * Scores each day 0–1 by its percentile rank among the active days: the busiest days score 1, the quietest active day
  * scores 1/n, and days with nothing score 0. Ranks rather than ratios, so one extreme day doesn't flatten the rest.
