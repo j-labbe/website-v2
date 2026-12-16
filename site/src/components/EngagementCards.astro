@@ -16,6 +16,12 @@ const VELOCITY_TIP = {
     parts: "Parts of this project were delivered at an accelerated speed",
 };
 
+/** "2023-09" reads "Sep 2023". */
+const formatMonth = (month: string) => {
+    const [year, m] = month.split("-").map(Number);
+    return new Date(Date.UTC(year, m - 1)).toLocaleString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+};
+
 /** Six months or more counts as long-term. */
 const LONG_TERM_MONTHS = 6;
 
@@ -137,16 +143,45 @@ engagements.forEach((engagement, index) => {
                                 </span>
                             </button>
                             <div class="panel" id={`panel-${index}`} role="region" aria-labelledby={`client-${index}`}>
-                                <ul class="highlights">
-                                    {engagement.highlights.map((highlight) => (
-                                        <li>{highlight}</li>
-                                    ))}
-                                </ul>
-                                {engagement.post && (
-                                    <a class="write-up" href={`/blog/${engagement.post}`}>
-                                        Read the write-up <span aria-hidden="true">→</span>
-                                    </a>
-                                )}
+                                <div class="panel-body">
+                                    {engagement.highlights.length > 0 && (
+                                        <ul class="highlights">
+                                            {engagement.highlights.map((highlight) => (
+                                                <li>{highlight}</li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                    {engagement.post && (
+                                        <a class="write-up" href={`/blog/${engagement.post}`}>
+                                            Read the write-up <span aria-hidden="true">→</span>
+                                        </a>
+                                    )}
+                                    {engagement.projects && (
+                                        <ul class="subs">
+                                            {engagement.projects.map((project) => (
+                                                <li class="sub">
+                                                    <p class="sub-kind mono">
+                                                        {project.kind}
+                                                        {project.start &&
+                                                            ` · ${formatMonth(project.start)} – ${project.end ? formatMonth(project.end) : "Now"}`}
+                                                    </p>
+                                                    <h3 class="sub-name">
+                                                        {project.post ? (
+                                                            <a href={`/blog/${project.post}`}>{project.name}</a>
+                                                        ) : (
+                                                            project.name
+                                                        )}
+                                                    </h3>
+                                                    <ul class="highlights">
+                                                        {project.highlights.map((highlight) => (
+                                                            <li>{highlight}</li>
+                                                        ))}
+                                                    </ul>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </div>
                             </div>
                         </Fragment>
                     );
@@ -426,12 +461,19 @@ engagements.forEach((engagement, index) => {
         }
     }
 
+    .panel-body {
+        display: grid;
+        gap: 14px;
+        padding: 2px 16px 20px;
+    }
+
     .highlights {
         display: grid;
         gap: 6px;
         margin: 0;
-        padding: 2px 16px 20px 32px;
+        padding-left: 16px;
         color: var(--ink-2);
+        list-style-type: disc;
         font-size: 14px;
     }
 
@@ -439,11 +481,54 @@ engagements.forEach((engagement, index) => {
         color: var(--muted);
     }
 
-    .write-up {
-        display: inline-block;
-        margin: -8px 16px 20px 32px;
+    /* Each sub-project reads like a small card: the kind of work above its name, then bullets across the full width. */
+    .subs {
+        display: grid;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .sub {
+        display: grid;
+        gap: 4px;
+        padding-block: 16px;
+        border-top: 1px solid var(--line);
+    }
+
+    .subs:first-child > .sub:first-child {
+        padding-top: 2px;
+        border-top: 0;
+    }
+
+    .sub:last-child {
+        padding-bottom: 0;
+    }
+
+    .sub-kind {
+        color: var(--muted);
+    }
+
+    .sub-name {
+        margin: 0;
         color: var(--ink);
+        font-size: 14.5px;
+        font-weight: 540;
+        letter-spacing: -0.01em;
+    }
+
+    .write-up {
         font-size: 14px;
+    }
+
+    .sub .highlights {
+        margin-top: 8px;
+    }
+
+    .write-up,
+    .sub-name a {
+        width: fit-content;
+        color: var(--ink);
         text-decoration: underline;
         text-decoration-color: var(--line-strong);
         text-underline-offset: 3px;
@@ -451,13 +536,15 @@ engagements.forEach((engagement, index) => {
     }
 
     @media (hover: hover) and (pointer: fine) {
-        .write-up:hover {
+        .write-up:hover,
+        .sub-name a:hover {
             text-decoration-color: var(--accent);
         }
     }
 
     /* One column: each panel opens right under its own card. */
     @media (max-width: 640px) {
+
         .pair {
             grid-template-columns: minmax(0, 1fr);
         }
@@ -526,8 +613,13 @@ engagements.forEach((engagement, index) => {
             display: none;
         }
 
-        .client {
+        .client,
+        .sub-name {
             color: #000;
+        }
+
+        .sub-kind {
+            color: #333;
         }
 
         .counts,

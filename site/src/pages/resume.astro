@@ -8,7 +8,8 @@ import { getPosts } from "../lib/posts";
 
 // A resume entry that names a blog post must name one that exists, so a typo fails the build instead of shipping.
 const postIds = new Set((await getPosts()).map((post) => post.id));
-for (const entry of [...engagements, ...projects]) {
+const subProjects = engagements.flatMap((engagement) => engagement.projects ?? []);
+for (const entry of [...engagements, ...subProjects, ...projects]) {
     if (entry.post && !postIds.has(entry.post)) {
         throw new Error(`resume.ts: "${entry.post}" is not a blog post (check site/src/content/blog)`);
     }

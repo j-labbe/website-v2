@@ -29,6 +29,23 @@ export interface Engagement {
     /** A blog post about it, by its path under /blog (e.g. "my-post" or "archive/homelab"). */
     post?: string;
     stack: string[];
+    /** Bullets for the engagement as a whole. With sub-projects, these sit above them; leave empty if none. */
+    highlights: string[];
+    /** Separate projects within one client, each with its own bullets. Most recent first. */
+    projects?: SubProject[];
+}
+
+/** One project within a client engagement. */
+export interface SubProject {
+    /** A description of the project, never the client's name. */
+    name: string;
+    /** The kind of work, such as "AI engineering" or "Data engineering". */
+    kind: string;
+    start?: Month;
+    /** Omit for ongoing work. Only shown when start is set. */
+    end?: Month;
+    /** A blog post about it, by its path under /blog. */
+    post?: string;
     highlights: string[];
 }
 
@@ -72,18 +89,39 @@ export const engagements: Engagement[] = [
         lead: "lead",
         stack: ["LangGraph", "LangChain", "Snowflake", "React", "NLP", "TLA+", "Lean", "Salesforce", "Docker"],
         highlights: [
-            "Led client discovery with nonprofit stakeholders, translating operational pain points into requirements and prototypes that defined the application's scope.",
-            "Led roadmap, architecture, client delivery, and full-stack development as the sole active developer for an AI ingestion application in early internal rollout.",
             "Applied TLA+ and Lean formal verification and designed agent feedback loops to ship features faster, with minimal bugs and in line with the product vision.",
-            "Designed a LangGraph and LangChain profiling workflow that maps unfamiliar grant data to a standard schema, using Snowflake Cortex Inference to meet client security requirements.",
-            "Established validation gates that reject incompatible inputs and route uncertain mappings to human review before deterministic execution.",
-            "Built a React interface that let nontechnical users compare source data with parsed output before approving transformation rules.",
-            "Implemented AI grant tagging with criteria-based auto-approval before batch uploads to downstream systems.",
-            "Built an internal search platform across 250k keywords and 80k grants using NLP extraction, relevance scoring, and custom indexing.",
-            "Deployed the search platform's React frontend and backend API as Docker microservices on separate compute nodes.",
-            "Trained 4 to 6 BI analysts in tailored sessions to build Snowflake reports without engineering support.",
-            "Spearheaded migration of data transformation logic from Tableau Prep to Snowflake, resulting in a 98% efficiency improvement, greater scalability, and streamlined data governance.",
-            "Developed a robust ETL process in Salesforce to routinely transfer data into Snowflake, incorporating an error notification system for seamless data flow.",
+        ],
+        // A first split of the CV bullets by project, for Jack to confirm or regroup when he dictates the details.
+        projects: [
+            {
+                name: "Grant data ingestion application",
+                kind: "AI engineering",
+                highlights: [
+                    "Led client discovery with nonprofit stakeholders, translating operational pain points into requirements and prototypes that defined the application's scope.",
+                    "Led roadmap, architecture, client delivery, and full-stack development as the sole active developer for an AI ingestion application in early internal rollout.",
+                    "Designed a LangGraph and LangChain profiling workflow that maps unfamiliar grant data to a standard schema, using Snowflake Cortex Inference to meet client security requirements.",
+                    "Established validation gates that reject incompatible inputs and route uncertain mappings to human review before deterministic execution.",
+                    "Built a React interface that let nontechnical users compare source data with parsed output before approving transformation rules.",
+                    "Implemented AI grant tagging with criteria-based auto-approval before batch uploads to downstream systems.",
+                ],
+            },
+            {
+                name: "Grant search platform",
+                kind: "Software engineering",
+                highlights: [
+                    "Built an internal search platform across 250k keywords and 80k grants using NLP extraction, relevance scoring, and custom indexing.",
+                    "Deployed the search platform's React frontend and backend API as Docker microservices on separate compute nodes.",
+                ],
+            },
+            {
+                name: "Snowflake data platform",
+                kind: "Data engineering",
+                highlights: [
+                    "Spearheaded migration of data transformation logic from Tableau Prep to Snowflake, resulting in a 98% efficiency improvement, greater scalability, and streamlined data governance.",
+                    "Developed a robust ETL process in Salesforce to routinely transfer data into Snowflake, incorporating an error notification system for seamless data flow.",
+                    "Trained 4 to 6 BI analysts in tailored sessions to build Snowflake reports without engineering support.",
+                ],
+            },
         ],
     },
     {
