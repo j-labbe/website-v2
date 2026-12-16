@@ -1,6 +1,7 @@
 ---
 import EngagementCards from "../components/EngagementCards.astro";
 import PageHead from "../components/PageHead.astro";
+import ProjectShots from "../components/ProjectShots.astro";
 import { education, employer, engagements, projects, skills, summary } from "../data/resume";
 import { profiles, site } from "../data/site";
 import Base from "../layouts/Base.astro";
@@ -83,6 +84,7 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
                                     ))}
                                 </ul>
                             </div>
+                            {project.images && <ProjectShots label={project.name} images={project.images} />}
                         </li>
                     ))
                 }

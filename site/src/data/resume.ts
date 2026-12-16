@@ -3,6 +3,13 @@
  * ~/projects/personal/jack-resume on the MacBook). Clients are described, never named.
  */
 
+import type { ImageMetadata } from "astro";
+import proxlyticsClients from "../assets/projects/proxlytics/clients-speed.png";
+import proxlyticsInsights from "../assets/projects/proxlytics/insights.png";
+import proxlyticsLimits from "../assets/projects/proxlytics/limits.png";
+import proxlyticsModels from "../assets/projects/proxlytics/models.png";
+import proxlyticsUsage from "../assets/projects/proxlytics/usage.png";
+
 /** The summary at the top of the page. Written by Claude (Dec 16 2026); Muse Wonder wrote the first version. */
 export const summary =
     "Full-stack and AI engineer focused on building end-to-end systems that solve important problems. I operate across the entire stack, moving from data and backend APIs through the AI layer to the frontend experience. I lead discovery and architecture on both short and long engagements, always building for the long term so systems remain scalable, secure, and reliable.";
@@ -67,6 +74,8 @@ export interface Project {
     /** A blog post about it, by its path under /blog. The name links there. */
     post?: string;
     highlights: string[];
+    /** Screenshots shown in a sideways-scrolling strip under the bullets. Crop out anything private first. */
+    images?: { src: ImageMetadata; alt: string }[];
 }
 
 export const employer = {
@@ -278,6 +287,21 @@ export const projects: Project[] = [
             "Built a React and TypeScript dashboard with an API in the same process to track requests, tokens, models, tools, sessions, and subscription limits over time.",
             "Restricted every ClickHouse query to read only access with bound parameters and set per query memory and row limits.",
             "Streamed new captures to a live tab over server sent events with deduplication. Sent encrypted Web Push alerts to phone at 90 percent weekly subscription usage.",
+        ],
+        // From Jack's MacBook screenshots (Dec 16 2026). The projects view is cropped to its bottom row, because its
+        // project list names private and client repositories.
+        images: [
+            {
+                src: proxlyticsUsage,
+                alt: "Usage overview: API-equivalent value, requests, sessions, and tokens, with tokens by model per day.",
+            },
+            {
+                src: proxlyticsModels,
+                alt: "Requests by provider and daily API-equivalent value, above a table of usage per model.",
+            },
+            { src: proxlyticsInsights, alt: "Insight cards above a heatmap of requests by weekday and hour." },
+            { src: proxlyticsClients, alt: "Requests by client app, and response timing per model." },
+            { src: proxlyticsLimits, alt: "Weekly subscription limits left for each coding agent." },
         ],
     },
     {
