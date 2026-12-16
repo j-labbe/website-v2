@@ -10,6 +10,16 @@ import proxlyticsModels from "../assets/projects/proxlytics/models.png";
 import proxlyticsProjects from "../assets/projects/proxlytics/projects.png";
 import proxlyticsUsage from "../assets/projects/proxlytics/usage.png";
 
+/** Every Venue Builder render, by file name. */
+const venueRenders = import.meta.glob<{ default: ImageMetadata }>("../assets/projects/venue-builder/*.webp", {
+    eager: true,
+});
+const venue = (file: string) => {
+    const image = venueRenders[`../assets/projects/venue-builder/${file}.webp`];
+    if (!image) throw new Error(`resume.ts: no Venue Builder render named ${file}.webp`);
+    return image.default;
+};
+
 /** The summary at the top of the page. Written by Claude (Dec 16 2026); Muse Wonder wrote the first version. */
 export const summary =
     "Full-stack and AI engineer focused on building end-to-end systems that solve important problems. I operate across the entire stack, moving from data and backend APIs through the AI layer to the frontend experience. I lead discovery and architecture on both short and long engagements, always building for the long term so systems remain scalable, secure, and reliable.";
@@ -75,7 +85,7 @@ export interface Project {
     post?: string;
     highlights: string[];
     /** Screenshots shown in a sideways-scrolling strip under the bullets. Crop out anything private first. */
-    images?: { src: ImageMetadata; alt: string }[];
+    images?: { src: ImageMetadata; alt: string; caption?: string }[];
 }
 
 export const employer = {
@@ -315,6 +325,70 @@ export const projects: Project[] = [
             "Rebuilt the wedding venue as an offline 3D model from its public scan and added real size placement for tables, flowers, signs, and decor.",
             "Replaced a broken scan downloader with a Python extractor, converted Z-up coordinates to Y-up, and determined the undocumented cubemap face order through mesh tests.",
             "Built drag, snap, rotate, undo, redo, and floor plan PNG export tools and planned 12 guest tables with 128 seats and aisle clearance checks.",
+        ],
+        // Renders from Jack's OceanCliff-Web.zip (Dec 16 2026), with his titles and alt text. The venue's name is
+        // left out of the alt text so the page doesn't say where the wedding is.
+        images: [
+            {
+                src: venue("01-ballroom-at-blue-hour"),
+                caption: "Ballroom at blue hour",
+                alt: "A chandelier and strings of lights glow above the dance floor as the bay turns violet beyond the ballroom windows.",
+            },
+            {
+                src: venue("02-the-aisle-at-sunset"),
+                caption: "The aisle at sunset",
+                alt: "Long shadows fall across a white wedding aisle as the sun sets over the water.",
+            },
+            {
+                src: venue("03-dinner-by-the-bay"),
+                caption: "Dinner by the bay",
+                alt: "The setting sun glints on the water behind a table set with hydrangeas and blue stemware.",
+            },
+            {
+                src: venue("04-above-the-cliffs"),
+                caption: "Above the cliffs",
+                alt: "The stone mansion and its gardens sit above the rocky shoreline in a view from the bay.",
+            },
+            {
+                src: venue("05-the-courtyard"),
+                caption: "The courtyard",
+                alt: "A fountain and garden beds stand outside the gabled stone entrance to the mansion.",
+            },
+            {
+                src: venue("06-the-ceremony-lawn"),
+                caption: "The ceremony lawn",
+                alt: "White chairs flank an aisle across the grass to a pergola overlooking the bay.",
+            },
+            {
+                src: venue("07-blue-hydrangeas"),
+                caption: "Blue hydrangeas",
+                alt: "Blue and ivory hydrangeas rise from a gold bowl among pale blue goblets and votive candles.",
+            },
+            {
+                src: venue("08-a-place-at-the-table"),
+                caption: "A place at the table",
+                alt: "Silver napkin rings gather blue linen beside matching stemware and white china.",
+            },
+            {
+                src: venue("09-the-vaulted-ceiling"),
+                caption: "The vaulted ceiling",
+                alt: "A crystal chandelier hangs under a canopy of tiny lights with the sun low through the ballroom windows.",
+            },
+            {
+                src: venue("10-late-afternoon-light"),
+                caption: "Late afternoon light",
+                alt: "Golden light crosses the ballroom floor toward the curved stone wall and doorway opposite the bay.",
+            },
+            {
+                src: venue("11-chandelier-detail"),
+                caption: "Chandelier detail",
+                alt: "Strings of lights fan out beside a crystal chandelier against the vaulted ceiling.",
+            },
+            {
+                src: venue("12-candlelit-table"),
+                caption: "Candlelit table",
+                alt: "Candles glow between blue goblets and a hydrangea centerpiece beside the water at dusk.",
+            },
         ],
     },
     {

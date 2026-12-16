@@ -10,7 +10,8 @@ import { getImage, Image } from "astro:assets";
 
 interface Props {
     label: string;
-    images: { src: ImageMetadata; alt: string }[];
+    /** The caption shows in the lightbox; without one, the lightbox shows the alt text. */
+    images: { src: ImageMetadata; alt: string; caption?: string }[];
 }
 
 const { label, images } = Astro.props;
@@ -31,7 +32,7 @@ const shots = await Promise.all(
         {
             shots.map((shot, index) => (
                 <li>
-                    <a href={shot.full.src} data-index={index} data-alt={shot.alt}>
+                    <a href={shot.full.src} data-index={index} data-alt={shot.alt} data-caption={shot.caption ?? shot.alt}>
                         <Image src={shot.src} alt={shot.alt} height={HEIGHT} densities={[1, 2]} format="webp" loading="lazy" />
                     </a>
                 </li>
@@ -79,7 +80,7 @@ const shots = await Promise.all(
             const link = links[current];
             img.src = link.href;
             img.alt = link.dataset.alt ?? "";
-            caption.textContent = link.dataset.alt ?? "";
+            caption.textContent = link.dataset.caption ?? "";
             count.textContent = `${current + 1} / ${links.length}`;
         };
 
