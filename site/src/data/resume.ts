@@ -91,9 +91,7 @@ export const engagements: Engagement[] = [
         highVelocity: "parts",
         lead: "lead",
         stack: ["LangGraph", "LangChain", "Snowflake", "React", "NLP", "TLA+", "OpenAI", "Lean", "Salesforce", "Tableau", "Docker"],
-        highlights: [
-            "Applied TLA+ and Lean formal verification and designed agent feedback loops to ship features faster, with minimal bugs and in line with the product vision.",
-        ],
+        highlights: ["Longest engagement, managing multiple projects for the client."],
         // Split and dated by Jack (Dec 16 2026). Most recent start first.
         projects: [
             {
@@ -105,9 +103,11 @@ export const engagements: Engagement[] = [
                 highlights: [
                     "Led client discovery with nonprofit stakeholders, translating operational pain points into requirements and prototypes that defined the application's scope.",
                     "Led roadmap, architecture, client delivery, and full-stack development as the sole active developer for an AI ingestion application in early internal rollout.",
-                    "Designed a LangGraph and LangChain profiling workflow on the OpenAI API that maps unfamiliar grant data to a standard schema.",
+                    "Applied TLA+ and Lean formal verification and designed agent feedback loops to ship features faster, with minimal bugs and in line with the product vision.",
+                    "Designed a LangGraph and LangChain profiling workflow on the OpenAI API that maps unknown data shapes to a standardized schema.",
                     "Established validation gates that reject incompatible inputs and route uncertain mappings to human review before deterministic execution.",
                     "Built a React interface that let nontechnical users compare source data with parsed output before approving transformation rules.",
+                    "Developed internal-use full stack applications to enable non-technical users to own critical business processes, including AI powered data annotation.",
                     "Implemented AI grant tagging with criteria-based auto-approval before batch uploads to downstream systems.",
                 ],
             },
@@ -251,7 +251,7 @@ export const engagements: Engagement[] = [
         sector: "Public pension",
         start: "2024-09",
         end: "2024-09",
-        stack: ["JWT", "Embedded analytics", "Microservices"],
+        stack: ["JWT", "Embedded analytics", "Microservices", "Security"],
         highlights: [
             "Built a custom authentication broker with a JWT handshake between two services, enabling embedded analytics for 2,000+ monthly users despite platform restrictions.",
         ],
@@ -283,7 +283,7 @@ export const projects: Project[] = [
     {
         name: "Venue Builder",
         start: "Sep 2026",
-        stack: ["TypeScript", "React", "three.js", "Python", "Unreal Engine"],
+        stack: ["TypeScript", "React", "three.js", "Python", "Unreal Engine", "C++"],
         highlights: [
             "Rebuilt the wedding venue as an offline 3D model from its public scan and added real size placement for tables, flowers, signs, and decor.",
             "Replaced a broken scan downloader with a Python extractor, converted Z-up coordinates to Y-up, and determined the undocumented cubemap face order through mesh tests.",
@@ -327,7 +327,7 @@ export const projects: Project[] = [
         name: "Homelab",
         post: "archive/homelab",
         start: "2020",
-        stack: ["Unraid", "Tailscale", "ClickHouse"],
+        stack: ["Unraid", "Tailscale", "ClickHouse", "Synology", "Mac mini", "Docker"],
         highlights: [
             "Started a homelab in 2020 on a self built Unraid server to keep personal data and backups at home instead of in the cloud.",
             "Hosted the ClickHouse database that Prox writes to on the homelab and reached it privately over Tailscale.",

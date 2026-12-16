@@ -50,5 +50,5 @@ export const contact = {
 export const projectsCopy = {
     clientNote: "Client work is written up without client names, and screenshots are redacted.",
     activityNote:
-        "Commits and AI coding sessions for the last year, scored 0 to 100 each day against my own busiest days.",
+        "Activity for the last year, scored 0 to 100 against my own busiest days.",
 };

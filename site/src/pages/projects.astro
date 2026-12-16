@@ -18,6 +18,16 @@ const monthYear = new Intl.DateTimeFormat("en-US", { month: "short", year: "nume
 <Base title="Projects" description="Client work and open source by Jack Labbe.">
     <PageHead title="Projects" href="/projects" />
 
+    <section class="band band-fill">
+        <div class="col section">
+            <div class="section-head">
+                <h2 class="section-label">Activity</h2>
+                <p class="note">{projectsCopy.activityNote}</p>
+            </div>
+            {activity ? <Activity activity={activity} /> : <p class="muted">Activity is unavailable right now.</p>}
+        </div>
+    </section>
+
     <section class="band">
         <div class="col section">
             <div class="section-head">
@@ -68,15 +78,7 @@ const monthYear = new Intl.DateTimeFormat("en-US", { month: "short", year: "nume
         </div>
     </section>
 
-    <section class="band band-fill">
-        <div class="col section">
-            <div class="section-head">
-                <h2 class="section-label">Activity</h2>
-                <p class="note">{projectsCopy.activityNote}</p>
-            </div>
-            {activity ? <Activity activity={activity} /> : <p class="muted">Activity is unavailable right now.</p>}
-        </div>
-    </section>
+    
 </Base>
 
 <style>
