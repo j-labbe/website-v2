@@ -8,6 +8,15 @@ export async function getPosts(): Promise<Post[]> {
     return posts.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 }
 
+/** Current posts and the archive from the 2022 site, each newest first. */
+export async function getPostGroups(): Promise<{ current: Post[]; archived: Post[] }> {
+    const posts = await getPosts();
+    return {
+        current: posts.filter((post) => !post.data.archived),
+        archived: posts.filter((post) => post.data.archived),
+    };
+}
+
 /** Minutes to read at 230 words a minute, never less than one. */
 export function readingMinutes(post: Post): number {
     const words = (post.body ?? "").split(/\s+/).filter(Boolean).length;

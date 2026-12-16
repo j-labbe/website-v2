@@ -29,10 +29,8 @@ export const pages: PageLink[] = [
     { href: "/resume", label: "Resume", description: "Experience, skills, and education" }, // placeholder
     { href: "/blog", label: "Blog", description: "Notes and write-ups" }, // placeholder
     { href: "/projects", label: "Projects", description: "Client work and open source" }, // placeholder
+    { href: "/contact", label: "Contact", description: "Email and profiles" }, // placeholder
 ];
-
-/** Kept quiet on purpose: a footer link only, not in the page list or the header. */
-export const contactLink = { href: "/contact", label: "Contact" };
 
 export const profiles = [
     { href: "https://github.com/j-labbe", label: "GitHub" },

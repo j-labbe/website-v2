@@ -1,5 +1,5 @@
 ---
-import { profiles, site, contactLink } from "../data/site";
+import { profiles, site } from "../data/site";
 
 const year = new Date().getFullYear();
 ---
@@ -19,7 +19,6 @@ const year = new Date().getFullYear();
                     ))
             }
             <li><a href="/rss.xml">RSS</a></li>
-            <li><a href={contactLink.href}>{contactLink.label}</a></li>
         </ul>
     </div>
 </footer>

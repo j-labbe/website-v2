@@ -6,9 +6,9 @@ import { projectsCopy } from "../data/site";
 import Base from "../layouts/Base.astro";
 import { buildActivity } from "../lib/activity";
 import { loadPortfolio, publicRepos } from "../lib/portfolio";
-import { getPosts } from "../lib/posts";
+import { getPostGroups } from "../lib/posts";
 
-const caseStudies = (await getPosts()).filter((post) => post.data.project);
+const caseStudies = (await getPostGroups()).current.filter((post) => post.data.project);
 const { graph, projects, aiActivity } = await loadPortfolio();
 const activity = buildActivity(graph, aiActivity);
 const repos = publicRepos(projects);

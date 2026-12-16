@@ -1,14 +1,15 @@
 ---
 import PageHead from "../components/PageHead.astro";
-import { education, experience, skills, summary } from "../data/resume";
+import { education, experience, projects, skills } from "../data/resume";
 import { profiles, site } from "../data/site";
 import Base from "../layouts/Base.astro";
+
+const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
 ---
 
 <Base title="Resume" description={`Resume of ${site.name}, ${site.role}.`}>
     <PageHead title="Resume" href="/resume">
         <p slot="above" class="print-name">{site.name}</p>
-        <p class="page-lede">{summary}</p>
         <div class="actions">
             <button class="btn" type="button" data-print>Save as PDF</button>
             <p class="contact mono">
@@ -26,23 +27,51 @@ import Base from "../layouts/Base.astro";
     <section class="band">
         <div class="col section">
             <h2 class="section-label">Experience</h2>
+            {
+                experience.map((employer) => (
+                    <div class="employer">
+                        <p class="employer-name">
+                            {employer.name}
+                            <span class="company">{employer.location}</span>
+                        </p>
+                        <ol class="roles">
+                            {employer.roles.map((role) => (
+                                <li class="role">
+                                    <p class="dates mono">{span(role.start, role.end)}</p>
+                                    <div class="role-body">
+                                        <h3>{role.title}</h3>
+                                        {role.groups.map((group) => (
+                                            <div class="group">
+                                                <p class="client">{group.client}</p>
+                                                <ul>
+                                                    {group.highlights.map((highlight) => (
+                                                        <li>{highlight}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                ))
+            }
+        </div>
+    </section>
+
+    <section class="band">
+        <div class="col section">
+            <h2 class="section-label">Projects</h2>
             <ol class="roles">
                 {
-                    experience.map((role) => (
+                    projects.map((project) => (
                         <li class="role">
-                            <p class="dates mono">
-                                {role.start} – {role.end ?? "Now"}
-                            </p>
+                            <p class="dates mono">{span(project.start, project.end)}</p>
                             <div class="role-body">
-                                <h3>
-                                    {role.title}
-                                    <span class="company">
-                                        {role.company}
-                                        {role.location && ` · ${role.location}`}
-                                    </span>
-                                </h3>
+                                <h3>{project.link ? <a href={project.link}>{project.name}</a> : project.name}</h3>
                                 <ul>
-                                    {role.highlights.map((highlight) => (
+                                    {project.highlights.map((highlight) => (
                                         <li>{highlight}</li>
                                     ))}
                                 </ul>
@@ -81,7 +110,9 @@ import Base from "../layouts/Base.astro";
                             <div class="role-body">
                                 <h3>
                                     {item.degree}
-                                    <span class="company">{item.school}</span>
+                                    <span class="company">
+                                        {item.school} · {item.detail}
+                                    </span>
                                 </h3>
                             </div>
                         </li>
@@ -126,14 +157,58 @@ import Base from "../layouts/Base.astro";
         }
     }
 
+    .employer {
+        display: grid;
+        gap: 4px;
+    }
+
+    .employer-name {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 12px;
+        padding-bottom: 12px;
+        font-size: 17px;
+        font-weight: 560;
+        letter-spacing: -0.015em;
+    }
+
     .roles {
         list-style: none;
         display: grid;
     }
 
+    .group {
+        display: grid;
+        gap: 6px;
+    }
+
+    .group + .group {
+        margin-top: 8px;
+    }
+
+    .client {
+        font-size: 13.5px;
+        font-weight: 500;
+        color: var(--ink-2);
+    }
+
+    h3 a {
+        text-decoration: underline;
+        text-decoration-color: var(--line-strong);
+        text-underline-offset: 3px;
+        transition: text-decoration-color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        h3 a:hover {
+            text-decoration-color: var(--accent);
+        }
+    }
+
     .role {
         display: grid;
-        grid-template-columns: 120px minmax(0, 1fr);
+        grid-template-columns: 150px minmax(0, 1fr);
         gap: 6px 24px;
         padding-block: 20px;
         border-top: 1px solid var(--line);
@@ -244,6 +319,7 @@ import Base from "../layouts/Base.astro";
         }
 
         :global(.page-title),
+        .employer-name,
         h3,
         .skills dd {
             color: #000;
@@ -253,6 +329,7 @@ import Base from "../layouts/Base.astro";
         .role ul,
         .contact,
         .company,
+        .client,
         .dates,
         :global(.section-label),
         .skills dt {

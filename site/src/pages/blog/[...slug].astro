@@ -4,16 +4,19 @@ import Arrow from "../../components/Arrow.astro";
 import PageHead from "../../components/PageHead.astro";
 import Base from "../../layouts/Base.astro";
 import { formatDate, formatIsoDay } from "../../lib/format";
-import { getPosts, postTransitionName, readingMinutes, type Post } from "../../lib/posts";
+import { getPostGroups, postTransitionName, readingMinutes, type Post } from "../../lib/posts";
 import "../../styles/prose.css";
 
 export async function getStaticPaths() {
-    const posts = await getPosts();
-    return posts.map((post, index) => ({
-        params: { slug: post.id },
-        // Posts are newest first: the next-newer post is before this one in the list.
-        props: { post, newer: posts[index - 1], older: posts[index + 1] },
-    }));
+    const { current, archived } = await getPostGroups();
+    // Newer and older links stay within a post's own group: current posts, or the archive.
+    return [current, archived].flatMap((posts) =>
+        posts.map((post, index) => ({
+            params: { slug: post.id },
+            // Posts are newest first: the next-newer post is before this one in the list.
+            props: { post, newer: posts[index - 1], older: posts[index + 1] },
+        })),
+    );
 }
 
 interface Props {
@@ -34,6 +37,14 @@ const { project } = post.data;
             <time datetime={formatIsoDay(post.data.date)}>{formatDate(post.data.date)}</time>
             <span aria-hidden="true">·</span>
             <span>{readingMinutes(post)} min read</span>
+            {
+                post.data.archived && (
+                    <>
+                        <span aria-hidden="true">·</span>
+                        <span>Archived from my 2022 site</span>
+                    </>
+                )
+            }
             {
                 project && (
                     <>
