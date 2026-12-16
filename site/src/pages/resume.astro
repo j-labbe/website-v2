@@ -4,6 +4,16 @@ import PageHead from "../components/PageHead.astro";
 import { education, employer, engagements, projects, skills, summary } from "../data/resume";
 import { profiles, site } from "../data/site";
 import Base from "../layouts/Base.astro";
+import { getPosts } from "../lib/posts";
+
+// A resume entry that names a blog post must name one that exists, so a typo fails the build instead of shipping.
+const postIds = new Set((await getPosts()).map((post) => post.id));
+for (const entry of [...engagements, ...projects]) {
+    if (entry.post && !postIds.has(entry.post)) {
+        throw new Error(`resume.ts: "${entry.post}" is not a blog post (check site/src/content/blog)`);
+    }
+}
+const projectHref = (project: (typeof projects)[number]) => (project.post ? `/blog/${project.post}` : project.link);
 
 const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
 ---
@@ -58,7 +68,7 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
                         <li class="role">
                             <p class="dates mono">{span(project.start, project.end)}</p>
                             <div class="role-body">
-                                <h3>{project.link ? <a href={project.link}>{project.name}</a> : project.name}</h3>
+                                <h3>{projectHref(project) ? <a href={projectHref(project)}>{project.name}</a> : project.name}</h3>
                                 {project.stack && (
                                     <p class="stack">
                                         {project.stack.map((item) => (

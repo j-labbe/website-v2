@@ -24,6 +24,10 @@ export interface Engagement {
      * "parts" when only some of it was (its tooltip says so).
      */
     highVelocity?: "whole" | "parts";
+    /** Jack led it: discovery, architecture, and direction. Shows a blue "Lead" tag. */
+    lead?: boolean;
+    /** A blog post about it, by its path under /blog (e.g. "my-post" or "archive/homelab"). */
+    post?: string;
     stack: string[];
     highlights: string[];
 }
@@ -40,6 +44,8 @@ export interface Project {
     start: string;
     end?: string;
     stack?: string[];
+    /** A blog post about it, by its path under /blog. The name links there. */
+    post?: string;
     highlights: string[];
 }
 
@@ -63,7 +69,8 @@ export const engagements: Engagement[] = [
         sector: "Non-profit",
         start: "2023-09",
         highVelocity: "parts",
-        stack: ["LangGraph", "LangChain", "Snowflake Cortex", "React", "NLP", "Salesforce", "Docker"],
+        lead: true,
+        stack: ["LangGraph", "LangChain", "Snowflake Cortex", "React", "NLP", "TLA+", "Lean", "Salesforce", "Docker"],
         highlights: [
             "Led client discovery with nonprofit stakeholders, translating operational pain points into requirements and prototypes that defined the application's scope.",
             "Led roadmap, architecture, client delivery, and full-stack development as the sole active developer for an AI ingestion application in early internal rollout.",
@@ -85,6 +92,7 @@ export const engagements: Engagement[] = [
         start: "2026-03",
         end: "2026-06",
         highVelocity: "whole",
+        lead: true,
         stack: ["LangGraph", "LangSmith", "Pydantic", "BM25", "Anthropic", "OpenAI"],
         highlights: [
             "Led product strategy, feature development, maintenance, and support for an agentic RFP platform used by partners and senior directors.",
@@ -100,6 +108,7 @@ export const engagements: Engagement[] = [
         start: "2026-01",
         end: "2026-04",
         highVelocity: "whole",
+        lead: true,
         stack: ["AWS EC2", "Redis", "Docker", "Load testing"],
         highlights: [
             "Led end-to-end design, load testing, releases, and support for a PDF API service on a constrained t2.micro EC2 instance, sized for client-estimated peaks near 800 concurrent users.",
@@ -128,6 +137,7 @@ export const engagements: Engagement[] = [
         start: "2024-12",
         end: "2025-07",
         highVelocity: "whole",
+        lead: true,
         stack: ["Python", "Snowpark", "Snowflake", "Informatica", "OpenTelemetry"],
         highlights: [
             "Replaced serial Informatica execution with multithreaded Python orchestration in Snowflake, reducing downstream latency 40%.",
@@ -250,7 +260,7 @@ export const projects: Project[] = [
     },
     {
         name: "Homelab",
-        link: "/blog/archive/homelab",
+        post: "archive/homelab",
         start: "2020",
         stack: ["Unraid", "Tailscale", "ClickHouse"],
         highlights: [
