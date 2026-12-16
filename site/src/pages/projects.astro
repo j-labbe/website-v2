@@ -4,11 +4,13 @@ import PageHead from "../components/PageHead.astro";
 import PostRows from "../components/PostRows.astro";
 import { projectsCopy } from "../data/site";
 import Base from "../layouts/Base.astro";
+import { buildActivity } from "../lib/activity";
 import { loadPortfolio, publicRepos } from "../lib/portfolio";
 import { getPosts } from "../lib/posts";
 
 const caseStudies = (await getPosts()).filter((post) => post.data.project);
-const { graph, projects } = await loadPortfolio();
+const { graph, projects, aiActivity } = await loadPortfolio();
+const activity = buildActivity(graph, aiActivity);
 const repos = publicRepos(projects);
 const monthYear = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 ---
@@ -69,10 +71,10 @@ const monthYear = new Intl.DateTimeFormat("en-US", { month: "short", year: "nume
     <section class="band band-fill">
         <div class="col section">
             <div class="section-head">
-                <h2 class="section-label">GitHub activity</h2>
-                <p class="note">Commits to public and private repositories on my personal account.</p>
+                <h2 class="section-label">Activity</h2>
+                <p class="note">{projectsCopy.activityNote}</p>
             </div>
-            {graph ? <Activity graph={graph} /> : <p class="muted">Activity is unavailable right now.</p>}
+            {activity ? <Activity activity={activity} /> : <p class="muted">Activity is unavailable right now.</p>}
         </div>
     </section>
 </Base>

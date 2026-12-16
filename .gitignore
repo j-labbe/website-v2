@@ -39,3 +39,6 @@ Thumbs.db
 
 .claude
 CLAUDE.md
+
+# Pipeline output (uploaded to R2, never committed)
+pipeline/output/

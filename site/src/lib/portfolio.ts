@@ -1,8 +1,9 @@
-import type { GraphData, PipelineMeta, ProjectEntry, ProjectsFile } from "@jacklabbe/shared";
+import { readFile } from "node:fs/promises";
+import type { AiActivityFile, GraphData, PipelineMeta, ProjectEntry, ProjectsFile } from "@jacklabbe/shared";
 import { hiddenRepos } from "../data/site";
 
 /*
- * Data from the GitHub pipeline (pipeline/), read once at build time. The site is rebuilt after each pipeline run,
+ * Data from the pipelines in pipeline/ (GitHub, and AI activity from the Mac mini), read once at build time. The site is rebuilt after each pipeline run,
  * so pages stay static and nothing loads after the page appears. A failed fetch gives null and the page shows an
  * empty state instead of failing the build.
  */
@@ -20,15 +21,29 @@ async function getJson<T>(file: string): Promise<T | null> {
     }
 }
 
-let cached: Promise<{ graph: GraphData | null; projects: ProjectsFile | null; meta: PipelineMeta | null }> | null =
-    null;
+/** AI_ACTIVITY_FILE points at a local ai-activity.json, to preview the chart before uploading one. */
+async function getAiActivity(): Promise<AiActivityFile | null> {
+    const localFile = process.env.AI_ACTIVITY_FILE;
+    if (!localFile) return getJson<AiActivityFile>("ai-activity.json");
+    return JSON.parse(await readFile(localFile, "utf8")) as AiActivityFile;
+}
 
-export function loadPortfolio() {
+interface Portfolio {
+    graph: GraphData | null;
+    projects: ProjectsFile | null;
+    meta: PipelineMeta | null;
+    aiActivity: AiActivityFile | null;
+}
+
+let cached: Promise<Portfolio> | null = null;
+
+export function loadPortfolio(): Promise<Portfolio> {
     cached ??= Promise.all([
         getJson<GraphData>("graph.json"),
         getJson<ProjectsFile>("projects.json"),
         getJson<PipelineMeta>("meta.json"),
-    ]).then(([graph, projects, meta]) => ({ graph, projects, meta }));
+        getAiActivity(),
+    ]).then(([graph, projects, meta, aiActivity]) => ({ graph, projects, meta, aiActivity }));
     return cached;
 }
 

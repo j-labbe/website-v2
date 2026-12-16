@@ -1,17 +1,18 @@
 ---
-import type { ContributionDay, GraphData } from "@jacklabbe/shared";
+import type { ActivityDay } from "@jacklabbe/shared";
+import type { Activity } from "../lib/activity";
 import { formatDate } from "../lib/format";
 
 interface Props {
-    graph: GraphData;
+    activity: Activity;
 }
 
-const { graph } = Astro.props;
+const { activity } = Astro.props;
 const asDate = (day: string) => new Date(`${day}T00:00:00Z`);
 
 // Columns are weeks starting on Sunday; pad the first week so each day lands on its weekday's row.
-const lead = asDate(graph.days[0]?.date ?? graph.rangeStart).getUTCDay();
-const cells: (ContributionDay | null)[] = [...Array<null>(lead).fill(null), ...graph.days];
+const lead = asDate(activity.days[0].date).getUTCDay();
+const cells: (ActivityDay | null)[] = [...Array<null>(lead).fill(null), ...activity.days];
 const weekCount = Math.ceil(cells.length / 7);
 
 // A month label sits over the first week that starts in that month.
@@ -24,8 +25,15 @@ for (let week = 0; week < weekCount; week++) {
     if (date.getUTCDate() <= 7 && week > 0) months.push({ column: week + 1, label: monthFormat.format(date) });
 }
 
-const summary = `${graph.totalContributions.toLocaleString("en-US")} contributions from ${formatDate(asDate(graph.rangeStart))} to ${formatDate(asDate(graph.rangeEnd))}`;
-const plural = (count: number) => (count === 1 ? "contribution" : "contributions");
+/** Four steps of color above zero: 1–25, 26–50, 51–75, 76–100. */
+const level = (score: number) => (score === 0 ? 0 : Math.ceil(score / 25));
+const first = activity.days[0].date;
+const last = activity.days.at(-1)!.date;
+const summary = `Daily activity from ${formatDate(asDate(first))} to ${formatDate(asDate(last))}`;
+const label = (day: ActivityDay) =>
+    day.score === 0
+        ? `No activity on ${formatDate(asDate(day.date))}`
+        : `Activity ${day.score} of 100 on ${formatDate(asDate(day.date))}`;
 ---
 
 <figure class="activity" data-activity>
@@ -38,10 +46,7 @@ const plural = (count: number) => (count === 1 ? "contribution" : "contributions
                 {
                     cells.map((day) =>
                         day ? (
-                            <span
-                                data-level={day.level}
-                                data-label={`${day.count} ${plural(day.count)} on ${formatDate(asDate(day.date))}`}
-                            />
+                            <span data-level={level(day.score)} data-label={label(day)} />
                         ) : (
                             <span data-pad />
                         ),
