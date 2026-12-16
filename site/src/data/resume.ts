@@ -5,7 +5,7 @@
 
 /** The summary at the top of the page. Written by Claude (Dec 16 2026); Muse Wonder wrote the first version. */
 export const summary =
-    "Full stack and AI engineer who builds systems end to end, from the data platform to the AI layer to the app people use. I lead discovery and architecture on long and short engagements for nonprofit, education, finance, pharmaceutical, and security clients, building for the long term so the work stays scalable, secure, and right for each one.";
+    "Full-stack and AI engineer focused on building end-to-end systems that solve important problems. I operate across the entire stack, moving from data and backend APIs through the AI layer to the frontend experience. I lead discovery and architecture on both short and long engagements, always building for the long term so systems remain scalable, secure, and reliable.";
 
 /** "YYYY-MM" */
 type Month = string;
@@ -262,7 +262,7 @@ export const projects: Project[] = [
     // Personal project bullets written by Muse Wonder (Dec 2026).
     {
         name: "Prox",
-        start: "Nov 2026",
+        start: "Jul 2026",
         stack: ["Go", "Swift", "ClickHouse", "OpenTelemetry"],
         highlights: [
             "Forked an open source Go proxy. Extended it to capture AI requests from all Macs into ClickHouse on home NAS.",
@@ -272,7 +272,7 @@ export const projects: Project[] = [
     },
     {
         name: "Proxlytics",
-        start: "Nov 2026",
+        start: "Jul 2026",
         stack: ["React", "TypeScript", "ClickHouse", "Server-sent events", "Web Push"],
         highlights: [
             "Built a React and TypeScript dashboard with an API in the same process to track requests, tokens, models, tools, sessions, and subscription limits over time.",
