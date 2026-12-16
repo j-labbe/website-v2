@@ -87,15 +87,15 @@ export const engagements: Engagement[] = [
         start: "2023-09",
         highVelocity: "parts",
         lead: "lead",
-        stack: ["LangGraph", "LangChain", "Snowflake", "React", "NLP", "TLA+", "Lean", "Salesforce", "Docker"],
+        stack: ["LangGraph", "LangChain", "Snowflake", "React", "NLP", "TLA+", "Lean", "Salesforce", "Tableau", "Docker"],
         highlights: [
             "Applied TLA+ and Lean formal verification and designed agent feedback loops to ship features faster, with minimal bugs and in line with the product vision.",
         ],
-        // A first split of the CV bullets by project, for Jack to confirm or regroup when he dictates the details.
+        // Split by Jack (Dec 16 2026). The search platform's place among these is still to confirm.
         projects: [
             {
                 name: "Grant data ingestion application",
-                kind: "AI engineering",
+                kind: "Software, AI, and architecture",
                 highlights: [
                     "Led client discovery with nonprofit stakeholders, translating operational pain points into requirements and prototypes that defined the application's scope.",
                     "Led roadmap, architecture, client delivery, and full-stack development as the sole active developer for an AI ingestion application in early internal rollout.",
@@ -103,6 +103,15 @@ export const engagements: Engagement[] = [
                     "Established validation gates that reject incompatible inputs and route uncertain mappings to human review before deterministic execution.",
                     "Built a React interface that let nontechnical users compare source data with parsed output before approving transformation rules.",
                     "Implemented AI grant tagging with criteria-based auto-approval before batch uploads to downstream systems.",
+                ],
+            },
+            {
+                name: "Analytics and organization-wide data platform",
+                kind: "Data engineering and platform admin",
+                highlights: [
+                    "Serve as the ongoing data engineer and platform administrator for the analytics team and organization-wide data work.",
+                    "Developed a robust ETL process in Salesforce to routinely transfer data into Snowflake, incorporating an error notification system for seamless data flow.",
+                    "Trained 4 to 6 BI analysts in tailored sessions to build Snowflake reports without engineering support.",
                 ],
             },
             {
@@ -114,12 +123,11 @@ export const engagements: Engagement[] = [
                 ],
             },
             {
-                name: "Snowflake data platform",
+                name: "Analytics hub modernization",
                 kind: "Data engineering",
                 highlights: [
+                    "Modernized the analytics hub, moving reporting from Qlik to Tableau with Snowflake as the data platform.",
                     "Spearheaded migration of data transformation logic from Tableau Prep to Snowflake, resulting in a 98% efficiency improvement, greater scalability, and streamlined data governance.",
-                    "Developed a robust ETL process in Salesforce to routinely transfer data into Snowflake, incorporating an error notification system for seamless data flow.",
-                    "Trained 4 to 6 BI analysts in tailored sessions to build Snowflake reports without engineering support.",
                 ],
             },
         ],
