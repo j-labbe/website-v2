@@ -32,7 +32,7 @@ export const pages: PageLink[] = [
 ];
 
 /** Kept quiet on purpose: a footer link only, not in the page list or the header. */
-export const workLink = { href: "/work", label: "Work with me" };
+export const contactLink = { href: "/contact", label: "Contact" };
 
 export const profiles = [
     { href: "https://github.com/j-labbe", label: "GitHub" },
@@ -43,29 +43,9 @@ export const profiles = [
 /** Public repositories to leave off the Projects page. */
 export const hiddenRepos = ["neetcode-submissions", "git-demo", "website-v2", "wedding-website"];
 
-// placeholder: everything below
-export const work = {
-    intro: "I take on a small number of projects at a time, usually putting AI into a product that already has users, or building the data and search underneath it.",
-    services: [
-        {
-            title: "AI features in production",
-            body: "Taking an LLM feature from a demo to something you can ship: retrieval, prompts, evaluation, and the controls that keep output on tone.",
-        },
-        {
-            title: "Data platforms and search",
-            body: "Pipelines, warehouses, and semantic search that people can query without asking an engineer.",
-        },
-        {
-            title: "Full-stack web and iOS apps",
-            body: "Web apps, internal tools, and iOS apps, built end to end and handed over with docs.",
-        },
-    ],
-    steps: [
-        { title: "Email me", body: "A few lines on what you're building and where it's stuck." },
-        { title: "Scope it", body: "A short call to agree on the problem and what done looks like." },
-        { title: "Get a plan", body: "A written plan with the cost and timeline before any work starts." },
-    ],
-    closing: "Email is the fastest way to reach me.",
+// placeholder
+export const contact = {
+    intro: "Email is the best way to reach me.",
 };
 
 // placeholder

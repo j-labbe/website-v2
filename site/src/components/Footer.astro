@@ -1,5 +1,5 @@
 ---
-import { profiles, site, workLink } from "../data/site";
+import { profiles, site, contactLink } from "../data/site";
 
 const year = new Date().getFullYear();
 ---
@@ -9,14 +9,17 @@ const year = new Date().getFullYear();
         <span>© {year} {site.name}</span>
         <ul>
             {
-                profiles.map((profile) => (
-                    <li>
-                        <a href={profile.href}>{profile.label}</a>
-                    </li>
-                ))
+                // Email lives on the Contact page; listing both here would say the same thing twice.
+                profiles
+                    .filter((profile) => !profile.href.startsWith("mailto:"))
+                    .map((profile) => (
+                        <li>
+                            <a href={profile.href}>{profile.label}</a>
+                        </li>
+                    ))
             }
             <li><a href="/rss.xml">RSS</a></li>
-            <li><a href={workLink.href}>{workLink.label}</a></li>
+            <li><a href={contactLink.href}>{contactLink.label}</a></li>
         </ul>
     </div>
 </footer>
