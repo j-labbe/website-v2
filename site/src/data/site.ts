@@ -7,7 +7,7 @@
 
 export const site = {
     name: "Jack Labbe",
-    role: "Software / AI Engineer",
+    role: "Full Stack & AI Engineer",
     url: "https://jacklabbe.com",
     email: "jack.labbe@icloud.com",
     // placeholder

@@ -14,7 +14,7 @@ export default function buildTools(getSnapshot: () => Promise<WebMCPSnapshot>): 
                 const snapshot = await getSnapshot();
 
                 return toTextResult({
-                    role: "Software / AI Engineer",
+                    role: "Full Stack & AI Engineer",
                     about: snapshot.about || "",
                     hasGraph: !!snapshot.graph,
                     hasProjects: !!snapshot.projects,
