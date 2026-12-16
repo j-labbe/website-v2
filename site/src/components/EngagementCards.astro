@@ -184,7 +184,7 @@ engagements.forEach((engagement, index) => {
     };
 
     for (const card of cards) {
-        card.addEventListener("click", (event) => {
+        card.addEventListener("click", () => {
             const opening = !isOpen(card);
             const row = card.closest(".pair");
             const sameRow = cards.some((other) => other !== card && isOpen(other) && other.closest(".pair") === row);
