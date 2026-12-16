@@ -24,8 +24,8 @@ export interface Engagement {
      * "parts" when only some of it was (its tooltip says so).
      */
     highVelocity?: "whole" | "parts";
-    /** Jack led it: discovery, architecture, and direction. Shows a blue "Lead" tag. */
-    lead?: boolean;
+    /** Jack led ("lead") or co-led ("co-lead") discovery, architecture, and direction. Shows a blue tag. */
+    lead?: "lead" | "co-lead";
     /** A blog post about it, by its path under /blog (e.g. "my-post" or "archive/homelab"). */
     post?: string;
     stack: string[];
@@ -69,8 +69,8 @@ export const engagements: Engagement[] = [
         sector: "Non-profit",
         start: "2023-09",
         highVelocity: "parts",
-        lead: true,
-        stack: ["LangGraph", "LangChain", "Snowflake Cortex", "React", "NLP", "TLA+", "Lean", "Salesforce", "Docker"],
+        lead: "lead",
+        stack: ["LangGraph", "LangChain", "Snowflake", "React", "NLP", "TLA+", "Lean", "Salesforce", "Docker"],
         highlights: [
             "Led client discovery with nonprofit stakeholders, translating operational pain points into requirements and prototypes that defined the application's scope.",
             "Led roadmap, architecture, client delivery, and full-stack development as the sole active developer for an AI ingestion application in early internal rollout.",
@@ -92,7 +92,7 @@ export const engagements: Engagement[] = [
         start: "2026-03",
         end: "2026-06",
         highVelocity: "whole",
-        lead: true,
+        lead: "lead",
         stack: ["LangGraph", "LangSmith", "Pydantic", "BM25", "Anthropic", "OpenAI"],
         highlights: [
             "Led product strategy, feature development, maintenance, and support for an agentic RFP platform used by partners and senior directors.",
@@ -108,7 +108,7 @@ export const engagements: Engagement[] = [
         start: "2026-01",
         end: "2026-04",
         highVelocity: "whole",
-        lead: true,
+        lead: "lead",
         stack: ["AWS EC2", "Redis", "Docker", "Load testing"],
         highlights: [
             "Led end-to-end design, load testing, releases, and support for a PDF API service on a constrained t2.micro EC2 instance, sized for client-estimated peaks near 800 concurrent users.",
@@ -137,8 +137,19 @@ export const engagements: Engagement[] = [
         start: "2024-12",
         end: "2025-07",
         highVelocity: "whole",
-        lead: true,
-        stack: ["Python", "Snowpark", "Snowflake", "Informatica", "OpenTelemetry"],
+        lead: "co-lead",
+        stack: [
+            "Python",
+            "Snowpark",
+            "Snowflake",
+            "Informatica",
+            "OpenTelemetry",
+            "Workday",
+            "Oracle",
+            "Ellucian Banner",
+            "REST",
+            "SOAP",
+        ],
         highlights: [
             "Replaced serial Informatica execution with multithreaded Python orchestration in Snowflake, reducing downstream latency 40%.",
             "Consolidated disparate metadata into a single orchestration and monitoring platform.",
@@ -152,6 +163,7 @@ export const engagements: Engagement[] = [
         sector: "Security",
         start: "2023-09",
         end: "2025-04",
+        lead: "lead",
         stack: ["Snowflake", "Snowpark", "Python", "MDM"],
         highlights: [
             "Architected and implemented a secure enterprise-grade Snowflake environment for a cloud data platform initiative, ensuring compliance with industry best practices and governance standards.",

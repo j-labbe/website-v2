@@ -7,7 +7,10 @@ interface Props {
 
 const { engagements } = Astro.props;
 
-const LEAD_TIP = "Led discovery, architecture, and project direction";
+const LEAD = {
+    lead: { label: "Lead", tip: "Led discovery, architecture, and project direction" },
+    "co-lead": { label: "Co-lead", tip: "Co-led discovery, architecture, and project direction" },
+};
 const VELOCITY_TIP = {
     whole: "Project was delivered at an accelerated speed",
     parts: "Parts of this project were delivered at an accelerated speed",
@@ -49,84 +52,144 @@ const counts = [
     dated.length === clients.length && `${longTerm} long-term, ${clients.length - longTerm} short-term`,
     internal > 0 && `plus ${internal} internal products`,
 ].filter(Boolean);
+
+/** Pairs of cards, each pair one row. An odd last card gets a row of its own. */
+const rows: { engagement: Engagement; index: number }[][] = [];
+engagements.forEach((engagement, index) => {
+    if (index % 2 === 0) rows.push([]);
+    rows[rows.length - 1].push({ engagement, index });
+});
 ---
 
 <p class="counts mono">{counts.join(" · ")}</p>
 
-<ul class="cards">
+{/* Cards sit two to a row. A card's details open in a panel under its whole row, so the bullets use the full width. */}
+<div class="cards">
     {
-        engagements.map((engagement, index) => {
-            const length = term(engagement);
-            const leadTipId = `lead-tip-${index}`;
-            const tipId = `velocity-tip-${index}`;
-            return (
-                <li>
-                    <details class="card" name="engagement">
-                        <summary>
-                            <span class="card-top">
-                                <span class="sector-line">
-                                    <span class="sector mono">{engagement.sector}</span>
-                                    {engagement.lead && (
-                                        <span class="badge badge-lead mono" aria-describedby={leadTipId}>
-                                            <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path
-                                                    d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
-                                                    fill="none"
-                                                    stroke="currentColor"
-                                                    stroke-width="2.25"
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                />
-                                            </svg>
-                                            Lead
-                                            <span class="tip" id={leadTipId} role="tooltip">
-                                                {LEAD_TIP}
+        rows.map((row) => (
+            <div class="pair">
+                {row.map(({ engagement, index }) => {
+                    const length = term(engagement);
+                    const leadTipId = `lead-tip-${index}`;
+                    const tipId = `velocity-tip-${index}`;
+                    const col = row.length === 1 ? "full" : index % 2 === 0 ? "1" : "2";
+                    return (
+                        <Fragment>
+                            <button
+                                class="card"
+                                type="button"
+                                id={`card-${index}`}
+                                data-col={col}
+                                aria-expanded="false"
+                                aria-controls={`panel-${index}`}
+                            >
+                                <span class="card-top">
+                                    <span class="sector-line">
+                                        <span class="sector mono">{engagement.sector}</span>
+                                        {engagement.lead && (
+                                            <span class="badge badge-lead mono" aria-describedby={leadTipId}>
+                                                <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path
+                                                        d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                                                        fill="none"
+                                                        stroke="currentColor"
+                                                        stroke-width="2.25"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                    />
+                                                </svg>
+                                                {LEAD[engagement.lead].label}
+                                                <span class="tip" id={leadTipId} role="tooltip">
+                                                    {LEAD[engagement.lead].tip}
+                                                </span>
                                             </span>
-                                        </span>
-                                    )}
-                                    {engagement.highVelocity && (
-                                        <span class="badge badge-hot mono" aria-describedby={tipId}>
-                                            <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
-                                                <path
-                                                    d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"
-                                                    fill="currentColor"
-                                                />
-                                            </svg>
-                                            High velocity
-                                            <span class="tip" id={tipId} role="tooltip">
-                                                {VELOCITY_TIP[engagement.highVelocity]}
+                                        )}
+                                        {engagement.highVelocity && (
+                                            <span class="badge badge-hot mono" aria-describedby={tipId}>
+                                                <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+                                                    <path
+                                                        d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"
+                                                        fill="currentColor"
+                                                    />
+                                                </svg>
+                                                High velocity
+                                                <span class="tip" id={tipId} role="tooltip">
+                                                    {VELOCITY_TIP[engagement.highVelocity]}
+                                                </span>
                                             </span>
-                                        </span>
-                                    )}
+                                        )}
+                                    </span>
+                                    <svg class="chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                                        <path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.25" />
+                                    </svg>
                                 </span>
-                                <svg class="chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-                                    <path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.25" />
-                                </svg>
-                            </span>
-                            <span class="client">{engagement.client}</span>
-                            {length && <span class="length mono">{length.label}</span>}
-                            <span class="stack">
-                                {engagement.stack.map((item) => (
-                                    <span class="tag mono">{item}</span>
-                                ))}
-                            </span>
-                        </summary>
-                        <ul class="highlights">
-                            {engagement.highlights.map((highlight) => (
-                                <li>{highlight}</li>
-                            ))}
-                        </ul>
-                        {engagement.post && (
-                            <a class="write-up" href={`/blog/${engagement.post}`}>
-                                Read the write-up <span aria-hidden="true">→</span>
-                            </a>
-                        )}
-                    </details>
-                </li>
-            );
-        })
+                                <span class="client" id={`client-${index}`}>{engagement.client}</span>
+                                {length && <span class="length mono">{length.label}</span>}
+                                <span class="stack">
+                                    {engagement.stack.map((item) => (
+                                        <span class="tag mono">{item}</span>
+                                    ))}
+                                </span>
+                            </button>
+                            <div class="panel" id={`panel-${index}`} role="region" aria-labelledby={`client-${index}`}>
+                                <ul class="highlights">
+                                    {engagement.highlights.map((highlight) => (
+                                        <li>{highlight}</li>
+                                    ))}
+                                </ul>
+                                {engagement.post && (
+                                    <a class="write-up" href={`/blog/${engagement.post}`}>
+                                        Read the write-up <span aria-hidden="true">→</span>
+                                    </a>
+                                )}
+                            </div>
+                        </Fragment>
+                    );
+                })}
+            </div>
+        ))
     }
-</ul>
+</div>
+
+<noscript>
+    <style>
+        .cards .pair {
+            display: flex !important;
+            flex-direction: column;
+        }
+        .cards .panel {
+            display: block !important;
+            height: auto !important;
+        }
+    </style>
+</noscript>
+
+<script>
+    // One card open at a time. Switching between the two cards of a row swaps the panel at once; anything else
+    // slides closed and open.
+    const cards = [...document.querySelectorAll<HTMLButtonElement>(".cards .card")];
+    const panelOf = (card: HTMLButtonElement) => document.getElementById(card.getAttribute("aria-controls") ?? "");
+    const isOpen = (card: HTMLButtonElement) => card.getAttribute("aria-expanded") === "true";
+
+    const setOpen = (card: HTMLButtonElement, open: boolean, instant: boolean) => {
+        const panel = panelOf(card);
+        card.setAttribute("aria-expanded", String(open));
+        panel?.classList.toggle("instant", instant);
+        panel?.classList.toggle("open", open);
+    };
+
+    for (const card of cards) {
+        card.addEventListener("click", (event) => {
+            const opening = !isOpen(card);
+            const row = card.closest(".pair");
+            const sameRow = cards.some((other) => other !== card && isOpen(other) && other.closest(".pair") === row);
+            for (const other of cards) {
+                if (other !== card && isOpen(other)) setOpen(other, false, opening && other.closest(".pair") === row);
+            }
+            setOpen(card, opening, opening && sameRow);
+        });
+    }
+</script>
 
 <style>
     .counts {
@@ -135,53 +198,86 @@ const counts = [
 
     .cards {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1px;
         background: var(--line);
         border: 1px solid var(--line);
-        list-style: none;
-    }
-
-    .cards > li {
-        display: grid;
-        background: var(--bg);
-    }
-
-    /* An odd card out spans the row, so no empty cell shows the grid's line color. */
-    .cards > li:last-child:nth-child(odd) {
-        grid-column: 1 / -1;
-    }
-
-    /* A card opens in place, and only one at a time (the shared name), so the grid never reshuffles. */
-    .card {
-        height: 100%;
         interpolate-size: allow-keywords;
-        transition: background-color 150ms ease;
     }
 
-    .card::details-content {
-        block-size: 0;
-        overflow: clip;
-        transition:
-            block-size 260ms var(--ease-out),
-            content-visibility 260ms allow-discrete;
+    /* Two cards on top, then the open card's panel across both columns. The column gap shows the line color. */
+    .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 1px;
+        background: var(--line);
     }
 
-    .card[open]::details-content {
-        block-size: auto;
+    .card[data-col="1"] {
+        grid-area: 1 / 1;
     }
 
-    summary {
+    .card[data-col="2"] {
+        grid-area: 1 / 2;
+    }
+
+    .card[data-col="full"] {
+        grid-area: 1 / 1 / 2 / -1;
+    }
+
+    .card {
         display: grid;
         align-content: start;
         gap: 8px;
+        width: 100%;
+        height: 100%;
         padding: 18px 20px 20px;
+        border: 0;
+        background: var(--bg);
+        color: inherit;
+        font: inherit;
+        text-align: left;
         cursor: pointer;
-        list-style: none;
+        transition: background-color 150ms ease;
     }
 
-    summary::-webkit-details-marker {
+    .card:focus-visible {
+        outline: 1px solid var(--accent);
+        outline-offset: -1px;
+    }
+
+    /* The open card and its panel share one surface, like a tab. The other card in the row keeps a line under it. */
+    .card[aria-expanded="true"] {
+        background: var(--surface);
+    }
+
+    .pair:has(.panel.open) .card[aria-expanded="false"] {
+        box-shadow: inset 0 -1px var(--line);
+    }
+
+    .panel {
         display: none;
+        grid-area: 2 / 1 / 3 / -1;
+        height: 0;
+        overflow: clip;
+        background: var(--surface);
+        transition:
+            height 260ms var(--ease-out),
+            display 260ms allow-discrete;
+    }
+
+    .panel.open {
+        display: block;
+        height: auto;
+    }
+
+    @starting-style {
+        .panel.open {
+            height: 0;
+        }
+    }
+
+    .panel.instant {
+        transition: none;
     }
 
     .card-top {
@@ -267,7 +363,7 @@ const counts = [
         }
     }
 
-    summary:focus-visible .tip {
+    .card:focus-visible .tip {
         opacity: 1;
         transform: translate(-50%, 0) scale(1);
     }
@@ -280,7 +376,7 @@ const counts = [
             color 150ms ease;
     }
 
-    .card[open] .chevron {
+    .card[aria-expanded="true"] .chevron {
         transform: rotate(90deg);
         color: var(--ink);
     }
@@ -315,7 +411,7 @@ const counts = [
             background: var(--surface);
         }
 
-        summary:hover .chevron {
+        .card:hover .chevron {
             color: var(--ink);
         }
     }
@@ -324,7 +420,7 @@ const counts = [
         display: grid;
         gap: 6px;
         margin: 0;
-        padding: 0 20px 20px 36px;
+        padding: 2px 20px 20px 36px;
         color: var(--ink-2);
         font-size: 14px;
     }
@@ -350,21 +446,34 @@ const counts = [
         }
     }
 
+    /* One column: each panel opens right under its own card. */
     @media (max-width: 640px) {
-        .cards {
+        .pair {
             grid-template-columns: minmax(0, 1fr);
+        }
+
+        .pair > * {
+            grid-area: auto !important;
+        }
+
+        .card[data-col="2"] {
+            border-top: 1px solid var(--line);
+        }
+
+        .pair:has(.panel.open) .card[aria-expanded="false"] {
+            box-shadow: none;
         }
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .card::details-content,
+        .panel,
         .chevron {
             transition: none;
         }
 
         .tip,
         .badge:hover .tip,
-        summary:focus-visible .tip {
+        .card:focus-visible .tip {
             transform: translate(-50%, 0);
         }
     }
@@ -372,21 +481,35 @@ const counts = [
     /* On paper every card is open, in one column, with black text. */
     @media print {
         .cards {
-            grid-template-columns: minmax(0, 1fr);
             background: #fff;
             border-color: #ddd;
             gap: 0;
         }
 
-        .cards > li {
+        .pair {
+            grid-template-columns: minmax(0, 1fr);
             background: #fff;
-            border-top: 1px solid #ddd;
-            break-inside: avoid;
         }
 
-        .card::details-content {
-            block-size: auto;
-            content-visibility: visible;
+        .pair > * {
+            grid-area: auto !important;
+        }
+
+        .card,
+        .panel {
+            background: #fff !important;
+            box-shadow: none !important;
+        }
+
+        .card {
+            border-top: 1px solid #ddd;
+            break-after: avoid;
+        }
+
+        .panel {
+            display: block;
+            height: auto;
+            break-inside: avoid;
         }
 
         .chevron {

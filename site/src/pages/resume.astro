@@ -131,24 +131,6 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
 
 <script>
     document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
-
-    // The printed resume shows every engagement. Cards share a name so only one opens on screen; lift that while
-    // printing, then put each card back the way it was.
-    const cards = [...document.querySelectorAll<HTMLDetailsElement>("details.card")];
-    let before: boolean[] = [];
-    window.addEventListener("beforeprint", () => {
-        before = cards.map((card) => card.open);
-        for (const card of cards) {
-            card.removeAttribute("name");
-            card.open = true;
-        }
-    });
-    window.addEventListener("afterprint", () => {
-        cards.forEach((card, index) => {
-            card.open = before[index] ?? false;
-            card.setAttribute("name", "engagement");
-        });
-    });
 </script>
 
 <style>
