@@ -4,7 +4,7 @@ import Arrow from "../../components/Arrow.astro";
 import PageHead from "../../components/PageHead.astro";
 import Base from "../../layouts/Base.astro";
 import { formatDate, formatIsoDay } from "../../lib/format";
-import { getPostGroups, postTransitionName, readingMinutes, type Post } from "../../lib/posts";
+import { getPostGroups, postPath, readingMinutes, type Post } from "../../lib/posts";
 import "../../styles/prose.css";
 
 export async function getStaticPaths() {
@@ -31,8 +31,8 @@ const { project } = post.data;
 ---
 
 <Base title={post.data.title} description={post.data.description} ogType="article">
-    <PageHead title={post.data.title} transitionName={postTransitionName(post)}>
-        <a slot="above" class="back mono" href="/blog">← Blog</a>
+    <PageHead title={post.data.title} href={postPath(post)}>
+        <a slot="above" class="back mono" href="/blog" data-vt-link="/blog">← Blog</a>
         <p class="meta mono">
             <time datetime={formatIsoDay(post.data.date)}>{formatDate(post.data.date)}</time>
             <span aria-hidden="true">·</span>
@@ -77,9 +77,9 @@ const { project } = post.data;
                             ({ post: sibling, label }) =>
                                 sibling && (
                                     <li>
-                                        <a class="row" href={`/blog/${sibling.id}`}>
+                                        <a class="row" href={postPath(sibling)}>
                                             <span class="mono muted">{label}</span>
-                                            <span class="sibling-title" style={`view-transition-name: ${postTransitionName(sibling)}`}>
+                                            <span class="sibling-title" data-vt-link={postPath(sibling)}>
                                                 {sibling.data.title}
                                             </span>
                                             <Arrow />

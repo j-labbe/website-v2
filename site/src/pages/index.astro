@@ -2,7 +2,6 @@
 import Base from "../layouts/Base.astro";
 import { pages, site } from "../data/site";
 
-const pageTransition = (href: string) => `page${href.replace(/\//g, "-")}`;
 ---
 
 <Base bare>
@@ -26,7 +25,7 @@ const pageTransition = (href: string) => `page${href.replace(/\//g, "-")}`;
                     pages.map((page) => (
                         <li>
                             <a class="row" href={page.href}>
-                                <span class="label" style={`view-transition-name: ${pageTransition(page.href)}`}>
+                                <span class="label" data-vt-link={page.href}>
                                     {page.label}
                                 </span>
                                 <span class="desc">{page.description}</span>

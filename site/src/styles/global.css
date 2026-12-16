@@ -66,9 +66,10 @@ body {
     text-rendering: optimizeLegibility;
 }
 
-/* The two vertical rules. Fixed, so they run the full height however short the page is. */
-body::before {
-    content: "";
+/* The two vertical rules. Fixed, so they run the full height however short the page is. A real element rather than a
+   pseudo-element so page transitions can hold it still (view-transition-name: rules). */
+.rules {
+    view-transition-name: rules;
     position: fixed;
     inset: 0;
     z-index: -1;
@@ -383,33 +384,66 @@ a.row:active {
 }
 
 /* ── Page transitions ─────────────────────────────────────────────────────────────────────────────────────────────
- * Same-site links cross-fade with the View Transitions API, with no script. The old page lifts away quickly, the new
- * one settles in a little slower, and a link label that names the next page's heading (view-transition-name) moves
- * into place as that heading. Browsers without support navigate normally.
+ * Same-site links cross-fade with the View Transitions API. The old page lifts away quickly and the new one settles
+ * in a little slower. The link you clicked moves into place as the next page's heading, and the heading you left
+ * settles into the link back to it (PageTransitions.astro names those two pairs). Everything runs on opacity and
+ * transform only, so the compositor can draw it at the display's full rate. Browsers without support navigate
+ * normally.
  */
 
 @view-transition {
     navigation: auto;
 }
 
-::view-transition-old(root) {
+html[data-vt] * {
+    transition: none !important;
+}
+
+::view-transition-group(root) {
+    animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-old(*):only-child {
     animation: vt-leave 150ms var(--ease-out) both;
 }
 
-::view-transition-new(root) {
+::view-transition-new(root),
+::view-transition-new(*):only-child {
     animation: vt-enter 280ms var(--ease-out) 60ms both;
 }
 
-::view-transition-group(*) {
-    animation-duration: 340ms;
-    animation-timing-function: var(--ease-in-out);
+/* The moving pairs decelerate like an iOS push, and swap their snapshots fast so two copies of a title never linger. */
+::view-transition-group(vt-dest),
+::view-transition-group(vt-src) {
+    animation-duration: 360ms;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    transform-origin: 0 0;
+}
+
+::view-transition-old(vt-dest),
+::view-transition-old(vt-src),
+::view-transition-new(vt-dest),
+::view-transition-new(vt-src) {
+    animation-duration: 140ms;
+    animation-timing-function: linear;
+}
+
+/* A heading or link whose partner wasn't on screen moves with its page instead. */
+::view-transition-old(vt-dest):only-child,
+::view-transition-old(vt-src):only-child {
+    animation: vt-leave 150ms var(--ease-out) both;
+}
+
+::view-transition-new(vt-dest):only-child,
+::view-transition-new(vt-src):only-child {
+    animation: vt-enter 280ms var(--ease-out) 60ms both;
 }
 
 @keyframes vt-leave {
     to {
         opacity: 0;
         transform: translateY(-6px);
-        filter: blur(2px);
     }
 }
 
@@ -427,11 +461,13 @@ a.row:active {
         animation-duration: 0s !important;
     }
 
-    ::view-transition-old(root) {
+    ::view-transition-old(root),
+    ::view-transition-old(*):only-child {
         animation: vt-fade-out 150ms ease both !important;
     }
 
-    ::view-transition-new(root) {
+    ::view-transition-new(root),
+    ::view-transition-new(*):only-child {
         animation: vt-fade-in 200ms ease both !important;
     }
 
@@ -453,11 +489,30 @@ a.row:active {
     }
 }
 
-/* The header stays put while the page under it changes. */
+/* The header and the vertical rules stay put while the page under them changes. Old and new are the same picture, so
+   the new one shows from the first frame with no cross-fade. */
 .site-header {
     view-transition-name: site-header;
 }
 
-::view-transition-group(site-header) {
+::view-transition-group(site-header),
+::view-transition-group(rules),
+::view-transition-new(site-header),
+::view-transition-new(rules) {
     animation: none;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(rules) {
+    display: none;
+}
+
+/* Leaving or reaching the landing page, which has no header, the header goes and comes with the page. */
+::view-transition-old(site-header):only-child {
+    display: block;
+    animation: vt-leave 150ms var(--ease-out) both;
+}
+
+::view-transition-new(site-header):only-child {
+    animation: vt-enter 280ms var(--ease-out) 60ms both;
 }

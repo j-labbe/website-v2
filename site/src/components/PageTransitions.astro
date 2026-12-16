@@ -1,0 +1,112 @@
+---
+/**
+ * Pairs a page's heading with the link that led to it, for the cross-document view transition.
+ *
+ * Headings carry data-vt-title="<path>" and link labels carry data-vt-link="<path>". At the moment of a navigation,
+ * only two pairs get a view-transition-name, and only when on screen:
+ *   - vt-dest: the link to the next page (old page) and that page's heading (new page);
+ *   - vt-src: the heading of the page being left (old page) and the link back to it (new page).
+ * So a post title rises into the post's heading while "Blog" settles into the "← Blog" link, and nothing else floats
+ * free of the page. Anything left without a partner animates with the page (see global.css).
+ *
+ * While a transition runs it also switches off CSS transitions, so a hover under the resting cursor can't repaint
+ * the new page on the main thread. And it rewrites each pair's move from a width and height animation, which runs on the main thread, to a scale,
+ * which the compositor runs at the display's full rate.
+ *
+ * Inline and in <head> so the listeners exist before the browser fires pagereveal.
+ */
+---
+
+<script is:inline>
+    (() => {
+        const KEY = "vt-from";
+        const path = (url) => {
+            const p = new URL(url, location.href).pathname.replace(/\.html$/, "").replace(/\/index$/, "");
+            return p.length > 1 ? p.replace(/\/$/, "") : "/";
+        };
+        const onScreen = (el) => {
+            const r = el.getBoundingClientRect();
+            return r.width > 0 && r.bottom > 0 && r.top < innerHeight;
+        };
+        const clear = () => {
+            for (const el of document.querySelectorAll("[data-vt-title], [data-vt-link]")) el.style.viewTransitionName = "";
+        };
+        const name = (selector, value) => {
+            const el = [...document.querySelectorAll(selector)].find(onScreen);
+            if (el) el.style.viewTransitionName = value;
+        };
+        const attr = (key, value) => `[${key}="${CSS.escape(value)}"]`;
+
+        // Browsers without the Navigation API learn the destination from the last click on a same-site link.
+        let clicked = null;
+        addEventListener("click", (event) => {
+            const link = event.target instanceof Element && event.target.closest("a[href]");
+            clicked = link && link.origin === location.origin ? link.href : null;
+        }, true);
+
+        addEventListener("pageswap", (event) => {
+            clear();
+            if (!event.viewTransition) return;
+            const here = path(location.href);
+            const destUrl = event.activation?.entry?.url ?? clicked;
+            try {
+                sessionStorage.setItem(KEY, here);
+            } catch {}
+            if (!destUrl) return;
+            const dest = path(destUrl);
+            if (dest === here) return;
+            name(attr("data-vt-link", dest), "vt-dest");
+            name(attr("data-vt-title", here), "vt-src");
+        });
+
+        addEventListener("pagereveal", (event) => {
+            clear();
+            const vt = event.viewTransition;
+            let from = null;
+            try {
+                from = sessionStorage.getItem(KEY);
+                sessionStorage.removeItem(KEY);
+            } catch {}
+            const activationFrom = window.navigation?.activation?.from?.url;
+            if (activationFrom) from = path(activationFrom);
+            if (!vt) return;
+            // Hover fades under the resting cursor would repaint the new page on the main thread mid-transition.
+            document.documentElement.dataset.vt = "";
+            const here = path(location.href);
+            name(attr("data-vt-title", here), "vt-dest");
+            if (from && from !== here) name(attr("data-vt-link", from), "vt-src");
+
+            vt.ready.then(() => {
+                if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                // If a browser can't rewrite these, it keeps its own (slower) move; the transition still runs.
+                try {
+                    rewriteMoves();
+                } catch {}
+            }, () => {});
+            vt.finished.finally(() => {
+                clear();
+                delete document.documentElement.dataset.vt;
+            });
+        });
+
+        function rewriteMoves() {
+            for (const anim of document.getAnimations()) {
+                const target = anim.effect?.pseudoElement ?? "";
+                if (!/^::view-transition-group\(vt-(dest|src)\)$/.test(target)) continue;
+                const frames = anim.effect.getKeyframes();
+                const first = frames[0];
+                const last = frames[frames.length - 1];
+                const fromWidth = parseFloat(first.width);
+                const toWidth = parseFloat(last.width);
+                if (!fromWidth || !toWidth || !first.transform || !last.transform) continue;
+                // The snapshots fill the group's width and keep their aspect, so a uniform scale from the
+                // top-left corner draws exactly what the width animation would, without layout.
+                // CSS puts animation-timing-function on each keyframe, so the curve has to come along.
+                anim.effect.setKeyframes([
+                    { transform: `${first.transform} scale(${fromWidth / toWidth})`, easing: first.easing },
+                    { transform: last.transform },
+                ]);
+            }
+        }
+    })();
+</script>

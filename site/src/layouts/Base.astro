@@ -1,4 +1,5 @@
 ---
+import PageTransitions from "../components/PageTransitions.astro";
 import "@fontsource-variable/inter/opsz.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import interLatin from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
@@ -42,8 +43,10 @@ const webmcp = import.meta.env.PUBLIC_ENABLE_WEBMCP === "true";
         <meta name="twitter:card" content="summary" />
         <meta name="twitter:title" content={fullTitle} />
         <meta name="twitter:description" content={description} />
+        <PageTransitions />
     </head>
     <body>
+        <div class="rules" aria-hidden="true"></div>
         <a class="skip-link" href="#main">Skip to content</a>
         {!bare && <Header />}
         <main id="main">

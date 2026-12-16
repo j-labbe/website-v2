@@ -1,7 +1,7 @@
 ---
 import Arrow from "./Arrow.astro";
 import { formatDate, formatIsoDay } from "../lib/format";
-import { postTransitionName, readingMinutes, type Post } from "../lib/posts";
+import { postPath, readingMinutes, type Post } from "../lib/posts";
 
 interface Props {
     posts: Post[];
@@ -16,7 +16,7 @@ const { posts, lead = "date" } = Astro.props;
     {
         posts.map((post) => (
             <li>
-                <a class="row" href={`/blog/${post.id}`}>
+                <a class="row" href={postPath(post)}>
                     {lead === "client" && post.data.project ? (
                         <span class="lead mono">{post.data.project.client}</span>
                     ) : (
@@ -25,7 +25,7 @@ const { posts, lead = "date" } = Astro.props;
                         </time>
                     )}
                     <span class="body">
-                        <span class="title" style={`view-transition-name: ${postTransitionName(post)}`}>
+                        <span class="title" data-vt-link={postPath(post)}>
                             {post.data.title}
                         </span>
                         <span class="desc">{post.data.description}</span>

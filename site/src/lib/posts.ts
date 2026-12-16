@@ -23,7 +23,7 @@ export function readingMinutes(post: Post): number {
     return Math.max(1, Math.round(words / 230));
 }
 
-/** The view-transition name shared by a post's title in lists and its heading on the post page. */
-export function postTransitionName(post: Post): string {
-    return `post-${post.id.replace(/[^a-z0-9-]/gi, "-")}`;
+/** A post's URL path. Page transitions match a post's title in lists to its heading by this path. */
+export function postPath(post: Post): string {
+    return `/blog/${post.id}`;
 }
