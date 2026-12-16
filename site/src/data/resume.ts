@@ -74,6 +74,7 @@ export const engagements: Engagement[] = [
         highlights: [
             "Led client discovery with nonprofit stakeholders, translating operational pain points into requirements and prototypes that defined the application's scope.",
             "Led roadmap, architecture, client delivery, and full-stack development as the sole active developer for an AI ingestion application in early internal rollout.",
+            "Applied TLA+ and Lean formal verification and designed agent feedback loops to ship features faster, with minimal bugs and in line with the product vision.",
             "Designed a LangGraph and LangChain profiling workflow that maps unfamiliar grant data to a standard schema, using Snowflake Cortex Inference to meet client security requirements.",
             "Established validation gates that reject incompatible inputs and route uncertain mappings to human review before deterministic execution.",
             "Built a React interface that let nontechnical users compare source data with parsed output before approving transformation rules.",
@@ -133,7 +134,7 @@ export const engagements: Engagement[] = [
     },
     {
         client: "Large United States public education institution",
-        sector: "Public education",
+        sector: "Education",
         start: "2024-12",
         end: "2025-07",
         highVelocity: "whole",
@@ -156,6 +157,7 @@ export const engagements: Engagement[] = [
             "Developed and deployed an intelligent validation layer to proactively verify upstream data readiness, substantially decreasing job failures and ensuring data consistency across downstream processes.",
             "Integrated Informatica audit logs into downstream processes, automating previously manual triggers and ensuring timely, reliable data delivery.",
             "Instrumented data workflows with OpenTelemetry logging and critical-error email alerts.",
+            "Delivered REST and SOAP integrations between legacy and replacement Workday, Oracle, and Ellucian Banner systems to support a full ERP cutover under a month-long emergency deadline.",
         ],
     },
     {
@@ -171,14 +173,6 @@ export const engagements: Engagement[] = [
             "Automated manual workflows through robust ETL pipeline development, reducing manual effort by over 100 hours per month and accelerating business user time-to-insight.",
             "Designed and built an intuitive Master Data Management (MDM) web application, significantly increasing data trust among business users and reducing manual efforts around data quality processing.",
             "Implemented a comprehensive audit logging framework, providing detailed lineage tracking, improving data quality monitoring, and accelerating issue resolution.",
-        ],
-    },
-    {
-        client: "ERP migration clients",
-        sector: "Enterprise systems",
-        stack: ["Workday", "Oracle", "Ellucian Banner", "REST", "SOAP"],
-        highlights: [
-            "Delivered REST and SOAP integrations between legacy and replacement Workday, Oracle, and Ellucian Banner systems to support full ERP cutovers under month-long emergency deadlines.",
         ],
     },
     {
