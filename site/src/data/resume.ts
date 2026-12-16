@@ -39,6 +39,7 @@ export interface Project {
     link?: string;
     start: string;
     end?: string;
+    stack?: string[];
     highlights: string[];
 }
 
@@ -183,9 +184,51 @@ export const engagements: Engagement[] = [
 ];
 
 export const projects: Project[] = [
+    // Personal project bullets written by Muse Wonder (Dec 2026).
+    {
+        name: "Prox",
+        start: "Nov 2026",
+        stack: ["Go", "Swift", "ClickHouse", "OpenTelemetry"],
+        highlights: [
+            "Forked an open source Go proxy. Extended it to capture AI requests from all Macs into ClickHouse on home NAS.",
+            "Contributed 98 commits that added OpenTelemetry token parsing, durable per host outboxes, and incremental resumable transcript scanning.",
+            "Built a Swift macOS menu bar companion that shows a live capture flow diagram across every Mac.",
+        ],
+    },
+    {
+        name: "Proxlytics",
+        start: "Nov 2026",
+        stack: ["React", "TypeScript", "ClickHouse", "Server-sent events", "Web Push"],
+        highlights: [
+            "Built a React and TypeScript dashboard with an API in the same process to track requests, tokens, models, tools, sessions, and subscription limits over time.",
+            "Restricted every ClickHouse query to read only access with bound parameters and set per query memory and row limits.",
+            "Streamed new captures to a live tab over server sent events with deduplication. Sent encrypted Web Push alerts to phone at 90 percent weekly subscription usage.",
+        ],
+    },
+    {
+        name: "Venue Builder",
+        start: "Sep 2026",
+        stack: ["TypeScript", "React", "three.js", "Python", "Unreal Engine"],
+        highlights: [
+            "Rebuilt the wedding venue as an offline 3D model from its public scan and added real size placement for tables, flowers, signs, and decor.",
+            "Replaced a broken scan downloader with a Python extractor, converted Z-up coordinates to Y-up, and determined the undocumented cubemap face order through mesh tests.",
+            "Built drag, snap, rotate, undo, redo, and floor plan PNG export tools and planned 12 guest tables with 128 seats and aisle clearance checks.",
+        ],
+    },
+    {
+        name: "Pool heater integration",
+        start: "Oct 2026",
+        stack: ["Reverse engineering", "Python", "Bluetooth LE", "ESP32"],
+        highlights: [
+            "Reverse engineered the heater app from its React Native Hermes bundle and decompiled about one million lines without installing the app.",
+            "Traced cloud pre-registration, a filtered Bluetooth LE scan, and Wi-Fi provisioning and found standard ESP-IDF BLE provisioning with no security on the ESP32 module.",
+            "Wrote Python and Bash tools that used the app filter to scan and provision the heater from a Mac.",
+        ],
+    },
     {
         name: "My Workout Sync",
         start: "Mar 2025",
+        stack: ["Swift", "HealthKit", "Apache Arrow", "DuckDB"],
         end: "Dec 2025",
         highlights: [
             "Built a Swift iOS app that exported Apple Health and workout GPS data for fitness dashboards and large-scale analytics.",
@@ -198,10 +241,22 @@ export const projects: Project[] = [
         link: "https://portal.eigenx.com",
         start: "Jul 2023",
         end: "May 2024",
+        stack: ["Gatsby", "React", "TypeScript"],
         highlights: [
             "Led a Gatsby, React, and TypeScript portal rebuild that improved load speed about 60%.",
             "Migrated the legacy codebase to SSR and SSG patterns that improved interaction time about 80%.",
             "Established build-time checks, performance budgets, and telemetry to catch regressions as the portal grew.",
+        ],
+    },
+    {
+        name: "Homelab",
+        link: "/blog/archive/homelab",
+        start: "2020",
+        stack: ["Unraid", "Tailscale", "ClickHouse"],
+        highlights: [
+            "Started a homelab in 2020 on a self built Unraid server to keep personal data and backups at home instead of in the cloud.",
+            "Hosted the ClickHouse database that Prox writes to on the homelab and reached it privately over Tailscale.",
+            "Ran self hosted CI runners and background services on a Mac mini.",
         ],
     },
 ];

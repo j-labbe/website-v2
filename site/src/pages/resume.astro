@@ -59,6 +59,13 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
                             <p class="dates mono">{span(project.start, project.end)}</p>
                             <div class="role-body">
                                 <h3>{project.link ? <a href={project.link}>{project.name}</a> : project.name}</h3>
+                                {project.stack && (
+                                    <p class="stack">
+                                        {project.stack.map((item) => (
+                                            <span class="tag mono">{item}</span>
+                                        ))}
+                                    </p>
+                                )}
                                 <ul>
                                     {project.highlights.map((highlight) => (
                                         <li>{highlight}</li>
@@ -183,6 +190,19 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
     .roles {
         list-style: none;
         display: grid;
+    }
+
+    .stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .tag {
+        padding: 2px 7px;
+        border: 1px solid var(--line-strong);
+        color: var(--ink-2);
+        font-size: 11.5px;
     }
 
     .titles {
