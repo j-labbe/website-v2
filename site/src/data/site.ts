@@ -13,8 +13,8 @@ export const site = {
     // placeholder
     description: "Jack Labbe is a software and AI engineer working across data, AI, and full-stack engineering.",
     bio: [
-        "I'm a software engineer who builds things that solve real problems. I work across data, AI, and full stack engineering, building everything from search platforms and custom tooling to iOS apps that people actually use.",
-        "Currently I'm experimenting with what AI can do in production; things like fine-tuning tone and output in large-scale LLM deployments to building APIs that connect MCP servers and semantic search for seamless, data-rich experiences.",
+        "I'm a full-stack and AI engineer who builds systems that solve real problems. I work across data platforms, backend APIs, AI workflows, and frontend apps, building everything from enterprise search and ingestion tools to macOS utilities and iOS apps that people actually use.",
+        "Lately, I've been focused on making AI reliable in production. That includes designing agentic workflows with human-in-the-loop review, pairing LLMs with deterministic checks and formal verification, and building custom observability tools to track how models actually perform.",
     ],
 };
 
