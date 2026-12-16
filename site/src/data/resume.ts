@@ -4,10 +4,10 @@
  */
 
 import type { ImageMetadata } from "astro";
-import proxlyticsClients from "../assets/projects/proxlytics/clients-speed.png";
 import proxlyticsInsights from "../assets/projects/proxlytics/insights.png";
 import proxlyticsLimits from "../assets/projects/proxlytics/limits.png";
 import proxlyticsModels from "../assets/projects/proxlytics/models.png";
+import proxlyticsProjects from "../assets/projects/proxlytics/projects.png";
 import proxlyticsUsage from "../assets/projects/proxlytics/usage.png";
 
 /** The summary at the top of the page. Written by Claude (Dec 16 2026); Muse Wonder wrote the first version. */
@@ -288,8 +288,8 @@ export const projects: Project[] = [
             "Restricted every ClickHouse query to read only access with bound parameters and set per query memory and row limits.",
             "Streamed new captures to a live tab over server sent events with deduplication. Sent encrypted Web Push alerts to phone at 90 percent weekly subscription usage.",
         ],
-        // From Jack's MacBook screenshots (Dec 16 2026). The projects view is cropped to its bottom row, because its
-        // project list names private and client repositories.
+        // From Jack's MacBook screenshots (Dec 16 2026). The project names in the projects view are pixelated and
+        // blurred, because they name private and client repositories.
         images: [
             {
                 src: proxlyticsUsage,
@@ -300,7 +300,10 @@ export const projects: Project[] = [
                 alt: "Requests by provider and daily API-equivalent value, above a table of usage per model.",
             },
             { src: proxlyticsInsights, alt: "Insight cards above a heatmap of requests by weekday and hour." },
-            { src: proxlyticsClients, alt: "Requests by client app, and response timing per model." },
+            {
+                src: proxlyticsProjects,
+                alt: "Tokens per project with the names blurred, tool calls by agents, requests by client app, and response timing per model.",
+            },
             { src: proxlyticsLimits, alt: "Weekly subscription limits left for each coding agent." },
         ],
     },
