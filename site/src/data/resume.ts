@@ -84,47 +84,53 @@ export const engagements: Engagement[] = [
     {
         client: "International environmental non-profit",
         sector: "Non-profit",
-        start: "2023-09",
+        start: "2023-07",
         highVelocity: "parts",
         lead: "lead",
-        stack: ["LangGraph", "LangChain", "Snowflake", "React", "NLP", "TLA+", "Lean", "Salesforce", "Tableau", "Docker"],
+        stack: ["LangGraph", "LangChain", "Snowflake", "React", "NLP", "TLA+", "OpenAI", "Lean", "Salesforce", "Tableau", "Docker"],
         highlights: [
             "Applied TLA+ and Lean formal verification and designed agent feedback loops to ship features faster, with minimal bugs and in line with the product vision.",
         ],
-        // Split by Jack (Dec 16 2026). The search platform's place among these is still to confirm.
+        // Split and dated by Jack (Dec 16 2026). Most recent start first.
         projects: [
             {
                 name: "Grant data ingestion application",
                 kind: "Software, AI, and architecture",
+                start: "2026-05",
                 highlights: [
                     "Led client discovery with nonprofit stakeholders, translating operational pain points into requirements and prototypes that defined the application's scope.",
                     "Led roadmap, architecture, client delivery, and full-stack development as the sole active developer for an AI ingestion application in early internal rollout.",
-                    "Designed a LangGraph and LangChain profiling workflow that maps unfamiliar grant data to a standard schema, using Snowflake Cortex Inference to meet client security requirements.",
+                    "Designed a LangGraph and LangChain profiling workflow on the OpenAI API that maps unfamiliar grant data to a standard schema.",
                     "Established validation gates that reject incompatible inputs and route uncertain mappings to human review before deterministic execution.",
                     "Built a React interface that let nontechnical users compare source data with parsed output before approving transformation rules.",
                     "Implemented AI grant tagging with criteria-based auto-approval before batch uploads to downstream systems.",
                 ],
             },
             {
-                name: "Analytics and organization-wide data platform",
-                kind: "Data engineering and platform admin",
-                highlights: [
-                    "Serve as the ongoing data engineer and platform administrator for the analytics team and organization-wide data work.",
-                    "Developed a robust ETL process in Salesforce to routinely transfer data into Snowflake, incorporating an error notification system for seamless data flow.",
-                    "Trained 4 to 6 BI analysts in tailored sessions to build Snowflake reports without engineering support.",
-                ],
-            },
-            {
                 name: "Grant search platform",
                 kind: "Software engineering",
+                start: "2025-03",
+                end: "2025-08",
                 highlights: [
                     "Built an internal search platform across 250k keywords and 80k grants using NLP extraction, relevance scoring, and custom indexing.",
                     "Deployed the search platform's React frontend and backend API as Docker microservices on separate compute nodes.",
                 ],
             },
             {
+                name: "Analytics and organization-wide data platform",
+                kind: "Data engineering and platform admin",
+                start: "2023-07",
+                highlights: [
+                    "Serve as the ongoing data engineer and platform administrator for the analytics team and organization-wide data work.",
+                    "Developed a robust ETL process in Salesforce to routinely transfer data into Snowflake, incorporating an error notification system for seamless data flow.",
+                    "Trained 4 to 6 BI analysts in tailored sessions to build Snowflake reports without engineering support.",
+                    "Gathered pain points about raw data ingestion, which led to the grant data ingestion application.",
+                ],
+            },
+            {
                 name: "Analytics hub modernization",
                 kind: "Data engineering",
+                start: "2023-07",
                 highlights: [
                     "Modernized the analytics hub, moving reporting from Qlik to Tableau with Snowflake as the data platform.",
                     "Spearheaded migration of data transformation logic from Tableau Prep to Snowflake, resulting in a 98% efficiency improvement, greater scalability, and streamlined data governance.",

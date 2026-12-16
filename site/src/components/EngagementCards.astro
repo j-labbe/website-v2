@@ -160,10 +160,14 @@ engagements.forEach((engagement, index) => {
                                         <ul class="subs">
                                             {engagement.projects.map((project) => (
                                                 <li class="sub">
-                                                    <p class="sub-kind mono">
-                                                        {project.kind}
-                                                        {project.start &&
-                                                            ` · ${formatMonth(project.start)} – ${project.end ? formatMonth(project.end) : "Now"}`}
+                                                    <p class="sub-meta mono">
+                                                        <span>{project.kind}</span>
+                                                        {project.start && (
+                                                            <span class="sub-dates">
+                                                                {formatMonth(project.start)} –{" "}
+                                                                {project.end ? formatMonth(project.end) : "Now"}
+                                                            </span>
+                                                        )}
                                                     </p>
                                                     <h3 class="sub-name">
                                                         {project.post ? (
@@ -505,8 +509,18 @@ engagements.forEach((engagement, index) => {
         padding-bottom: 0;
     }
 
-    .sub-kind {
+    /* The kind of work on the left, the dates against the right edge. */
+    .sub-meta {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 2px 16px;
         color: var(--muted);
+    }
+
+    .sub-dates {
+        margin-left: auto;
+        font-variant-numeric: tabular-nums;
     }
 
     .sub-name {
@@ -618,7 +632,7 @@ engagements.forEach((engagement, index) => {
             color: #000;
         }
 
-        .sub-kind {
+        .sub-meta {
             color: #333;
         }
 
