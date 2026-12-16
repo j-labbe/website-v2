@@ -1,12 +1,6 @@
 ---
-import { profiles, site } from "../data/site";
+import { profiles, site, workLink } from "../data/site";
 
-interface Props {
-    /** Off on the landing page, which lists the same links above. */
-    showProfiles?: boolean;
-}
-
-const { showProfiles = true } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -15,7 +9,6 @@ const year = new Date().getFullYear();
         <span>© {year} {site.name}</span>
         <ul>
             {
-                showProfiles &&
                 profiles.map((profile) => (
                     <li>
                         <a href={profile.href}>{profile.label}</a>
@@ -23,6 +16,7 @@ const year = new Date().getFullYear();
                 ))
             }
             <li><a href="/rss.xml">RSS</a></li>
+            <li><a href={workLink.href}>{workLink.label}</a></li>
         </ul>
     </div>
 </footer>

@@ -3,8 +3,8 @@
  *
  * Pure black, hairline rules, square corners. Every line sits in one centered box: two vertical rules bound the column
  * for the full height of the page, and each band's rule runs only between them.
- * Hierarchy comes from type and tone. The one accent is for links on hover and keyboard focus; green means
- * "open to new projects" and nothing else.
+ * Hierarchy comes from type and tone. The one accent is for links on hover, keyboard focus, and the
+ * activity chart; green only confirms a copy.
  */
 
 :root {
@@ -380,26 +380,6 @@ a.row:active {
 
 .btn:active {
     transform: scale(0.97);
-}
-
-/* Status: a dot and the state in words. */
-.status {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--ink-2);
-}
-
-.status::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--ok);
-}
-
-.status[data-state="busy"]::before {
-    background: var(--muted);
 }
 
 /* ── Page transitions ─────────────────────────────────────────────────────────────────────────────────────────────

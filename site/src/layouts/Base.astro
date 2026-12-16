@@ -49,7 +49,7 @@ const webmcp = import.meta.env.PUBLIC_ENABLE_WEBMCP === "true";
         <main id="main">
             <slot />
         </main>
-        <Footer showProfiles={!bare} />
+        <Footer />
         {
             webmcp && (
                 <script>

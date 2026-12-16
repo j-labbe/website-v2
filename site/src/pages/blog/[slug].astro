@@ -53,18 +53,6 @@ const { project } = post.data;
         </div>
     </article>
 
-    {
-        project && (
-            <section class="band">
-                <div class="col cta">
-                    <p>Working on something like this?</p>
-                    <a class="btn" href="/work">
-                        Work with me
-                    </a>
-                </div>
-            </section>
-        )
-    }
 
     {
         (newer || older) && (
@@ -121,14 +109,6 @@ const { project } = post.data;
         padding-bottom: 72px;
     }
 
-    .cta {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 16px 24px;
-        flex-wrap: wrap;
-        font-size: 16px;
-    }
 
     .sibling-rows {
         --row-lead: 120px;

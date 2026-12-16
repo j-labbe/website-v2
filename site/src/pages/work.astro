@@ -7,9 +7,6 @@ import Base from "../layouts/Base.astro";
 
 <Base title="Work with me" description={work.intro}>
     <PageHead title="Work with me" href="/work">
-        <p class="status mono" data-state={site.available ? "open" : "busy"}>
-            {site.available ? "Open to new projects" : "Booked for now"}
-        </p>
         <p class="page-lede">{work.intro}</p>
         <div class="actions">
             <a class="btn btn-solid" href={`mailto:${site.email}`}>Email me</a>
@@ -59,10 +56,6 @@ import Base from "../layouts/Base.astro";
 </Base>
 
 <style>
-    .page-head .status {
-        margin-bottom: 4px;
-    }
-
     .actions {
         display: flex;
         flex-wrap: wrap;
