@@ -48,7 +48,8 @@ export const employer = {
 
 /**
  * Most recent first. A client served in both roles is one engagement.
- * Dates are estimates from project folder and commit dates on the MacBook (Dec 2026); confirm before launch.
+ * Dates come from project folder and commit dates on the MacBook (Dec 2026), corrected by Jack where he knew them
+ * (public education, pension). The others are still estimates to confirm.
  */
 export const engagements: Engagement[] = [
     {
@@ -115,7 +116,7 @@ export const engagements: Engagement[] = [
     {
         client: "Large United States public education institution",
         sector: "Public education",
-        start: "2025-03",
+        start: "2024-12",
         end: "2025-07",
         stack: ["Python", "Snowpark", "Snowflake", "Informatica", "OpenTelemetry"],
         highlights: [
@@ -163,6 +164,8 @@ export const engagements: Engagement[] = [
     {
         client: "National public retirement pension",
         sector: "Public pension",
+        start: "2024-09",
+        end: "2024-09",
         stack: ["JWT", "Embedded analytics", "Microservices"],
         highlights: [
             "Built a custom authentication broker with a JWT handshake between two services, enabling embedded analytics for 2,000+ monthly users despite platform restrictions.",
