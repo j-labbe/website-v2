@@ -218,8 +218,6 @@ import Base from "../layouts/Base.astro";
         :global(body::before),
         :global(.site-header),
         :global(footer),
-        :global(.band > .col::before),
-        :global(.band > .col::after),
         .actions .btn {
             display: none !important;
         }
@@ -232,7 +230,7 @@ import Base from "../layouts/Base.astro";
             color: #000;
         }
 
-        :global(.band) {
+        :global(.band > .col) {
             border-color: #ddd;
         }
 

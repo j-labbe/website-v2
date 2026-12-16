@@ -1,8 +1,8 @@
 /*
  * jacklabbe.com
  *
- * Pure black, hairline rules, square corners. The page is a ruled sheet: two vertical rules bound the column for the
- * full height of the page, each band adds a horizontal rule, and a small cross marks where they meet.
+ * Pure black, hairline rules, square corners. Every line sits in one centered box: two vertical rules bound the column
+ * for the full height of the page, and each band's rule runs only between them.
  * Hierarchy comes from type and tone. The one accent is for links on hover and keyboard focus; green means
  * "open to new projects" and nothing else.
  */
@@ -56,7 +56,7 @@ body {
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
-    background: var(--bg);
+    /* No background here: html paints the page black, so the rules below (z-index -1) show through. */
     color: var(--ink);
     font: 400 15px/1.6 var(--font);
     font-optical-sizing: auto;
@@ -167,10 +167,6 @@ main {
     flex-direction: column;
 }
 
-.band {
-    border-top: 1px solid var(--line);
-}
-
 .col {
     position: relative;
     width: min(var(--col), 100%);
@@ -178,49 +174,20 @@ main {
     padding: var(--pad);
 }
 
-/* The crosses where a band's rule meets the column's rules. */
-.band > .col::before,
-.band > .col::after {
-    content: "";
-    position: absolute;
-    top: -6px;
-    width: 11px;
-    height: 11px;
-    pointer-events: none;
-    background:
-        linear-gradient(var(--muted), var(--muted)) center / 1px 100% no-repeat,
-        linear-gradient(var(--muted), var(--muted)) center / 100% 1px no-repeat;
-    opacity: 0.55;
+/* Each band's rule runs only between the column's two rules, so every line stays inside one centered box. */
+.band > .col {
+    border-top: 1px solid var(--line);
 }
 
-.band > .col::before {
-    left: -6px;
-}
-
-.band > .col::after {
-    right: -6px;
-}
-
-/* The first band on a page without a header has no rule above it. */
-body:not(:has(.site-header)) main > .band:first-child {
+/* No rule above the first band: the header, or the landing page's intro. */
+.site-header > .col,
+body:not(:has(.site-header)) main > .band:first-child > .col {
     border-top: 0;
-}
-
-body:not(:has(.site-header)) main > .band:first-child > .col::before,
-body:not(:has(.site-header)) main > .band:first-child > .col::after {
-    display: none;
 }
 
 /* The last band stretches, so the footer sits on the bottom of a short page. */
 .band-fill {
     flex: 1;
-}
-
-@media (max-width: 760px) {
-    .band > .col::before,
-    .band > .col::after {
-        display: none;
-    }
 }
 
 /* ── Page heading ─────────────────────────────────────────────────────────────────────────────────────────────── */
