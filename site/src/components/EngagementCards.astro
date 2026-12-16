@@ -7,6 +7,8 @@ interface Props {
 
 const { engagements } = Astro.props;
 
+const VELOCITY_TIP = "Project was delivered at an accelerated speed";
+
 /** Six months or more counts as long-term. */
 const LONG_TERM_MONTHS = 6;
 
@@ -49,8 +51,9 @@ const counts = [
 
 <ul class="cards">
     {
-        engagements.map((engagement) => {
+        engagements.map((engagement, index) => {
             const length = term(engagement);
+            const tipId = `velocity-tip-${index}`;
             return (
                 <li>
                     <details class="card" name="engagement">
@@ -59,7 +62,7 @@ const counts = [
                                 <span class="sector-line">
                                     <span class="sector mono">{engagement.sector}</span>
                                     {engagement.highVelocity && (
-                                        <span class="velocity mono">
+                                        <span class="velocity mono" aria-describedby={tipId}>
                                             <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
                                                 <path
                                                     d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"
@@ -67,6 +70,9 @@ const counts = [
                                                 />
                                             </svg>
                                             High velocity
+                                            <span class="tip" id={tipId} role="tooltip">
+                                                {VELOCITY_TIP}
+                                            </span>
                                         </span>
                                     )}
                                 </span>
@@ -187,6 +193,53 @@ const counts = [
         flex: none;
     }
 
+    /* The tooltip rises from the tag after a short pause, and leaves at once. It also shows while the card has
+       keyboard focus, so it isn't hover-only. */
+    .velocity {
+        position: relative;
+    }
+
+    .tip {
+        position: absolute;
+        bottom: calc(100% + 8px);
+        left: 50%;
+        z-index: 2;
+        width: max-content;
+        max-width: 240px;
+        padding: 7px 10px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface-2);
+        box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+        color: var(--ink);
+        font-family: var(--font);
+        font-size: 12.5px;
+        line-height: 1.45;
+        letter-spacing: 0;
+        text-align: left;
+        white-space: normal;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate(-50%, 3px) scale(0.97);
+        transform-origin: 50% 100%;
+        transition:
+            opacity 120ms ease,
+            transform 120ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .velocity:hover .tip {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+            transition-duration: 160ms;
+            transition-delay: 300ms;
+        }
+    }
+
+    summary:focus-visible .tip {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+
     .chevron {
         color: var(--muted);
         transition:
@@ -258,6 +311,12 @@ const counts = [
         .chevron {
             transition: none;
         }
+
+        .tip,
+        .velocity:hover .tip,
+        summary:focus-visible .tip {
+            transform: translate(-50%, 0);
+        }
     }
 
     /* On paper every card is open, in one column, with black text. */
@@ -303,6 +362,10 @@ const counts = [
         .velocity {
             --hot: #c0281b;
             background: none;
+        }
+
+        .tip {
+            display: none;
         }
     }
 </style>
