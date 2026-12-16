@@ -7,6 +7,7 @@ import Base from "../layouts/Base.astro";
 
 <Base title="Resume" description={`Resume of ${site.name}, ${site.role}.`}>
     <PageHead title="Resume" href="/resume">
+        <p slot="above" class="print-name">{site.name}</p>
         <p class="page-lede">{summary}</p>
         <div class="actions">
             <button class="btn" type="button" data-print>Save as PDF</button>
@@ -96,6 +97,10 @@ import Base from "../layouts/Base.astro";
 </script>
 
 <style>
+    .print-name {
+        display: none;
+    }
+
     .actions {
         display: flex;
         align-items: center;
@@ -217,6 +222,14 @@ import Base from "../layouts/Base.astro";
         :global(.band > .col::after),
         .actions .btn {
             display: none !important;
+        }
+
+        .print-name {
+            display: block;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            color: #000;
         }
 
         :global(.band) {

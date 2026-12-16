@@ -7,8 +7,8 @@ import { site } from "../data/site";
         <span class="mono" data-face="idle">{site.email}</span>
         <span class="mono" data-face="done" aria-hidden="true">Copied to clipboard</span>
     </span>
-    <span class="visually-hidden" role="status"></span>
 </button>
+<span class="visually-hidden" role="status"></span>
 
 <script>
     for (const button of document.querySelectorAll<HTMLButtonElement>(".copy-email")) {
@@ -22,7 +22,7 @@ import { site } from "../data/site";
                 return;
             }
             button.dataset.copied = "";
-            const status = button.querySelector("[role=status]");
+            const status = button.nextElementSibling;
             if (status) status.textContent = "Email address copied";
             window.clearTimeout(timer);
             timer = window.setTimeout(() => {

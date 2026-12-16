@@ -13,6 +13,11 @@ on:
         types: [completed]
     workflow_dispatch:
 
+# One deploy at a time: a push and the post-pipeline rebuild can land together.
+concurrency:
+    group: deploy-site
+    cancel-in-progress: false
+
 permissions:
     contents: read
     deployments: write
