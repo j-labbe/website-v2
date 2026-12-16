@@ -1,6 +1,7 @@
 ---
+import EngagementCards from "../components/EngagementCards.astro";
 import PageHead from "../components/PageHead.astro";
-import { education, experience, projects, skills } from "../data/resume";
+import { education, employer, engagements, projects, skills, summary } from "../data/resume";
 import { profiles, site } from "../data/site";
 import Base from "../layouts/Base.astro";
 
@@ -10,6 +11,7 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
 <Base title="Resume" description={`Resume of ${site.name}, ${site.role}.`}>
     <PageHead title="Resume" href="/resume">
         <p slot="above" class="print-name">{site.name}</p>
+        {summary && <p class="page-lede">{summary}</p>}
         <div class="actions">
             <button class="btn" type="button" data-print>Save as PDF</button>
             <p class="contact mono">
@@ -27,36 +29,23 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
     <section class="band">
         <div class="col section">
             <h2 class="section-label">Experience</h2>
-            {
-                experience.map((employer) => (
-                    <div class="employer">
-                        <p class="employer-name">
-                            {employer.name}
-                            <span class="company">{employer.location}</span>
-                        </p>
-                        <ol class="roles">
-                            {employer.roles.map((role) => (
-                                <li class="role">
-                                    <p class="dates mono">{span(role.start, role.end)}</p>
-                                    <div class="role-body">
-                                        <h3>{role.title}</h3>
-                                        {role.groups.map((group) => (
-                                            <div class="group">
-                                                <p class="client">{group.client}</p>
-                                                <ul>
-                                                    {group.highlights.map((highlight) => (
-                                                        <li>{highlight}</li>
-                                                    ))}
-                                                </ul>
-                                            </div>
-                                        ))}
-                                    </div>
-                                </li>
-                            ))}
-                        </ol>
-                    </div>
-                ))
-            }
+            <div class="employer">
+                <p class="employer-name">
+                    {employer.name}
+                    <span class="company">{employer.location}</span>
+                </p>
+                <ol class="titles">
+                    {
+                        employer.roles.map((role) => (
+                            <li>
+                                <span class="dates mono">{span(role.start, role.end)}</span>
+                                <span>{role.title}</span>
+                            </li>
+                        ))
+                    }
+                </ol>
+            </div>
+            <EngagementCards engagements={engagements} />
         </div>
     </section>
 
@@ -125,6 +114,24 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
 
 <script>
     document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
+
+    // The printed resume shows every engagement. Cards share a name so only one opens on screen; lift that while
+    // printing, then put each card back the way it was.
+    const cards = [...document.querySelectorAll<HTMLDetailsElement>("details.card")];
+    let before: boolean[] = [];
+    window.addEventListener("beforeprint", () => {
+        before = cards.map((card) => card.open);
+        for (const card of cards) {
+            card.removeAttribute("name");
+            card.open = true;
+        }
+    });
+    window.addEventListener("afterprint", () => {
+        cards.forEach((card, index) => {
+            card.open = before[index] ?? false;
+            card.setAttribute("name", "engagement");
+        });
+    });
 </script>
 
 <style>
@@ -178,19 +185,24 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
         display: grid;
     }
 
-    .group {
+    .titles {
         display: grid;
         gap: 6px;
+        list-style: none;
     }
 
-    .group + .group {
-        margin-top: 8px;
+    .titles li {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 4px 24px;
+        align-items: baseline;
+        font-size: 15px;
     }
 
-    .client {
-        font-size: 13.5px;
-        font-weight: 500;
-        color: var(--ink-2);
+    @media (max-width: 640px) {
+        .titles li {
+            grid-template-columns: minmax(0, 1fr);
+        }
     }
 
     h3 a {
@@ -320,6 +332,7 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
 
         :global(.page-title),
         .employer-name,
+        .titles,
         h3,
         .skills dd {
             color: #000;
@@ -329,7 +342,6 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
         .role ul,
         .contact,
         .company,
-        .client,
         .dates,
         :global(.section-label),
         .skills dt {

@@ -1,26 +1,32 @@
 /*
- * The resume page. Built from Jack's September 2026 resume (the Blue Origin variant in ~/projects/personal/jack-resume
- * on the MacBook), with a few bullets from the SpaceX variant. Clients are described, never named.
+ * The resume page. Built from Jack's September 2026 resumes (the Blue Origin and SpaceX variants in
+ * ~/projects/personal/jack-resume on the MacBook). Clients are described, never named.
  */
 
-export interface ClientGroup {
+/** The summary at the top of the page. Written by Muse Wonder. */
+export const summary =
+    "Senior Full Stack Engineer at Eigen X, a consulting firm, since January 2025, after joining in July 2023. My long and short contracts with many clients include nonprofits, drug companies, banks, public pensions and schools, and ERP migrations. I build human reviewed Snowflake and LangGraph AI systems, weigh long term impact, and keep them scalable, secure, and right for clients.";
+
+/** "YYYY-MM" */
+type Month = string;
+
+export interface Engagement {
     /** A description of the client, never its name. */
     client: string;
+    sector: string;
+    internal?: boolean;
+    /** Months active. Leave both out until known; the card then shows no length. */
+    start?: Month;
+    /** Omit for ongoing work. */
+    end?: Month;
+    stack: string[];
     highlights: string[];
 }
 
 export interface Role {
     title: string;
     start: string;
-    /** Omit for a current role. */
     end?: string;
-    groups: ClientGroup[];
-}
-
-export interface Employer {
-    name: string;
-    location: string;
-    roles: Role[];
 }
 
 export interface Project {
@@ -31,99 +37,135 @@ export interface Project {
     highlights: string[];
 }
 
-export const experience: Employer[] = [
+export const employer = {
+    name: "Eigen X, LLC",
+    location: "King of Prussia, PA",
+    roles: [
+        { title: "Senior Full Stack Software Engineer", start: "Jan 2025" },
+        { title: "Consultant, Software & Data Engineering", start: "Jul 2023", end: "Jan 2025" },
+    ] satisfies Role[],
+};
+
+/**
+ * Most recent first. A client served in both roles is one engagement.
+ * Dates are estimates from project folder and commit dates on the MacBook (Dec 2026); confirm before launch.
+ */
+export const engagements: Engagement[] = [
     {
-        name: "Eigen X, LLC",
-        location: "King of Prussia, PA",
-        roles: [
-            {
-                title: "Senior Full Stack Software Engineer",
-                start: "Jan 2025",
-                groups: [
-                    {
-                        client: "International environmental non-profit",
-                        highlights: [
-                            "Led client discovery with nonprofit stakeholders, translating operational pain points into requirements and prototypes that defined the application's scope.",
-                            "Led roadmap, architecture, client delivery, and full-stack development as the sole active developer for an AI ingestion application in early internal rollout.",
-                            "Designed a LangGraph and LangChain profiling workflow that maps unfamiliar grant data to a standard schema, using Snowflake Cortex Inference to meet client security requirements.",
-                            "Established validation gates that reject incompatible inputs and route uncertain mappings to human review before deterministic execution.",
-                            "Built a React interface that let nontechnical users compare source data with parsed output before approving transformation rules.",
-                            "Implemented AI grant tagging with criteria-based auto-approval before batch uploads to downstream systems.",
-                        ],
-                    },
-                    {
-                        client: "AI RFP response application (internal)",
-                        highlights: [
-                            "Led product strategy, feature development, maintenance, and support for an agentic RFP platform used by partners and senior directors.",
-                            "Built a human-in-the-loop planning workflow that lets users refine and approve response strategy, technical scope, phasing, and positioning before document generation.",
-                            "Built a model-agnostic system with Pydantic-validated tools and BM25/cosine retrieval across several hundred prior RFPs, with swappable Anthropic, OpenAI, and local models.",
-                            "Developed LangGraph orchestration for technical and general writing agents and used LLM-as-judge evaluations, deterministic checks, and end-to-end RFP trials to validate output behavior and format.",
-                            "Instrumented LangGraph agent flows with LangSmith tracing to monitor costs and evaluate behavior during tuning.",
-                        ],
-                    },
-                    {
-                        client: "Specialty pharmaceutical company",
-                        highlights: [
-                            "Led end-to-end design, load testing, releases, and support for a PDF API service on a constrained t2.micro EC2 instance, sized for client-estimated peaks near 800 concurrent users.",
-                            "Reduced response times to under 5 ms by adding a Redis cache.",
-                            "Implemented a bounded worker-thread queue and distributed locks to coordinate concurrent rendering and cache refreshes.",
-                            "Established a CD pipeline using prebuilt Docker images to stabilize deployments on the constrained instance.",
-                        ],
-                    },
-                    {
-                        client: "Employee experience application",
-                        highlights: [
-                            "Led backend API delivery and load testing for an employee application used by 300+ people daily.",
-                            "Partnered with data and frontend engineers to launch the application, then handled most releases and shared production support.",
-                            "Designed hierarchical API responses that preload multiple reporting periods on the client, reducing network requests when users switch views.",
-                            "Built a GitHub Actions pipeline that blocked failed releases and published Docker images to GitHub Container Registry.",
-                        ],
-                    },
-                    {
-                        client: "Large United States public education institution",
-                        highlights: [
-                            "Replaced serial Informatica execution with multithreaded Python orchestration in Snowflake, reducing downstream latency 40%.",
-                            "Consolidated disparate metadata into a single orchestration and monitoring platform.",
-                            "Instrumented data workflows with OpenTelemetry logging and critical-error email alerts.",
-                        ],
-                    },
-                ],
-            },
-            {
-                title: "Consultant, Software & Data Engineering",
-                start: "Jul 2023",
-                end: "Jan 2025",
-                groups: [
-                    {
-                        client: "International environmental non-profit",
-                        highlights: [
-                            "Built an internal search platform across 250k keywords and 80k grants using NLP extraction, relevance scoring, and custom indexing.",
-                            "Deployed the search platform's React frontend and backend API as Docker microservices on separate compute nodes.",
-                            "Trained 4 to 6 BI analysts in tailored sessions to build Snowflake reports without engineering support.",
-                        ],
-                    },
-                    {
-                        client: "ERP migration clients",
-                        highlights: [
-                            "Delivered REST and SOAP integrations between legacy and replacement Workday, Oracle, and Ellucian Banner systems to support full ERP cutovers under month-long emergency deadlines.",
-                        ],
-                    },
-                    {
-                        client: "United States government-chartered banking institution",
-                        highlights: [
-                            "Migrated regulated reports between legacy and replacement systems over tens of millions of daily, weekly, and monthly Sybase transaction rows, meeting a congressional deadline without disruption.",
-                            "Instrumented data pipelines and reporting workflows with logging, alerts, and monitoring.",
-                            "Led architecture work with stakeholders and developers for a real-time data platform using Apache Kafka.",
-                        ],
-                    },
-                    {
-                        client: "National public retirement pension",
-                        highlights: [
-                            "Built a custom authentication broker with a JWT handshake between two services, enabling embedded analytics for 2,000+ monthly users despite platform restrictions.",
-                        ],
-                    },
-                ],
-            },
+        client: "International environmental non-profit",
+        sector: "Non-profit",
+        start: "2023-09",
+        stack: ["LangGraph", "LangChain", "Snowflake Cortex", "React", "NLP", "Salesforce", "Docker"],
+        highlights: [
+            "Led client discovery with nonprofit stakeholders, translating operational pain points into requirements and prototypes that defined the application's scope.",
+            "Led roadmap, architecture, client delivery, and full-stack development as the sole active developer for an AI ingestion application in early internal rollout.",
+            "Designed a LangGraph and LangChain profiling workflow that maps unfamiliar grant data to a standard schema, using Snowflake Cortex Inference to meet client security requirements.",
+            "Established validation gates that reject incompatible inputs and route uncertain mappings to human review before deterministic execution.",
+            "Built a React interface that let nontechnical users compare source data with parsed output before approving transformation rules.",
+            "Implemented AI grant tagging with criteria-based auto-approval before batch uploads to downstream systems.",
+            "Built an internal search platform across 250k keywords and 80k grants using NLP extraction, relevance scoring, and custom indexing.",
+            "Deployed the search platform's React frontend and backend API as Docker microservices on separate compute nodes.",
+            "Trained 4 to 6 BI analysts in tailored sessions to build Snowflake reports without engineering support.",
+            "Spearheaded migration of data transformation logic from Tableau Prep to Snowflake, resulting in a 98% efficiency improvement, greater scalability, and streamlined data governance.",
+            "Developed a robust ETL process in Salesforce to routinely transfer data into Snowflake, incorporating an error notification system for seamless data flow.",
+        ],
+    },
+    {
+        client: "AI RFP response platform",
+        sector: "Internal product",
+        internal: true,
+        start: "2026-03",
+        end: "2026-06",
+        stack: ["LangGraph", "LangSmith", "Pydantic", "BM25", "Anthropic", "OpenAI"],
+        highlights: [
+            "Led product strategy, feature development, maintenance, and support for an agentic RFP platform used by partners and senior directors.",
+            "Built a human-in-the-loop planning workflow that lets users refine and approve response strategy, technical scope, phasing, and positioning before document generation.",
+            "Built a model-agnostic system with Pydantic-validated tools and BM25/cosine retrieval across several hundred prior RFPs, with swappable Anthropic, OpenAI, and local models.",
+            "Developed LangGraph orchestration for technical and general writing agents and used LLM-as-judge evaluations, deterministic checks, and end-to-end RFP trials to validate output behavior and format.",
+            "Instrumented LangGraph agent flows with LangSmith tracing to monitor costs and evaluate behavior during tuning.",
+        ],
+    },
+    {
+        client: "Specialty pharmaceutical company",
+        sector: "Pharmaceutical",
+        start: "2026-01",
+        end: "2026-04",
+        stack: ["AWS EC2", "Redis", "Docker", "Load testing"],
+        highlights: [
+            "Led end-to-end design, load testing, releases, and support for a PDF API service on a constrained t2.micro EC2 instance, sized for client-estimated peaks near 800 concurrent users.",
+            "Reduced response times to under 5 ms by adding a Redis cache.",
+            "Implemented a bounded worker-thread queue and distributed locks to coordinate concurrent rendering and cache refreshes.",
+            "Established a CD pipeline using prebuilt Docker images to stabilize deployments on the constrained instance.",
+        ],
+    },
+    {
+        client: "Employee experience application",
+        sector: "Internal product",
+        internal: true,
+        start: "2025-05",
+        end: "2026-07",
+        stack: ["DuckDB", "Snowflake", "Apache Iceberg", "GitHub Actions", "Docker"],
+        highlights: [
+            "Led backend API delivery and load testing for an employee application used by 300+ people daily.",
+            "Partnered with data and frontend engineers to launch the application, then handled most releases and shared production support.",
+            "Designed hierarchical API responses that preload multiple reporting periods on the client, reducing network requests when users switch views.",
+            "Built a GitHub Actions pipeline that blocked failed releases and published Docker images to GitHub Container Registry.",
+        ],
+    },
+    {
+        client: "Large United States public education institution",
+        sector: "Public education",
+        start: "2025-03",
+        end: "2025-07",
+        stack: ["Python", "Snowpark", "Snowflake", "Informatica", "OpenTelemetry"],
+        highlights: [
+            "Replaced serial Informatica execution with multithreaded Python orchestration in Snowflake, reducing downstream latency 40%.",
+            "Consolidated disparate metadata into a single orchestration and monitoring platform.",
+            "Developed and deployed an intelligent validation layer to proactively verify upstream data readiness, substantially decreasing job failures and ensuring data consistency across downstream processes.",
+            "Integrated Informatica audit logs into downstream processes, automating previously manual triggers and ensuring timely, reliable data delivery.",
+            "Instrumented data workflows with OpenTelemetry logging and critical-error email alerts.",
+        ],
+    },
+    {
+        client: "Fortune 500 security company",
+        sector: "Security",
+        start: "2023-09",
+        end: "2025-04",
+        stack: ["Snowflake", "Snowpark", "Python", "MDM"],
+        highlights: [
+            "Architected and implemented a secure enterprise-grade Snowflake environment for a cloud data platform initiative, ensuring compliance with industry best practices and governance standards.",
+            "Consolidated siloed data sources by developing Snowflake-native ingestion pipelines using Python and Snowpark, centralizing data from six external platforms, enabling comprehensive analytics and reporting.",
+            "Automated manual workflows through robust ETL pipeline development, reducing manual effort by over 100 hours per month and accelerating business user time-to-insight.",
+            "Designed and built an intuitive Master Data Management (MDM) web application, significantly increasing data trust among business users and reducing manual efforts around data quality processing.",
+            "Implemented a comprehensive audit logging framework, providing detailed lineage tracking, improving data quality monitoring, and accelerating issue resolution.",
+        ],
+    },
+    {
+        client: "ERP migration clients",
+        sector: "Enterprise systems",
+        stack: ["Workday", "Oracle", "Ellucian Banner", "REST", "SOAP"],
+        highlights: [
+            "Delivered REST and SOAP integrations between legacy and replacement Workday, Oracle, and Ellucian Banner systems to support full ERP cutovers under month-long emergency deadlines.",
+        ],
+    },
+    {
+        client: "United States government-chartered banking institution",
+        sector: "Banking",
+        start: "2024-02",
+        end: "2024-08",
+        stack: ["Sybase", "Apache Kafka", "Monitoring"],
+        highlights: [
+            "Migrated regulated reports between legacy and replacement systems over tens of millions of daily, weekly, and monthly Sybase transaction rows, meeting a congressional deadline without disruption.",
+            "Instrumented data pipelines and reporting workflows with logging, alerts, and monitoring.",
+            "Led architecture work with stakeholders and developers for a real-time data platform using Apache Kafka.",
+        ],
+    },
+    {
+        client: "National public retirement pension",
+        sector: "Public pension",
+        stack: ["JWT", "Embedded analytics", "Microservices"],
+        highlights: [
+            "Built a custom authentication broker with a JWT handshake between two services, enabling embedded analytics for 2,000+ monthly users despite platform restrictions.",
         ],
     },
 ];
