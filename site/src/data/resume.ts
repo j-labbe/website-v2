@@ -5,7 +5,7 @@
 
 /** The summary at the top of the page. Written by Claude (Dec 16 2026); Muse Wonder wrote the first version. */
 export const summary =
-    "Full stack engineer who builds data platforms, applications, and AI systems for clients in the nonprofit, education, finance, pharmaceutical, and security sectors, on both long and short engagements. I weigh long-term impact so what I build stays scalable, secure, and right for each client.";
+    "Full stack and AI engineer who builds systems end to end, from the data platform to the AI layer to the app people use. I lead discovery and architecture on long and short engagements for nonprofit, education, finance, pharmaceutical, and security clients, building for the long term so the work stays scalable, secure, and right for each one.";
 
 /** "YYYY-MM" */
 type Month = string;
