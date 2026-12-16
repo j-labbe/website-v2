@@ -1,0 +1,189 @@
+---
+import type { ContributionDay, GraphData } from "@jacklabbe/shared";
+import { formatDate } from "../lib/format";
+
+interface Props {
+    graph: GraphData;
+}
+
+const { graph } = Astro.props;
+const asDate = (day: string) => new Date(`${day}T00:00:00Z`);
+
+// Columns are weeks starting on Sunday; pad the first week so each day lands on its weekday's row.
+const lead = asDate(graph.days[0]?.date ?? graph.rangeStart).getUTCDay();
+const cells: (ContributionDay | null)[] = [...Array<null>(lead).fill(null), ...graph.days];
+const weekCount = Math.ceil(cells.length / 7);
+
+// A month label sits over the first week that starts in that month.
+const monthFormat = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
+const months: { column: number; label: string }[] = [];
+for (let week = 0; week < weekCount; week++) {
+    const day = cells.slice(week * 7, week * 7 + 7).find(Boolean);
+    if (!day) continue;
+    const date = asDate(day.date);
+    if (date.getUTCDate() <= 7 && week > 0) months.push({ column: week + 1, label: monthFormat.format(date) });
+}
+
+const summary = `${graph.totalContributions.toLocaleString("en-US")} contributions from ${formatDate(asDate(graph.rangeStart))} to ${formatDate(asDate(graph.rangeEnd))}`;
+const plural = (count: number) => (count === 1 ? "contribution" : "contributions");
+---
+
+<figure class="activity" data-activity>
+    <div class="scroller">
+        <div class="chart" style={`--weeks: ${weekCount}`} role="img" aria-label={summary}>
+            <div class="months mono" aria-hidden="true">
+                {months.map((month) => <span style={`grid-column: ${month.column}`}>{month.label}</span>)}
+            </div>
+            <div class="cells" aria-hidden="true">
+                {
+                    cells.map((day) =>
+                        day ? (
+                            <span
+                                data-level={day.level}
+                                data-label={`${day.count} ${plural(day.count)} on ${formatDate(asDate(day.date))}`}
+                            />
+                        ) : (
+                            <span data-pad />
+                        ),
+                    )
+                }
+            </div>
+        </div>
+    </div>
+    <figcaption class="mono">
+        <span data-readout data-default={summary}>{summary}</span>
+        <span class="legend" aria-hidden="true">
+            Less
+            {[0, 1, 2, 3, 4].map((level) => <span data-level={level} />)}
+            More
+        </span>
+    </figcaption>
+</figure>
+
+<script>
+    for (const figure of document.querySelectorAll<HTMLElement>("[data-activity]")) {
+        const readout = figure.querySelector<HTMLElement>("[data-readout]");
+        const cells = figure.querySelector<HTMLElement>(".cells");
+        const scroller = figure.querySelector<HTMLElement>(".scroller");
+        if (!readout || !cells || !scroller) continue;
+
+        // On a narrow screen the newest weeks matter most, so start scrolled to the end.
+        scroller.scrollLeft = scroller.scrollWidth;
+
+        cells.addEventListener("pointerover", (event) => {
+            const label = (event.target as HTMLElement).dataset.label;
+            if (label) readout.textContent = label;
+        });
+        cells.addEventListener("pointerleave", () => {
+            readout.textContent = readout.dataset.default ?? "";
+        });
+    }
+</script>
+
+<style>
+    .activity {
+        margin: 0;
+        display: grid;
+        gap: 14px;
+    }
+
+    .scroller {
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .scroller::-webkit-scrollbar {
+        display: none;
+    }
+
+    .chart {
+        --cell: 10px;
+        --gap: 2px;
+        display: grid;
+        gap: 8px;
+        width: max-content;
+    }
+
+    .months,
+    .cells {
+        display: grid;
+        grid-template-columns: repeat(var(--weeks), var(--cell));
+        column-gap: var(--gap);
+    }
+
+    .months {
+        height: 14px;
+        color: var(--muted);
+        font-size: 11px;
+        line-height: 14px;
+    }
+
+    .months span {
+        white-space: nowrap;
+    }
+
+    .cells {
+        grid-template-rows: repeat(7, var(--cell));
+        grid-auto-flow: column;
+        row-gap: var(--gap);
+    }
+
+    [data-level] {
+        width: var(--cell, 10px);
+        height: var(--cell, 10px);
+        background: #121212;
+    }
+
+    [data-level="1"] {
+        background: color-mix(in srgb, var(--accent) 26%, #0c0c0c);
+    }
+
+    [data-level="2"] {
+        background: color-mix(in srgb, var(--accent) 48%, #0c0c0c);
+    }
+
+    [data-level="3"] {
+        background: color-mix(in srgb, var(--accent) 74%, #0c0c0c);
+    }
+
+    [data-level="4"] {
+        background: var(--accent);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .cells [data-level]:hover {
+            outline: 1px solid var(--ink);
+            outline-offset: 0;
+        }
+    }
+
+    figcaption {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px 24px;
+        flex-wrap: wrap;
+        color: var(--muted);
+    }
+
+    [data-readout] {
+        font-variant-numeric: tabular-nums;
+    }
+
+    .legend {
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+    }
+
+    .legend [data-level] {
+        --cell: 9px;
+    }
+
+    .legend [data-level="0"] {
+        margin-left: 6px;
+    }
+
+    .legend [data-level="4"] {
+        margin-right: 6px;
+    }
+</style>

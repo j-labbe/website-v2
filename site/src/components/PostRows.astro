@@ -1,0 +1,78 @@
+---
+import Arrow from "./Arrow.astro";
+import { formatDate, formatIsoDay } from "../lib/format";
+import { postTransitionName, readingMinutes, type Post } from "../lib/posts";
+
+interface Props {
+    posts: Post[];
+    /** "date" leads each row with its date; "client" with the client label. */
+    lead?: "date" | "client";
+}
+
+const { posts, lead = "date" } = Astro.props;
+---
+
+<ul class="rows">
+    {
+        posts.map((post) => (
+            <li>
+                <a class="row" href={`/blog/${post.id}`}>
+                    {lead === "client" && post.data.project ? (
+                        <span class="lead mono">{post.data.project.client}</span>
+                    ) : (
+                        <time class="lead mono" datetime={formatIsoDay(post.data.date)}>
+                            {formatDate(post.data.date)}
+                        </time>
+                    )}
+                    <span class="body">
+                        <span class="title" style={`view-transition-name: ${postTransitionName(post)}`}>
+                            {post.data.title}
+                        </span>
+                        <span class="desc">{post.data.description}</span>
+                        {lead === "client" && post.data.project ? (
+                            <span class="meta mono">{post.data.project.stack.join(" · ")}</span>
+                        ) : (
+                            <span class="meta mono">{readingMinutes(post)} min read</span>
+                        )}
+                    </span>
+                    <Arrow />
+                </a>
+            </li>
+        ))
+    }
+</ul>
+
+<style>
+    .rows {
+        --row-lead: 120px;
+    }
+
+    .lead {
+        color: var(--muted);
+        white-space: nowrap;
+    }
+
+    .body {
+        display: grid;
+        gap: 4px;
+    }
+
+    .title {
+        width: fit-content;
+        font-size: 16px;
+        font-weight: 540;
+        letter-spacing: -0.012em;
+        text-wrap: balance;
+    }
+
+    .desc {
+        color: var(--ink-2);
+        font-size: 14.5px;
+        text-wrap: pretty;
+    }
+
+    .meta {
+        margin-top: 4px;
+        color: var(--muted);
+    }
+</style>

@@ -7,6 +7,10 @@ on:
             - "site/**"
             - "shared/**"
             - "pnpm-lock.yaml"
+    # Rebuild after the data pipeline runs, so the Projects page shows fresh GitHub data.
+    workflow_run:
+        workflows: ["Update Portfolio Data"]
+        types: [completed]
     workflow_dispatch:
 
 permissions:
@@ -15,6 +19,7 @@ permissions:
 
 jobs:
     deploy:
+        if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v4
@@ -23,7 +28,7 @@ jobs:
 
             - uses: actions/setup-node@v4
               with:
-                  node-version: 22
+                  node-version: 24
                   cache: "pnpm"
 
             - run: pnpm install
@@ -31,7 +36,7 @@ jobs:
             - name: Build site
               run: pnpm --filter @jacklabbe/site build
               env:
-                  VITE_ENABLE_WEBMCP: "true"
+                  PUBLIC_ENABLE_WEBMCP: "true"
 
             - name: Deploy to Cloudflare Pages
               uses: cloudflare/wrangler-action@v3

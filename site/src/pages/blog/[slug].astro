@@ -1,0 +1,189 @@
+---
+import { render } from "astro:content";
+import Arrow from "../../components/Arrow.astro";
+import PageHead from "../../components/PageHead.astro";
+import Base from "../../layouts/Base.astro";
+import { formatDate, formatIsoDay } from "../../lib/format";
+import { getPosts, postTransitionName, readingMinutes, type Post } from "../../lib/posts";
+import "../../styles/prose.css";
+
+export async function getStaticPaths() {
+    const posts = await getPosts();
+    return posts.map((post, index) => ({
+        params: { slug: post.id },
+        // Posts are newest first: the next-newer post is before this one in the list.
+        props: { post, newer: posts[index - 1], older: posts[index + 1] },
+    }));
+}
+
+interface Props {
+    post: Post;
+    newer?: Post;
+    older?: Post;
+}
+
+const { post, newer, older } = Astro.props;
+const { Content } = await render(post);
+const { project } = post.data;
+---
+
+<Base title={post.data.title} description={post.data.description} ogType="article">
+    <PageHead title={post.data.title} transitionName={postTransitionName(post)}>
+        <a slot="above" class="back mono" href="/blog">← Blog</a>
+        <p class="meta mono">
+            <time datetime={formatIsoDay(post.data.date)}>{formatDate(post.data.date)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{readingMinutes(post)} min read</span>
+            {
+                project && (
+                    <>
+                        <span aria-hidden="true">·</span>
+                        <span>Case study for {project.client}</span>
+                    </>
+                )
+            }
+        </p>
+    </PageHead>
+
+    <article class="band">
+        <div class="col">
+            <div class="prose">
+                <Content />
+            </div>
+        </div>
+    </article>
+
+    {
+        project && (
+            <section class="band">
+                <div class="col cta">
+                    <p>Working on something like this?</p>
+                    <a class="btn" href="/work">
+                        Work with me
+                    </a>
+                </div>
+            </section>
+        )
+    }
+
+    {
+        (newer || older) && (
+            <nav class="band band-fill" aria-label="More posts">
+                <div class="col">
+                    <ul class="rows sibling-rows">
+                        {[
+                            { post: newer, label: "Newer" },
+                            { post: older, label: "Older" },
+                        ].map(
+                            ({ post: sibling, label }) =>
+                                sibling && (
+                                    <li>
+                                        <a class="row" href={`/blog/${sibling.id}`}>
+                                            <span class="mono muted">{label}</span>
+                                            <span class="sibling-title" style={`view-transition-name: ${postTransitionName(sibling)}`}>
+                                                {sibling.data.title}
+                                            </span>
+                                            <Arrow />
+                                        </a>
+                                    </li>
+                                ),
+                        )}
+                    </ul>
+                </div>
+            </nav>
+        )
+    }
+</Base>
+
+<style>
+    .back {
+        width: fit-content;
+        margin-bottom: 18px;
+        color: var(--muted);
+        transition: color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .back:hover {
+            color: var(--ink);
+        }
+    }
+
+    .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 10px;
+        color: var(--muted);
+    }
+
+    article .col {
+        padding-top: 48px;
+        padding-bottom: 72px;
+    }
+
+    .cta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 24px;
+        flex-wrap: wrap;
+        font-size: 16px;
+    }
+
+    .sibling-rows {
+        --row-lead: 120px;
+        border-top: 0;
+    }
+
+    .sibling-rows > li:last-child {
+        border-bottom: 0;
+    }
+
+    .col:has(> .sibling-rows) {
+        padding-block: 8px;
+    }
+
+    .sibling-title {
+        width: fit-content;
+        font-weight: 540;
+        letter-spacing: -0.012em;
+    }
+
+    @media (max-width: 640px) {
+        article .col {
+            padding-top: 36px;
+        }
+    }
+</style>
+
+<script>
+    // A copy button on each code block. It is added here, not in the Markdown, so posts stay plain.
+    for (const pre of document.querySelectorAll<HTMLPreElement>(".prose pre")) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "code";
+        pre.replaceWith(wrapper);
+        wrapper.append(pre);
+
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "copy";
+        button.textContent = "Copy";
+        button.setAttribute("aria-label", "Copy code");
+        let timer: number | undefined;
+        button.addEventListener("click", async () => {
+            try {
+                await navigator.clipboard.writeText(pre.innerText);
+                button.textContent = "Copied";
+                button.dataset.copied = "";
+                window.clearTimeout(timer);
+                timer = window.setTimeout(() => {
+                    button.textContent = "Copy";
+                    delete button.dataset.copied;
+                }, 1600);
+            } catch {
+                button.textContent = "Press ⌘C";
+            }
+        });
+        wrapper.append(button);
+    }
+</script>

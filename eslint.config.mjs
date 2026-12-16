@@ -1,14 +1,12 @@
 import js from "@eslint/js";
 import importX from "eslint-plugin-import-x";
-import reactHooks from "eslint-plugin-react-hooks";
-import reactRefresh from "eslint-plugin-react-refresh";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
     // ── Global ignores ──────────────────────────────────────────────────
     {
-        ignores: ["**/dist/**", "**/node_modules/**", "**/*.js", "**/*.mjs", "**/*.d.ts", "site/src/generated/**"],
+        ignores: ["**/dist/**", "**/node_modules/**", "**/*.js", "**/*.mjs", "**/*.d.ts", "site/.astro/**"],
     },
 
     // ── Base rules for all TS files ─────────────────────────────────────
@@ -51,21 +49,11 @@ export default tseslint.config(
         },
     },
 
-    // ── React-specific (site/) ──────────────────────────────────────────
+    // ── Browser code (site/) ────────────────────────────────────────────
     {
-        files: ["site/src/**/*.{ts,tsx}"],
+        files: ["site/src/**/*.ts"],
         languageOptions: {
             globals: globals.browser,
-        },
-        plugins: {
-            "react-hooks": reactHooks,
-            "react-refresh": reactRefresh,
-        },
-        rules: {
-            ...reactHooks.configs.recommended.rules,
-            "react-hooks/set-state-in-effect": "warn",
-            "react-hooks/immutability": "off",
-            "react-refresh/only-export-components": ["warn", { allowConstantExport: true }],
         },
     },
 

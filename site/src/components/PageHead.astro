@@ -1,0 +1,20 @@
+---
+interface Props {
+    title: string;
+    /** The page's path. Its heading shares a view-transition name with the landing page link to it. */
+    href?: string;
+    /** For a post: the name its title shares with the lists that link to it. */
+    transitionName?: string;
+}
+
+const { title, href, transitionName } = Astro.props;
+const name = transitionName ?? (href ? `page${href.replace(/\//g, "-")}` : undefined);
+---
+
+<section class="band">
+    <div class="col page-head">
+        <slot name="above" />
+        <h1 class="page-title" style={name ? `view-transition-name: ${name}` : undefined}>{title}</h1>
+        <slot />
+    </div>
+</section>

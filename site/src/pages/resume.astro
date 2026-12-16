@@ -1,0 +1,266 @@
+---
+import PageHead from "../components/PageHead.astro";
+import { education, experience, skills, summary } from "../data/resume";
+import { profiles, site } from "../data/site";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Resume" description={`Resume of ${site.name}, ${site.role}.`}>
+    <PageHead title="Resume" href="/resume">
+        <p class="page-lede">{summary}</p>
+        <div class="actions">
+            <button class="btn" type="button" data-print>Save as PDF</button>
+            <p class="contact mono">
+                {
+                    profiles.map((profile) => (
+                        <a href={profile.href}>
+                            {profile.href.startsWith("mailto:") ? site.email : profile.href.replace(/^https:\/\//, "")}
+                        </a>
+                    ))
+                }
+            </p>
+        </div>
+    </PageHead>
+
+    <section class="band">
+        <div class="col section">
+            <h2 class="section-label">Experience</h2>
+            <ol class="roles">
+                {
+                    experience.map((role) => (
+                        <li class="role">
+                            <p class="dates mono">
+                                {role.start} – {role.end ?? "Now"}
+                            </p>
+                            <div class="role-body">
+                                <h3>
+                                    {role.title}
+                                    <span class="company">
+                                        {role.company}
+                                        {role.location && ` · ${role.location}`}
+                                    </span>
+                                </h3>
+                                <ul>
+                                    {role.highlights.map((highlight) => (
+                                        <li>{highlight}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        </li>
+                    ))
+                }
+            </ol>
+        </div>
+    </section>
+
+    <section class="band">
+        <div class="col section">
+            <h2 class="section-label">Skills</h2>
+            <dl class="tiles skills">
+                {
+                    skills.map((skill) => (
+                        <div class="tile">
+                            <dt class="muted">{skill.group}</dt>
+                            <dd>{skill.items.join(", ")}</dd>
+                        </div>
+                    ))
+                }
+            </dl>
+        </div>
+    </section>
+
+    <section class="band band-fill">
+        <div class="col section">
+            <h2 class="section-label">Education</h2>
+            <ul class="roles">
+                {
+                    education.map((item) => (
+                        <li class="role">
+                            <p class="dates mono">{item.year}</p>
+                            <div class="role-body">
+                                <h3>
+                                    {item.degree}
+                                    <span class="company">{item.school}</span>
+                                </h3>
+                            </div>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    </section>
+</Base>
+
+<script>
+    document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
+</script>
+
+<style>
+    .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px 24px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+    }
+
+    .contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        color: var(--muted);
+    }
+
+    .contact a {
+        transition: color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .contact a:hover {
+            color: var(--ink);
+        }
+    }
+
+    .roles {
+        list-style: none;
+        display: grid;
+    }
+
+    .role {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr);
+        gap: 6px 24px;
+        padding-block: 20px;
+        border-top: 1px solid var(--line);
+    }
+
+    .role:first-child {
+        border-top: 0;
+        padding-top: 0;
+    }
+
+    .roles:last-child .role:last-child {
+        padding-bottom: 0;
+    }
+
+    .dates {
+        padding-top: 2px;
+        color: var(--muted);
+        white-space: nowrap;
+    }
+
+    .role-body {
+        display: grid;
+        gap: 10px;
+    }
+
+    h3 {
+        display: grid;
+        gap: 2px;
+        font-size: 16px;
+        font-weight: 540;
+        letter-spacing: -0.012em;
+    }
+
+    .company {
+        font-size: 14.5px;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: var(--muted);
+    }
+
+    .role ul {
+        display: grid;
+        gap: 6px;
+        padding-left: 1.1em;
+        color: var(--ink-2);
+        font-size: 14.5px;
+    }
+
+    .role li::marker {
+        color: var(--muted);
+    }
+
+    .skills {
+        --tiles: 2;
+        margin: 0;
+    }
+
+    .skills dd {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--ink);
+    }
+
+    .skills dt {
+        font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+        .role {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    /* Printing (Save as PDF): black on white, only the resume. */
+    @media print {
+        :global(html),
+        :global(body) {
+            background: #fff !important;
+            color: #000;
+        }
+
+        :global(body::before),
+        :global(.site-header),
+        :global(footer),
+        :global(.band > .col::before),
+        :global(.band > .col::after),
+        .actions .btn {
+            display: none !important;
+        }
+
+        :global(.band) {
+            border-color: #ddd;
+        }
+
+        :global(.col) {
+            width: 100%;
+            padding: 16px 0;
+        }
+
+        :global(.page-head) {
+            padding-top: 0;
+        }
+
+        :global(.page-title),
+        h3,
+        .skills dd {
+            color: #000;
+        }
+
+        :global(.page-lede),
+        .role ul,
+        .contact,
+        .company,
+        .dates,
+        :global(.section-label),
+        .skills dt {
+            color: #333;
+        }
+
+        .tiles,
+        .tile {
+            background: #fff;
+            border-color: #ddd;
+        }
+
+        .tiles {
+            gap: 0;
+        }
+
+        .role {
+            break-inside: avoid;
+            border-color: #ddd;
+        }
+    }
+</style>

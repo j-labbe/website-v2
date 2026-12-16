@@ -1,0 +1,33 @@
+---
+import PageHead from "../../components/PageHead.astro";
+import PostRows from "../../components/PostRows.astro";
+import Base from "../../layouts/Base.astro";
+import { getPosts } from "../../lib/posts";
+
+const posts = await getPosts();
+---
+
+<Base title="Blog" description="Notes and write-ups by Jack Labbe.">
+    <PageHead title="Blog" href="/blog">
+        <a class="feed mono" href="/rss.xml">RSS feed</a>
+    </PageHead>
+    <section class="band band-fill">
+        <div class="col">
+            {posts.length > 0 ? <PostRows posts={posts} /> : <p class="muted">No posts yet.</p>}
+        </div>
+    </section>
+</Base>
+
+<style>
+    .feed {
+        width: fit-content;
+        color: var(--muted);
+        transition: color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .feed:hover {
+            color: var(--ink);
+        }
+    }
+</style>

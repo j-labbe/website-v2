@@ -1,0 +1,87 @@
+---
+import CopyEmail from "../components/CopyEmail.astro";
+import PageHead from "../components/PageHead.astro";
+import { site, work } from "../data/site";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Work with me" description={work.intro}>
+    <PageHead title="Work with me" href="/work">
+        <p class="status mono" data-state={site.available ? "open" : "busy"}>
+            {site.available ? "Open to new projects" : "Booked for now"}
+        </p>
+        <p class="page-lede">{work.intro}</p>
+        <div class="actions">
+            <a class="btn btn-solid" href={`mailto:${site.email}`}>Email me</a>
+            <CopyEmail />
+        </div>
+    </PageHead>
+
+    <section class="band">
+        <div class="col section">
+            <h2 class="section-label">What I do</h2>
+            <ul class="tiles">
+                {
+                    work.services.map((service) => (
+                        <li class="tile">
+                            <h3 class="tile-title">{service.title}</h3>
+                            <p>{service.body}</p>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    </section>
+
+    <section class="band">
+        <div class="col section">
+            <h2 class="section-label">How it starts</h2>
+            <ol class="tiles steps">
+                {
+                    work.steps.map((step, index) => (
+                        <li class="tile">
+                            <span class="mono muted">{index + 1}</span>
+                            <h3 class="tile-title">{step.title}</h3>
+                            <p>{step.body}</p>
+                        </li>
+                    ))
+                }
+            </ol>
+        </div>
+    </section>
+
+    <section class="band band-fill">
+        <div class="col closing">
+            <p>{work.closing}</p>
+            <a class="btn btn-solid" href={`mailto:${site.email}`}>Email me</a>
+        </div>
+    </section>
+</Base>
+
+<style>
+    .page-head .status {
+        margin-bottom: 4px;
+    }
+
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 10px;
+    }
+
+    .steps .tile {
+        gap: 6px;
+    }
+
+    .closing {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 24px;
+        flex-wrap: wrap;
+        padding-block: 44px;
+        font-size: 16px;
+        color: var(--ink-2);
+    }
+</style>
