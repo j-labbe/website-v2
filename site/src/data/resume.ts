@@ -83,6 +83,7 @@ export const engagements: Engagement[] = [
         internal: true,
         start: "2026-03",
         end: "2026-06",
+        highVelocity: "whole",
         stack: ["LangGraph", "LangSmith", "Pydantic", "BM25", "Anthropic", "OpenAI"],
         highlights: [
             "Led product strategy, feature development, maintenance, and support for an agentic RFP platform used by partners and senior directors.",
@@ -125,6 +126,7 @@ export const engagements: Engagement[] = [
         sector: "Public education",
         start: "2024-12",
         end: "2025-07",
+        highVelocity: "whole",
         stack: ["Python", "Snowpark", "Snowflake", "Informatica", "OpenTelemetry"],
         highlights: [
             "Replaced serial Informatica execution with multithreaded Python orchestration in Snowflake, reducing downstream latency 40%.",
