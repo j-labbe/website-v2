@@ -3,9 +3,9 @@
  * ~/projects/personal/jack-resume on the MacBook). Clients are described, never named.
  */
 
-/** The summary at the top of the page. Written by Muse Wonder. */
+/** The summary at the top of the page. Written by Claude (Dec 16 2026); Muse Wonder wrote the first version. */
 export const summary =
-    "Senior Full Stack Engineer at Eigen X, a consulting firm, since January 2025, after joining in July 2023. My long and short contracts with many clients include nonprofits, drug companies, banks, public pensions and schools, and ERP migrations. I build human reviewed Snowflake and LangGraph AI systems, weigh long term impact, and keep them scalable, secure, and right for clients.";
+    "Full stack engineer who builds data platforms, applications, and AI systems for clients in the nonprofit, education, finance, pharmaceutical, and security sectors, on both long and short engagements. I weigh long-term impact so what I build stays scalable, secure, and right for each client.";
 
 /** "YYYY-MM" */
 type Month = string;
