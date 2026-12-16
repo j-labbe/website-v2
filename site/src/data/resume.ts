@@ -19,8 +19,11 @@ export interface Engagement {
     start?: Month;
     /** Omit for ongoing work. */
     end?: Month;
-    /** A short red tag beside the sector, with a flame, for standout pace. */
-    highVelocity?: boolean;
+    /**
+     * A red "High velocity" tag beside the sector, for standout pace. "whole" when the project was delivered fast,
+     * "parts" when only some of it was (its tooltip says so).
+     */
+    highVelocity?: "whole" | "parts";
     stack: string[];
     highlights: string[];
 }
@@ -58,6 +61,7 @@ export const engagements: Engagement[] = [
         client: "International environmental non-profit",
         sector: "Non-profit",
         start: "2023-09",
+        highVelocity: "parts",
         stack: ["LangGraph", "LangChain", "Snowflake Cortex", "React", "NLP", "Salesforce", "Docker"],
         highlights: [
             "Led client discovery with nonprofit stakeholders, translating operational pain points into requirements and prototypes that defined the application's scope.",
@@ -93,7 +97,7 @@ export const engagements: Engagement[] = [
         sector: "Pharmaceutical",
         start: "2026-01",
         end: "2026-04",
-        highVelocity: true,
+        highVelocity: "whole",
         stack: ["AWS EC2", "Redis", "Docker", "Load testing"],
         highlights: [
             "Led end-to-end design, load testing, releases, and support for a PDF API service on a constrained t2.micro EC2 instance, sized for client-estimated peaks near 800 concurrent users.",
