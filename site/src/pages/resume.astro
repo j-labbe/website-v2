@@ -1,7 +1,7 @@
 ---
 import EngagementCards from "../components/EngagementCards.astro";
 import PageHead from "../components/PageHead.astro";
-import ProjectShots from "../components/ProjectShots.astro";
+import ProjectList from "../components/ProjectList.astro";
 import { education, employer, engagements, projects, skills, summary } from "../data/resume";
 import { profiles, site } from "../data/site";
 import Base from "../layouts/Base.astro";
@@ -15,7 +15,6 @@ for (const entry of [...engagements, ...subProjects, ...projects]) {
         throw new Error(`resume.ts: "${entry.post}" is not a blog post (check site/src/content/blog)`);
     }
 }
-const projectHref = (project: (typeof projects)[number]) => (project.post ? `/blog/${project.post}` : project.link);
 
 const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
 ---
@@ -64,31 +63,7 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
     <section class="band">
         <div class="col section">
             <h2 class="section-label">Projects</h2>
-            <ol class="roles">
-                {
-                    projects.map((project) => (
-                        <li class="role">
-                            <p class="dates mono">{span(project.start, project.end)}</p>
-                            <div class="role-body">
-                                <h3>{projectHref(project) ? <a href={projectHref(project)}>{project.name}</a> : project.name}</h3>
-                                {project.stack && (
-                                    <p class="stack">
-                                        {project.stack.map((item) => (
-                                            <span class="tag mono">{item}</span>
-                                        ))}
-                                    </p>
-                                )}
-                                <ul>
-                                    {project.highlights.map((highlight) => (
-                                        <li>{highlight}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                            {project.images && <ProjectShots label={project.name} images={project.images} />}
-                        </li>
-                    ))
-                }
-            </ol>
+            <ProjectList />
         </div>
     </section>
 
@@ -187,19 +162,6 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
         display: grid;
     }
 
-    .stack {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-
-    .tag {
-        padding: 2px 7px;
-        border: 1px solid var(--line-strong);
-        color: var(--ink-2);
-        font-size: 11.5px;
-    }
-
     .titles {
         display: grid;
         gap: 6px;
@@ -217,19 +179,6 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
     @media (max-width: 640px) {
         .titles li {
             grid-template-columns: minmax(0, 1fr);
-        }
-    }
-
-    h3 a {
-        text-decoration: underline;
-        text-decoration-color: var(--line-strong);
-        text-underline-offset: 3px;
-        transition: text-decoration-color 150ms ease;
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-        h3 a:hover {
-            text-decoration-color: var(--accent);
         }
     }
 
@@ -273,18 +222,6 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
         font-size: 14.5px;
         font-weight: 400;
         letter-spacing: 0;
-        color: var(--muted);
-    }
-
-    .role ul {
-        display: grid;
-        gap: 6px;
-        padding-left: 1.1em;
-        color: var(--ink-2);
-        font-size: 14.5px;
-    }
-
-    .role li::marker {
         color: var(--muted);
     }
 
@@ -354,7 +291,6 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
         }
 
         :global(.page-lede),
-        .role ul,
         .contact,
         .company,
         .dates,
