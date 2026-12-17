@@ -2,21 +2,45 @@
 /**
  * The personal projects from resume.ts: dates, name (linked to its post or site), stack, bullets and screenshots.
  * The resume and the projects page both render this list, so the two never drift apart.
+ * Each project has an id made from its name (Venue Builder is #venue-builder), so /projects#venue-builder scrolls to
+ * it. Renaming a project changes its id and breaks links already shared. The link icon by the name copies that URL.
  */
 import ProjectShots from "./ProjectShots.astro";
 import { projects } from "../data/resume";
 
 const href = (project: (typeof projects)[number]) => (project.post ? `/blog/${project.post}` : project.link);
 const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
+const slug = (name: string) =>
+    name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
 ---
 
 <ol class="projects">
     {
         projects.map((project) => (
-            <li class="project">
+            <li class="project" id={slug(project.name)}>
                 <p class="dates mono">{span(project.start, project.end)}</p>
                 <div class="body">
-                    <h3>{href(project) ? <a href={href(project)}>{project.name}</a> : project.name}</h3>
+                    <h3>
+                        {href(project) ? <a href={href(project)}>{project.name}</a> : project.name}
+                        <a class="anchor" href={`#${slug(project.name)}`} aria-label={`Copy link to ${project.name}`}>
+                            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                                <path
+                                    d="M6.75 9.25a2.5 2.5 0 0 0 3.54 0l2.47-2.47a2.5 2.5 0 0 0-3.54-3.54l-.9.9M9.25 6.75a2.5 2.5 0 0 0-3.54 0L3.24 9.22a2.5 2.5 0 0 0 3.54 3.54l.9-.9"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.25"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                            <span class="tip" aria-hidden="true">
+                                <span data-face="idle">Copy link</span>
+                                <span data-face="done">Link copied</span>
+                            </span>
+                        </a>
+                    </h3>
                     {project.stack && (
                         <p class="stack">
                             {project.stack.map((item) => (
@@ -35,6 +59,32 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
         ))
     }
 </ol>
+<span class="visually-hidden" role="status" data-anchor-status></span>
+
+<script>
+    // Copies the project's full URL instead of jumping to it. If the clipboard is blocked, the link jumps as usual.
+    const status = document.querySelector<HTMLElement>("[data-anchor-status]");
+    for (const anchor of document.querySelectorAll<HTMLAnchorElement>(".projects .anchor")) {
+        let timer: number | undefined;
+        anchor.addEventListener("click", async (event) => {
+            if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            try {
+                await navigator.clipboard.writeText(anchor.href);
+            } catch {
+                window.location.hash = anchor.hash;
+                return;
+            }
+            anchor.dataset.copied = "";
+            if (status) status.textContent = "Link copied";
+            window.clearTimeout(timer);
+            timer = window.setTimeout(() => {
+                delete anchor.dataset.copied;
+                if (status) status.textContent = "";
+            }, 1600);
+        });
+    }
+</script>
 
 <style>
     .projects {
@@ -48,6 +98,7 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
         gap: 6px 24px;
         padding-block: 20px;
         border-top: 1px solid var(--line);
+        scroll-margin-top: 24px;
     }
 
     .project:first-child {
@@ -71,12 +122,15 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
     }
 
     h3 {
+        display: flex;
+        align-items: center;
+        gap: 6px;
         font-size: 16px;
         font-weight: 540;
         letter-spacing: -0.012em;
     }
 
-    h3 a {
+    h3 a:not(.anchor) {
         text-decoration: underline;
         text-decoration-color: var(--line-strong);
         text-underline-offset: 3px;
@@ -84,8 +138,118 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
     }
 
     @media (hover: hover) and (pointer: fine) {
-        h3 a:hover {
+        h3 a:not(.anchor):hover {
             text-decoration-color: var(--accent);
+        }
+    }
+
+    /* The link icon shows while the pointer is over the project or the icon has focus. Without hover (touch) it
+       always shows. */
+    .anchor {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        color: var(--muted);
+        transition:
+            opacity 150ms ease,
+            color 150ms ease;
+    }
+
+    .anchor:focus-visible {
+        outline: 1px solid var(--accent);
+        outline-offset: 0;
+    }
+
+    .anchor[data-copied] {
+        color: var(--ok);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .anchor {
+            opacity: 0;
+        }
+
+        .project:hover .anchor,
+        .anchor:focus-visible,
+        .anchor[data-copied] {
+            opacity: 1;
+        }
+
+        .anchor:hover {
+            color: var(--ink);
+        }
+
+        .anchor[data-copied]:hover {
+            color: var(--ok);
+        }
+    }
+
+    /* The tooltip rises after a short pause on hover, like the resume's tags, and stays while "Link copied" shows. */
+    .tip {
+        position: absolute;
+        bottom: calc(100% + 6px);
+        left: 50%;
+        z-index: 2;
+        display: grid;
+        padding: 5px 8px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface-2);
+        box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.3;
+        letter-spacing: 0;
+        white-space: nowrap;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate(-50%, 3px) scale(0.97);
+        transform-origin: 50% 100%;
+        transition:
+            opacity 120ms ease,
+            transform 120ms var(--ease-out);
+    }
+
+    /* Both labels share one cell, so the tooltip keeps the width of the longer one. */
+    .tip > span {
+        grid-area: 1 / 1;
+        text-align: center;
+    }
+
+    [data-face="done"],
+    .anchor[data-copied] [data-face="idle"] {
+        visibility: hidden;
+    }
+
+    .anchor[data-copied] [data-face="done"] {
+        visibility: visible;
+        color: var(--ok);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .anchor:hover .tip {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+            transition-duration: 160ms;
+            transition-delay: 300ms;
+        }
+    }
+
+    .anchor:focus-visible .tip,
+    .anchor[data-copied] .tip {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+        transition-delay: 0ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tip,
+        .anchor:hover .tip,
+        .anchor:focus-visible .tip,
+        .anchor[data-copied] .tip {
+            transform: translate(-50%, 0);
         }
     }
 
@@ -121,6 +285,10 @@ const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
     }
 
     @media print {
+        .anchor {
+            display: none;
+        }
+
         h3 {
             color: #000;
         }
