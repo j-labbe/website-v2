@@ -109,7 +109,7 @@ export const engagements: Engagement[] = [
         start: "2023-07",
         highVelocity: "parts",
         lead: "lead",
-        stack: ["LangGraph", "LangChain", "Snowflake", "React", "NLP", "TLA+", "OpenAI", "Lean", "Salesforce", "Tableau", "Docker"],
+        stack: ["LangGraph", "LangChain", "Snowflake", "React", "NLP", "TLA+", "OpenAI", "Salesforce", "Tableau", "Docker"],
         highlights: ["Longest engagement, managing multiple projects for the client."],
         // Split and dated by Jack (Dec 16 2026). Most recent start first.
         projects: [
@@ -122,7 +122,7 @@ export const engagements: Engagement[] = [
                 highlights: [
                     "Led client discovery with nonprofit stakeholders, translating operational pain points into requirements and prototypes that defined the application's scope.",
                     "Led roadmap, architecture, client delivery, and full-stack development as the sole active developer for an AI ingestion application in early internal rollout.",
-                    "Applied TLA+ and Lean formal verification and designed agent feedback loops to ship features faster, with minimal bugs and in line with the product vision.",
+                    "Applied TLA+ model checking and designed agent feedback loops to ship features faster, with minimal bugs and in line with the product vision.",
                     "Designed a LangGraph and LangChain profiling workflow on the OpenAI API that maps unknown data shapes to a standardized schema.",
                     "Established validation gates that reject incompatible inputs and route uncertain mappings to human review before deterministic execution.",
                     "Built a React interface that let nontechnical users compare source data with parsed output before approving transformation rules.",
