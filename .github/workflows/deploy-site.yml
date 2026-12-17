@@ -7,7 +7,16 @@ on:
             - "site/**"
             - "shared/**"
             - "pnpm-lock.yaml"
+    # Rebuild daily so the Projects page picks up fresh data: GitHub at 06:00 UTC, AI activity from the Mac mini at
+    # 00:30 New York time. This doesn't wait on either job, so one failing never blocks the other's update.
+    schedule:
+        - cron: "30 6 * * *"
     workflow_dispatch:
+
+# One deploy at a time: a push and the daily rebuild can land together.
+concurrency:
+    group: deploy-site
+    cancel-in-progress: false
 
 permissions:
     contents: read
@@ -23,7 +32,7 @@ jobs:
 
             - uses: actions/setup-node@v4
               with:
-                  node-version: 22
+                  node-version: 24
                   cache: "pnpm"
 
             - run: pnpm install
@@ -31,7 +40,7 @@ jobs:
             - name: Build site
               run: pnpm --filter @jacklabbe/site build
               env:
-                  VITE_ENABLE_WEBMCP: "true"
+                  PUBLIC_ENABLE_WEBMCP: "true"
 
             - name: Deploy to Cloudflare Pages
               uses: cloudflare/wrangler-action@v3

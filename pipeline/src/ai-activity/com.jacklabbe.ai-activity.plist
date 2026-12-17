@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Daily AI activity upload. Install steps are in README.md next to this file.
+     Node comes from nvm, like the proxlytics LaunchAgent: macOS grants local network access per program, and only that
+     Node may reach ClickHouse on the NAS. Update the version in PATH after changing nvm's Node. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.jacklabbe.ai-activity</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>-lc</string>
+        <string>export PATH="$HOME/.nvm/versions/node/v26.13.0/bin:$HOME/Library/pnpm:/opt/homebrew/bin:$PATH"; cd "$HOME/.local/share/jacklabbe-ai-activity" &amp;&amp; git fetch -q origin master &amp;&amp; git checkout -q --detach origin/master &amp;&amp; pnpm install --frozen-lockfile --silent &amp;&amp; pnpm --filter @jacklabbe/pipeline ai-activity --upload</string>
+    </array>
+    <!-- 00:30 local time, after the day ends and before the site's 06:30 UTC deploy. A run missed during sleep happens
+         on wake; one missed while logged out is skipped, and the next run recomputes the whole year. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>0</integer>
+        <key>Minute</key>
+        <integer>30</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/Users/jacklabbe/Library/Logs/jacklabbe-ai-activity.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/jacklabbe/Library/Logs/jacklabbe-ai-activity.log</string>
+</dict>
+</plist>

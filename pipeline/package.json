@@ -6,7 +6,8 @@
         "build": "wrangler deploy --dry-run --outdir=dist",
         "dev": "wrangler dev --test-scheduled",
         "test": "vitest run",
-        "typecheck": "tsc --noEmit"
+        "typecheck": "tsc --noEmit",
+        "ai-activity": "tsx src/ai-activity/run.ts"
     },
     "dependencies": {
         "@jacklabbe/shared": "workspace:*",

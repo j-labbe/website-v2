@@ -1,0 +1,26 @@
+---
+import CopyEmail from "../components/CopyEmail.astro";
+import PageHead from "../components/PageHead.astro";
+import { contact, site } from "../data/site";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Contact" description={`How to reach ${site.name}.`}>
+    <PageHead title="Contact" href="/contact">
+        <p class="page-lede">{contact.intro}</p>
+        <div class="actions">
+            <a class="btn btn-solid" href={`mailto:${site.email}`}>Email me</a>
+            <CopyEmail />
+        </div>
+    </PageHead>
+    <section class="band band-fill"><div class="col"></div></section>
+</Base>
+
+<style>
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 10px;
+    }
+</style>

@@ -1,0 +1,158 @@
+---
+/**
+ * A small tag with a tooltip, used on the resume's engagement cards and their sub-projects.
+ * Blue ("lead") marks work Jack led; red ("hot") marks pace. Each color means only that.
+ */
+interface Props {
+    tone: "lead" | "hot";
+    label: string;
+    tip: string;
+    /** Unique on the page; ties the tag to its tooltip. */
+    id: string;
+    /** Open the tooltip below the tag, for tags near the top of a clipped panel. */
+    below?: boolean;
+    /** Let the tag take keyboard focus. Leave off inside a button, which already shows the tooltip on focus. */
+    focusable?: boolean;
+}
+
+const { tone, label, tip, id, below = false, focusable = false } = Astro.props;
+---
+
+<span
+    class:list={["badge", `badge-${tone}`, "mono", { below }]}
+    aria-describedby={id}
+    tabindex={focusable ? 0 : undefined}
+>
+    {
+        tone === "lead" ? (
+            <svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                    d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.25"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                />
+            </svg>
+        ) : (
+            <svg width="11" height="11" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                    d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"
+                    fill="currentColor"
+                />
+            </svg>
+        )
+    }
+    {label}
+    <span class="tip" id={id} role="tooltip">{tip}</span>
+</span>
+
+<style>
+    .badge {
+        --tone: var(--accent);
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        height: 20px;
+        padding: 0 6px 0 5px;
+        border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+        background: color-mix(in srgb, var(--tone) 12%, transparent);
+        color: var(--tone);
+        font-size: 11px;
+        line-height: 1;
+    }
+
+    .badge-hot {
+        --tone: #ff5c4d;
+    }
+
+    .badge svg {
+        flex: none;
+    }
+
+    .badge:focus-visible {
+        outline: 1px solid var(--tone);
+        outline-offset: 2px;
+    }
+
+    /* The tooltip rises from the tag after a short pause, and leaves at once. It also shows on keyboard focus,
+       so it isn't hover-only. */
+    .tip {
+        position: absolute;
+        bottom: calc(100% + 8px);
+        left: 50%;
+        z-index: 2;
+        width: max-content;
+        max-width: 240px;
+        padding: 7px 10px;
+        border: 1px solid var(--line-strong);
+        background: var(--surface-2);
+        box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+        color: var(--ink);
+        font-family: var(--font);
+        font-size: 12.5px;
+        line-height: 1.45;
+        letter-spacing: 0;
+        text-align: left;
+        white-space: normal;
+        pointer-events: none;
+        opacity: 0;
+        transform: translate(-50%, 3px) scale(0.97);
+        transform-origin: 50% 100%;
+        transition:
+            opacity 120ms ease,
+            transform 120ms var(--ease-out);
+    }
+
+    .below .tip {
+        top: calc(100% + 8px);
+        bottom: auto;
+        transform: translate(-50%, -3px) scale(0.97);
+        transform-origin: 50% 0;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .badge:hover .tip {
+            opacity: 1;
+            transform: translate(-50%, 0) scale(1);
+            transition-duration: 160ms;
+            transition-delay: 300ms;
+        }
+    }
+
+    .badge:focus-visible .tip,
+    :global(.card:focus-visible) .tip {
+        opacity: 1;
+        transform: translate(-50%, 0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .tip,
+        .below .tip,
+        .badge:hover .tip,
+        .badge:focus-visible .tip,
+        :global(.card:focus-visible) .tip {
+            transform: translate(-50%, 0);
+        }
+    }
+
+    @media print {
+        .badge {
+            background: none;
+        }
+
+        .badge-hot {
+            --tone: #c0281b;
+        }
+
+        .badge-lead {
+            --tone: #1d4fb8;
+        }
+
+        .tip {
+            display: none;
+        }
+    }
+</style>

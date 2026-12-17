@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Runs the Astro dev server from the repo checkout on 127.0.0.1:4321, so Tailscale Serve can publish it with live
+     reload. Install steps are in README.md next to this file. It starts at login and restarts if it stops. -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.jacklabbe.site-dev</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>-lc</string>
+        <string>export PATH="$HOME/.nvm/versions/node/v26.13.0/bin:$HOME/Library/pnpm:/opt/homebrew/bin:$PATH"; cd "$HOME/website-v2/site" &amp;&amp; exec pnpm exec astro dev --host 127.0.0.1 --port 4321 &gt;&gt; "$HOME/Library/Logs/jacklabbe-site-dev.log" 2&gt;&amp;1</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+    <key>KeepAlive</key>
+    <true/>
+    <key>ThrottleInterval</key>
+    <integer>10</integer>
+</dict>
+</plist>

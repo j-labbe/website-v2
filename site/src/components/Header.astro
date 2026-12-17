@@ -1,0 +1,83 @@
+---
+import { pages, site } from "../data/site";
+
+const path = Astro.url.pathname.replace(/\.html$/, "");
+const current = (href: string) => (path === href ? "page" : path.startsWith(`${href}/`) ? "true" : undefined);
+---
+
+<header class="band site-header">
+    <div class="col bar">
+        <a class="home" href="/">
+            <img src="/headshot.webp" alt="" width="24" height="24" />
+            <span>{site.name}</span>
+        </a>
+        <nav aria-label="Main">
+            <ul>
+                {
+                    pages.map((page) => (
+                        <li>
+                            <a href={page.href} aria-current={current(page.href)}>
+                                {page.label}
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<style>
+    .bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+        flex-wrap: wrap;
+        padding-block: 18px;
+    }
+
+    .home {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 540;
+        letter-spacing: -0.01em;
+    }
+
+    .home img {
+        width: 24px;
+        height: 24px;
+        object-fit: cover;
+        border: 1px solid var(--line-strong);
+        filter: grayscale(1);
+    }
+
+    ul {
+        display: flex;
+        gap: 22px;
+        list-style: none;
+    }
+
+    nav a {
+        color: var(--muted);
+        font-size: 14px;
+        transition: color 150ms ease;
+    }
+
+    nav a[aria-current] {
+        color: var(--ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        nav a:hover {
+            color: var(--ink);
+        }
+    }
+
+    @media (max-width: 640px) {
+        ul {
+            gap: 18px;
+        }
+    }
+</style>
