@@ -6,8 +6,7 @@
         "dev": "astro dev",
         "build": "astro check && astro build",
         "preview": "astro preview",
-        "typecheck": "astro check",
-        "tailnet": "astro build && mkdir -p \"$HOME/.local/share/jacklabbe-site\" && rsync -a --delete dist/ \"$HOME/.local/share/jacklabbe-site/dist/\" && cp tailnet/serve.mjs \"$HOME/.local/share/jacklabbe-site/serve.mjs\""
+        "typecheck": "astro check"
     },
     "dependencies": {
         "@astrojs/rss": "4.0.20",

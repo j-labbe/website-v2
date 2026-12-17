@@ -1,42 +1,37 @@
-# The site on the tailnet
+# The dev server on the tailnet
 
-A private copy of the site for Jack's own devices, served from the Mac mini and published only to his tailnet with
-Tailscale Serve (not Funnel, so nothing is reachable from the internet).
+While the site is in development, the Astro dev server runs on the Mac mini and Tailscale Serve publishes it to Jack's
+tailnet only (not Funnel, so nothing is reachable from the internet). Jack can follow changes from any of his devices,
+with live reload, while away from home. There is no production server here; the public site is Cloudflare Pages.
 
-- `serve.mjs` serves a built copy on `127.0.0.1:4330`, with the same clean URLs as Cloudflare Pages.
-- `com.jacklabbe.site-tailnet.plist` keeps that server running from login.
-- The published copy lives in `~/.local/share/jacklabbe-site`, outside the repo, so work in the repo doesn't change
-  it until you publish.
-
-## Publish a new version
-
-From `site/`:
-
-```sh
-pnpm tailnet
-```
-
-This builds the site and copies `dist/` and `serve.mjs` into `~/.local/share/jacklabbe-site`. The server picks up the
-new files on the next request; no restart needed.
+- `com.jacklabbe.site-dev.plist` runs `astro dev` from `~/website-v2/site` on `127.0.0.1:4321`, starts it at login,
+  and restarts it if it stops.
+- `astro.config.mjs` lets Vite accept `*.ts.net` host names, which it would otherwise reject.
 
 ## Install (once per Mac)
 
 ```sh
-pnpm tailnet
-cp tailnet/com.jacklabbe.site-tailnet.plist ~/Library/LaunchAgents/
-launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.jacklabbe.site-tailnet.plist
-tailscale serve --bg --https=4443 http://127.0.0.1:4330
+cp tailnet/com.jacklabbe.site-dev.plist ~/Library/LaunchAgents/
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/com.jacklabbe.site-dev.plist
+tailscale serve --bg --https=4443 http://127.0.0.1:4321
 ```
 
 The site is then at `https://<this Mac's tailnet name>:4443`. `tailscale serve status` lists it. Tailscale keeps the
 Serve setting across restarts.
 
+The dev server serves whatever is checked out in `~/website-v2`, so switching branches there switches what the tailnet
+shows. After changing dependencies, restart it:
+
+```sh
+launchctl kickstart -k "gui/$(id -u)/com.jacklabbe.site-dev"
+```
+
 ## Remove
 
 ```sh
 tailscale serve --https=4443 off
-launchctl bootout "gui/$(id -u)/com.jacklabbe.site-tailnet"
-rm ~/Library/LaunchAgents/com.jacklabbe.site-tailnet.plist
+launchctl bootout "gui/$(id -u)/com.jacklabbe.site-dev"
+rm ~/Library/LaunchAgents/com.jacklabbe.site-dev.plist
 ```
 
-Logs: `~/Library/Logs/jacklabbe-site-tailnet.log`.
+Logs: `~/Library/Logs/jacklabbe-site-dev.log`.

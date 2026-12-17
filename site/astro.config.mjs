@@ -13,4 +13,6 @@ export default defineConfig({
         shikiConfig: { theme: "vesper" },
     },
     devToolbar: { enabled: false },
+    // The dev server is also reached through Tailscale Serve (see tailnet/README.md); Vite rejects unknown host names.
+    vite: { server: { allowedHosts: [".ts.net"] } },
 });
