@@ -326,13 +326,12 @@ export const projects: Project[] = [
             "Replaced a broken scan downloader with a Python extractor, converted Z-up coordinates to Y-up, and determined the undocumented cubemap face order through mesh tests.",
             "Built drag, snap, rotate, undo, redo, and floor plan PNG export tools and planned 12 guest tables with 128 seats and aisle clearance checks.",
         ],
-        // Jack's renders (Dec 16 2026), with his titles and alt text. The venue's name is
-        // left out of the alt text so the page doesn't say where the wedding is.
+        // Jack's OceanCliff renders (Dec 16 2026), with his titles and alt text as he wrote them.
         images: [
             {
                 src: venue("01-ballroom-at-blue-hour"),
                 caption: "Ballroom at blue hour",
-                alt: "A chandelier and strings of lights glow above the dance floor as the bay turns violet beyond the ballroom windows.",
+                alt: "A chandelier and strings of lights glow above the dance floor as the bay turns violet beyond OceanCliff’s windows.",
             },
             {
                 src: venue("02-the-aisle-at-sunset"),
@@ -352,7 +351,7 @@ export const projects: Project[] = [
             {
                 src: venue("05-the-courtyard"),
                 caption: "The courtyard",
-                alt: "A fountain and garden beds stand outside the gabled stone entrance to the mansion.",
+                alt: "A fountain and garden beds stand outside the gabled stone entrance to OceanCliff.",
             },
             {
                 src: venue("06-the-ceremony-lawn"),
