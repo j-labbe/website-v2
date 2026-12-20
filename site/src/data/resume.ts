@@ -83,6 +83,10 @@ export interface Project {
     stack?: string[];
     /** A blog post about it, by its path under /blog. The name links there. */
     post?: string;
+    /** What was wrong before, in one sentence. The projects page shows it above the bullets; the resume doesn't. */
+    problem?: string;
+    /** What Jack built to fix it, in one sentence. Shown with the problem. */
+    solution?: string;
     highlights: string[];
     /** Screenshots shown in a sideways-scrolling strip under the bullets. Crop out anything private first. */
     images?: { src: ImageMetadata; alt: string; caption?: string }[];
@@ -278,9 +282,11 @@ export const engagements: Engagement[] = [
 ];
 
 export const projects: Project[] = [
-    // Personal project bullets written by Muse Wonder (Dec 2026).
+    // Personal project bullets written by Muse Wonder (Dec 2026). Problem and solution lines by Gemini 4 Neon (Dec 20 2026).
     {
         name: "Prox",
+        problem: "Jack used AI coding agents on several Macs, and nothing recorded their AI requests in one place.",
+        solution: "He extended an open source proxy to send those requests to his home server and hold them when a Mac is offline.",
         start: "Jul 2026",
         stack: ["Go", "Swift", "ClickHouse", "OpenTelemetry"],
         highlights: [
@@ -291,6 +297,8 @@ export const projects: Project[] = [
     },
     {
         name: "Proxlytics",
+        problem: "Raw AI request logs were hard to read, so Jack could not track his cost or subscription limits.",
+        solution: "He built a dashboard with a live view of those logs and phone alerts when weekly subscription usage reaches 90 percent.",
         start: "Jul 2026",
         stack: ["React", "TypeScript", "ClickHouse", "Server-sent events", "Web Push"],
         highlights: [
@@ -319,6 +327,8 @@ export const projects: Project[] = [
     },
     {
         name: "Venue Builder",
+        problem: "Jack needed to plan his wedding layout at real size without visiting, but the venue's 3D scan downloader was broken.",
+        solution: "He rebuilt the venue as an offline 3D model with tools to arrange tables and decor, then export a floor plan.",
         start: "Sep 2026",
         stack: ["TypeScript", "React", "three.js", "Python", "Unreal Engine", "C++"],
         highlights: [
@@ -392,6 +402,8 @@ export const projects: Project[] = [
     },
     {
         name: "Pool heater integration",
+        problem: "Setting up the pool heater required the vendor's phone app and cloud, with no local option.",
+        solution: "Jack reverse engineered the app without installing it and built Bluetooth tools to connect the heater to Wi-Fi from a Mac.",
         start: "Oct 2026",
         stack: ["Reverse engineering", "Python", "Bluetooth LE", "ESP32"],
         highlights: [
@@ -402,6 +414,8 @@ export const projects: Project[] = [
     },
     {
         name: "My Workout Sync",
+        problem: "Over a million Apple Health and workout GPS records stayed on the iPhone, with no good way to export them.",
+        solution: "Jack built an iOS app that processes those records on the iPhone and exports them for fitness dashboards and analytics.",
         start: "Mar 2025",
         stack: ["Swift", "HealthKit", "Apache Arrow", "DuckDB"],
         end: "Dec 2025",
@@ -413,6 +427,8 @@ export const projects: Project[] = [
     },
     {
         name: "Eigen X Dashboard Portal",
+        problem: "Eigen X's client portal ran on a legacy codebase with slow page loads.",
+        solution: "Jack led a rebuild that made the portal load about 60 percent faster and added checks to catch slowdowns.",
         link: "https://portal.eigenx.com",
         start: "Jul 2023",
         end: "May 2024",
@@ -425,6 +441,8 @@ export const projects: Project[] = [
     },
     {
         name: "Homelab",
+        problem: "Since 2020, Jack wanted to keep his personal data and backups at home instead of paying cloud services to store them.",
+        solution: "He built a home server with private remote access that also hosts Prox's database, and runs background services on a Mac mini.",
         post: "archive/homelab",
         start: "2020",
         stack: ["Unraid", "Tailscale", "ClickHouse", "Synology", "Mac mini", "Docker"],

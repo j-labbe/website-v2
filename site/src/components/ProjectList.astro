@@ -4,9 +4,17 @@
  * The resume and the projects page both render this list, so the two never drift apart.
  * Each project has an id made from its name (Venue Builder is #venue-builder), so /projects#venue-builder scrolls to
  * it. Renaming a project changes its id and breaks links already shared. The link icon by the name copies that URL.
+ * With `story`, each project also shows its problem and solution above the bullets (the projects page does this; the
+ * resume stays a list of bullets).
  */
 import ProjectShots from "./ProjectShots.astro";
 import { projects } from "../data/resume";
+
+interface Props {
+    story?: boolean;
+}
+
+const { story = false } = Astro.props;
 
 const href = (project: (typeof projects)[number]) => (project.post ? `/blog/${project.post}` : project.link);
 const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
@@ -47,6 +55,18 @@ const slug = (name: string) =>
                                 <span class="tag mono">{item}</span>
                             ))}
                         </p>
+                    )}
+                    {story && project.problem && project.solution && (
+                        <dl class="story">
+                            <div>
+                                <dt>Problem</dt>
+                                <dd>{project.problem}</dd>
+                            </div>
+                            <div>
+                                <dt>Solution</dt>
+                                <dd>{project.solution}</dd>
+                            </div>
+                        </dl>
                     )}
                     <ul>
                         {project.highlights.map((highlight) => (
@@ -253,6 +273,30 @@ const slug = (name: string) =>
         }
     }
 
+    /* Problem and solution read as the project's lead: full ink, with the labels in a narrow muted column. */
+    .story {
+        display: grid;
+        gap: 4px;
+        font-size: 14.5px;
+    }
+
+    .story > div {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .story dt {
+        padding-top: 1px;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    .story dd {
+        margin: 0;
+        color: var(--ink);
+    }
+
     .stack {
         display: flex;
         flex-wrap: wrap;
@@ -294,6 +338,7 @@ const slug = (name: string) =>
         }
 
         .body ul,
+        .story dd,
         .dates {
             color: #333;
         }
