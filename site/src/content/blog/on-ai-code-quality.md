@@ -2,7 +2,6 @@
 title: On AI code quality
 description: What 1k+ PRs merged with 24/7 AI agents taught me, and how you can improve your work using AI
 date: 2026-12-20
-draft: true
 ---
 
 Building software has never been easier, but there’s a huge difference between AI slop projects and real production systems.

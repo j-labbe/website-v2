@@ -1,0 +1,63 @@
+---
+/**
+ * A project's problem and solution, one line each, shown above its bullets. Renders nothing unless both are set.
+ */
+interface Props {
+    problem?: string;
+    solution?: string;
+}
+
+const { problem, solution } = Astro.props;
+---
+
+{
+    problem && solution && (
+        <dl class="story">
+            <div>
+                <dt>Problem</dt>
+                <dd>{problem}</dd>
+            </div>
+            <div>
+                <dt>Solution</dt>
+                <dd>{solution}</dd>
+            </div>
+        </dl>
+    )
+}
+
+<style>
+    /* The lines read as the project's lead: full ink, with the labels in a narrow muted column. */
+    .story {
+        display: grid;
+        gap: 4px;
+        margin: 0;
+        font-size: 14.5px;
+    }
+
+    .story > div {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    dt {
+        padding-top: 1px;
+        color: var(--muted);
+        font-size: 13px;
+    }
+
+    dd {
+        margin: 0;
+        color: var(--ink);
+    }
+
+    @media print {
+        dd {
+            color: #000;
+        }
+
+        dt {
+            color: #333;
+        }
+    }
+</style>

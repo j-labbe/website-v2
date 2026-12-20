@@ -1,6 +1,9 @@
 ---
 import type { Engagement } from "../data/resume";
+import { slug } from "../lib/slug";
 import Badge from "./Badge.astro";
+import CopyLink from "./CopyLink.astro";
+import Story from "./Story.astro";
 
 interface Props {
     engagements: Engagement[];
@@ -80,53 +83,60 @@ engagements.forEach((engagement, index) => {
                     const col = row.length === 1 ? "full" : index % 2 === 0 ? "1" : "2";
                     return (
                         <Fragment>
-                            <button
-                                class="card"
-                                type="button"
-                                id={`card-${index}`}
-                                data-col={col}
-                                aria-expanded="false"
-                                aria-controls={`panel-${index}`}
-                            >
-                                <span class="card-top">
-                                    <span class="sector-line">
-                                        <span class="sector mono">{engagement.sector}</span>
-                                        {engagement.lead && (
-                                            <Badge
-                                                tone="lead"
-                                                id={`lead-tip-${index}`}
-                                                label={LEAD[engagement.lead].label}
-                                                tip={LEAD[engagement.lead].tip}
-                                            />
-                                        )}
-                                        {engagement.highVelocity && (
-                                            <Badge
-                                                tone="hot"
-                                                id={`velocity-tip-${index}`}
-                                                label="High velocity"
-                                                tip={VELOCITY_TIP[engagement.highVelocity]}
-                                            />
-                                        )}
+                            {/* The cell holds the card and its link icon, which can't sit inside the button. Linking to
+                                the cell's id opens the card. */}
+                            <div class="cell" id={slug(engagement.client)} data-col={col} data-link-host>
+                                <button
+                                    class="card"
+                                    type="button"
+                                    id={`card-${index}`}
+                                    aria-expanded="false"
+                                    aria-controls={`panel-${index}`}
+                                >
+                                    <span class="card-top">
+                                        <span class="sector-line">
+                                            <span class="sector mono">{engagement.sector}</span>
+                                            {engagement.lead && (
+                                                <Badge
+                                                    tone="lead"
+                                                    id={`lead-tip-${index}`}
+                                                    label={LEAD[engagement.lead].label}
+                                                    tip={LEAD[engagement.lead].tip}
+                                                />
+                                            )}
+                                            {engagement.highVelocity && (
+                                                <Badge
+                                                    tone="hot"
+                                                    id={`velocity-tip-${index}`}
+                                                    label="High velocity"
+                                                    tip={VELOCITY_TIP[engagement.highVelocity]}
+                                                />
+                                            )}
+                                        </span>
                                     </span>
-                                </span>
-                                {/* The chevron sits beside the client name, which leaves the top line to the sector and tags. */}
-                                <span class="client-line">
-                                    <span class="client" id={`client-${index}`}>
-                                        {engagement.client}
+                                    {/* The chevron sits beside the client name, which leaves the top line to the sector and tags. */}
+                                    <span class="client-line">
+                                        <span class="client" id={`client-${index}`}>
+                                            {engagement.client}
+                                        </span>
+                                        <svg class="chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
+                                            <path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.25" />
+                                        </svg>
                                     </span>
-                                    <svg class="chevron" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true">
-                                        <path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.25" />
-                                    </svg>
+                                    {length && <span class="length mono">{length.label}</span>}
+                                    <span class="stack">
+                                        {engagement.stack.map((item) => (
+                                            <span class="tag mono">{item}</span>
+                                        ))}
+                                    </span>
+                                </button>
+                                <span class="card-link">
+                                    <CopyLink target={slug(engagement.client)} name={engagement.client} />
                                 </span>
-                                {length && <span class="length mono">{length.label}</span>}
-                                <span class="stack">
-                                    {engagement.stack.map((item) => (
-                                        <span class="tag mono">{item}</span>
-                                    ))}
-                                </span>
-                            </button>
+                            </div>
                             <div class="panel" id={`panel-${index}`} role="region" aria-labelledby={`client-${index}`}>
                                 <div class="panel-body">
+                                    <Story problem={engagement.problem} solution={engagement.solution} />
                                     {engagement.highlights.length > 0 && (
                                         <ul class="highlights">
                                             {engagement.highlights.map((highlight) => (
@@ -142,7 +152,7 @@ engagements.forEach((engagement, index) => {
                                     {engagement.projects && (
                                         <ul class="subs">
                                             {engagement.projects.map((project, subIndex) => (
-                                                <li class="sub">
+                                                <li class="sub" id={slug(project.name)} data-link-host>
                                                     <p class="sub-meta mono">
                                                         <span class="sub-tags">
                                                             <span>{project.kind}</span>
@@ -180,7 +190,9 @@ engagements.forEach((engagement, index) => {
                                                         ) : (
                                                             project.name
                                                         )}
+                                                        <CopyLink target={slug(project.name)} name={project.name} below />
                                                     </h3>
+                                                    <Story problem={project.problem} solution={project.solution} />
                                                     <ul class="highlights">
                                                         {project.highlights.map((highlight) => (
                                                             <li>{highlight}</li>
@@ -238,6 +250,27 @@ engagements.forEach((engagement, index) => {
             setOpen(card, opening, opening && sameRow);
         });
     }
+
+    // A link to a card (/resume#fortune-500-security-company) or to a sub-project inside one opens that card at once.
+    // The browser can't scroll to a sub-project in a closed panel, so it scrolls there after the panel opens.
+    const openFromHash = () => {
+        const id = decodeURIComponent(window.location.hash.slice(1));
+        const target = id ? document.getElementById(id) : null;
+        const panel = target?.closest<HTMLElement>(".cards .panel");
+        const card = target?.matches(".cards .cell")
+            ? target.querySelector<HTMLButtonElement>(".card")
+            : cards.find((candidate) => panel && panelOf(candidate) === panel);
+        if (!target || !card) return;
+        if (!isOpen(card)) {
+            for (const other of cards) {
+                if (other !== card && isOpen(other)) setOpen(other, false, true);
+            }
+            setOpen(card, true, true);
+        }
+        if (panel) target.scrollIntoView({ block: "start" });
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
 </script>
 
 <style>
@@ -261,16 +294,55 @@ engagements.forEach((engagement, index) => {
         background: var(--line);
     }
 
-    .card[data-col="1"] {
+    .cell[data-col="1"] {
         grid-area: 1 / 1;
     }
 
-    .card[data-col="2"] {
+    .cell[data-col="2"] {
         grid-area: 1 / 2;
     }
 
-    .card[data-col="full"] {
+    .cell[data-col="full"] {
         grid-area: 1 / 1 / 2 / -1;
+    }
+
+    .cell {
+        position: relative;
+        display: grid;
+        scroll-margin-top: 24px;
+    }
+
+    /* The link icon sits just left of the chevron, level with the client name's first line. The client line is the
+       anchor; the cell is the icon's containing block, so each icon finds its own card's line. Browsers without
+       anchor positioning put the icon in the card's top-right corner instead. */
+    .client-line {
+        anchor-name: --client-line;
+    }
+
+    .card-link {
+        position: absolute;
+        position-anchor: --client-line;
+        top: anchor(top);
+        right: calc(anchor(right) + 18px);
+    }
+
+    .client-line .client {
+        padding-right: 26px;
+    }
+
+    @supports not (anchor-name: --a) {
+        .card-link {
+            top: 14px;
+            right: 12px;
+        }
+
+        .client-line .client {
+            padding-right: 0;
+        }
+
+        .card-top {
+            padding-right: 28px;
+        }
     }
 
     .card {
@@ -390,12 +462,13 @@ engagements.forEach((engagement, index) => {
         font-size: 11.5px;
     }
 
+    /* The hover covers the whole cell, so moving onto the link icon keeps the card lit. */
     @media (hover: hover) and (pointer: fine) {
-        .card:hover {
+        .cell:hover .card {
             background: var(--surface);
         }
 
-        .card:hover .chevron {
+        .cell:hover .chevron {
             color: var(--ink);
         }
     }
@@ -433,6 +506,7 @@ engagements.forEach((engagement, index) => {
         gap: 4px;
         padding-block: 16px;
         border-top: 1px solid var(--line);
+        scroll-margin-top: 24px;
     }
 
     .subs:first-child > .sub:first-child {
@@ -466,6 +540,9 @@ engagements.forEach((engagement, index) => {
     }
 
     .sub-name {
+        display: flex;
+        align-items: center;
+        gap: 6px;
         margin: 0;
         color: var(--ink);
         font-size: 14.5px;
@@ -477,6 +554,7 @@ engagements.forEach((engagement, index) => {
         font-size: 14px;
     }
 
+    .sub :global(.story),
     .sub .highlights {
         margin-top: 8px;
     }
@@ -509,7 +587,7 @@ engagements.forEach((engagement, index) => {
             grid-area: auto !important;
         }
 
-        .card[data-col="2"] {
+        .cell[data-col="2"] {
             border-top: 1px solid var(--line);
         }
 

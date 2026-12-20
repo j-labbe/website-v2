@@ -36,6 +36,29 @@ export const profiles = [
     { href: `mailto:${site.email}`, label: "Email" },
 ];
 
+/**
+ * Pull requests to other people's open source projects, newest first. The Projects page lists them above Jack's own
+ * repositories. The title is the pull request's own; state says whether it was merged, so the row never overstates it.
+ */
+export const contributions: {
+    repo: string;
+    number: number;
+    title: string;
+    language: string;
+    /** "YYYY-MM" */
+    opened: string;
+    state: "open" | "merged" | "closed";
+}[] = [
+    {
+        repo: "Kludex/starlette",
+        number: 3262,
+        title: "Support reading config files from FIFO (Unix)",
+        language: "Python",
+        opened: "2026-05",
+        state: "closed",
+    },
+];
+
 /** Public repositories to leave off the Projects page. */
 export const hiddenRepos = ["neetcode-submissions", "git-demo", "website-v2", "wedding-website"];
 

@@ -45,6 +45,10 @@ export interface Engagement {
     lead?: "lead" | "co-lead";
     /** A blog post about it, by its path under /blog (e.g. "my-post" or "archive/homelab"). */
     post?: string;
+    /** What was wrong before, in one or two short lines. Shown with the solution above the bullets when the card opens. */
+    problem?: string;
+    /** What was built to fix it. Shown with the problem. With sub-projects, set these on each sub-project instead. */
+    solution?: string;
     stack: string[];
     /** Bullets for the engagement as a whole. With sub-projects, these sit above them; leave empty if none. */
     highlights: string[];
@@ -66,6 +70,9 @@ export interface SubProject {
     highVelocity?: boolean;
     /** A blog post about it, by its path under /blog. */
     post?: string;
+    /** What was wrong before, and what was built to fix it. Shown above the bullets. */
+    problem?: string;
+    solution?: string;
     highlights: string[];
 }
 
@@ -83,9 +90,8 @@ export interface Project {
     stack?: string[];
     /** A blog post about it, by its path under /blog. The name links there. */
     post?: string;
-    /** What was wrong before, in one sentence. The projects page shows it above the bullets; the resume doesn't. */
+    /** What was wrong before, and what was built to fix it. Shown above the bullets on the resume and projects page. */
     problem?: string;
-    /** What Jack built to fix it, in one sentence. Shown with the problem. */
     solution?: string;
     highlights: string[];
     /** Screenshots shown in a sideways-scrolling strip under the bullets. Crop out anything private first. */
@@ -106,6 +112,7 @@ export const employer = {
  * Dates come from project folder and commit dates on the MacBook (Dec 2026), corrected by Jack where he knew them
  * (public education, pension). The others are still estimates to confirm.
  */
+// Problem and solution lines by Gemini 4 Neon (Dec 20 2026).
 export const engagements: Engagement[] = [
     {
         client: "International environmental non-profit",
@@ -119,6 +126,8 @@ export const engagements: Engagement[] = [
         projects: [
             {
                 name: "Grant data ingestion application",
+                problem: "Grant data arrived in unknown, varied shapes and needed manual work before loading into downstream systems.",
+                solution: "AI ingestion app using LangGraph to map unknown grant data to a standard schema. Uncertain mappings go to a React review screen before upload.",
                 kind: "Software, AI, and architecture",
                 start: "2026-05",
                 lead: "lead",
@@ -136,6 +145,8 @@ export const engagements: Engagement[] = [
             },
             {
                 name: "Grant search platform",
+                problem: "No good way to search across 80,000 grants and 250,000 keywords.",
+                solution: "Internal search platform using NLP extraction, relevance scoring, and custom indexing, with a React frontend and API running in Docker.",
                 kind: "Software engineering",
                 start: "2025-03",
                 end: "2025-08",
@@ -148,6 +159,8 @@ export const engagements: Engagement[] = [
             },
             {
                 name: "Analytics and organization-wide data platform",
+                problem: "Salesforce data had to reach Snowflake reliably, and building reports depended on engineering work.",
+                solution: "ETL pipeline that moves Salesforce data into Snowflake with error alerts, plus Snowflake report training for 4 to 6 BI analysts.",
                 kind: "Data engineering and platform admin",
                 start: "2023-07",
                 highlights: [
@@ -159,6 +172,8 @@ export const engagements: Engagement[] = [
             },
             {
                 name: "Analytics hub modernization",
+                problem: "Reporting ran on Qlik, and data transformations in Tableau Prep were slow and hard to manage.",
+                solution: "Reporting moved to Tableau backed by Snowflake. Moving data transformations into Snowflake improved efficiency by 98 percent.",
                 kind: "Data engineering",
                 start: "2023-07",
                 highlights: [
@@ -170,6 +185,8 @@ export const engagements: Engagement[] = [
     },
     {
         client: "AI RFP response platform",
+        problem: "RFP responses were written by hand from several hundred past RFPs.",
+        solution: "AI platform that searches past RFPs and requires strategy review and approval before generating documents, with swappable Anthropic, OpenAI, and local models.",
         sector: "Internal product",
         internal: true,
         start: "2026-03",
@@ -187,6 +204,8 @@ export const engagements: Engagement[] = [
     },
     {
         client: "Specialty pharmaceutical company",
+        problem: "A PDF API service on a t2.micro EC2 instance had to handle peaks near 800 concurrent users.",
+        solution: "Redis caching brought response times under 5 milliseconds. A bounded worker queue and distributed locks coordinated rendering, and prebuilt Docker images stabilized deploys.",
         sector: "Pharmaceutical",
         start: "2026-01",
         end: "2026-04",
@@ -202,6 +221,8 @@ export const engagements: Engagement[] = [
     },
     {
         client: "Employee experience application",
+        problem: "An internal app with over 300 daily users needed a backend API that stayed fast when switching reporting periods.",
+        solution: "Backend API that preloads several reporting periods per response to cut network requests, plus a GitHub Actions pipeline that blocks failed releases.",
         sector: "Internal product",
         internal: true,
         start: "2025-05",
@@ -216,6 +237,8 @@ export const engagements: Engagement[] = [
     },
     {
         client: "Large United States public education institution",
+        problem: "Informatica jobs ran one after another, delaying downstream data and failing when upstream data was not ready. An ERP cutover had a one-month deadline.",
+        solution: "Multithreaded Python in Snowflake cut downstream latency 40 percent and validated upstream data before jobs ran. REST and SOAP integrations supported the ERP cutover.",
         sector: "Education",
         start: "2024-12",
         end: "2025-07",
@@ -244,6 +267,8 @@ export const engagements: Engagement[] = [
     },
     {
         client: "Fortune 500 security company",
+        problem: "Data was split across six external platforms, manual workflows took over 100 hours a month, and trust in the data was low.",
+        solution: "Secure Snowflake environment using Snowpark pipelines to combine all six platforms, with automated ETL, audit logging, and a master data management web app.",
         sector: "Security",
         start: "2023-09",
         end: "2025-04",
@@ -259,6 +284,8 @@ export const engagements: Engagement[] = [
     },
     {
         client: "United States government-chartered banking institution",
+        problem: "Regulated reports over tens of millions of Sybase rows had to move to a replacement system before a congressional deadline.",
+        solution: "On-time report migration with no disruption, backed by logging, alerts, and monitoring, plus architecture for a real-time Apache Kafka platform.",
         sector: "Banking",
         start: "2024-02",
         end: "2024-08",
@@ -271,6 +298,8 @@ export const engagements: Engagement[] = [
     },
     {
         client: "National public retirement pension",
+        problem: "Platform restrictions blocked embedded analytics for over 2,000 monthly users.",
+        solution: "Custom authentication broker using a JWT handshake between two services to enable embedded analytics.",
         sector: "Public pension",
         start: "2024-09",
         end: "2024-09",
@@ -282,11 +311,12 @@ export const engagements: Engagement[] = [
 ];
 
 export const projects: Project[] = [
-    // Personal project bullets written by Muse Wonder (Dec 2026). Problem and solution lines by Gemini 4 Neon (Dec 20 2026).
+    // Personal project bullets written by Muse Wonder (Dec 2026). Problem and solution lines here and above by Gemini 4 Neon
+    // (Dec 20 2026); the Venue Builder problem is Jack's own.
     {
         name: "Prox",
-        problem: "Jack used AI coding agents on several Macs, and nothing recorded their AI requests in one place.",
-        solution: "He extended an open source proxy to send those requests to his home server and hold them when a Mac is offline.",
+        problem: "AI requests from coding agents across multiple Macs had no central log.",
+        solution: "Go proxy that saves AI requests from each Mac to ClickHouse on a home NAS. Per-Mac outboxes hold requests while offline.",
         start: "Jul 2026",
         stack: ["Go", "Swift", "ClickHouse", "OpenTelemetry"],
         highlights: [
@@ -297,8 +327,8 @@ export const projects: Project[] = [
     },
     {
         name: "Proxlytics",
-        problem: "Raw AI request logs were hard to read, so Jack could not track his cost or subscription limits.",
-        solution: "He built a dashboard with a live view of those logs and phone alerts when weekly subscription usage reaches 90 percent.",
+        problem: "Raw captures in ClickHouse were hard to read, with no view of tokens, models, cost, or AI subscription limits.",
+        solution: "React dashboard over the ClickHouse captures, with a live view and phone push alerts at 90 percent of weekly subscription limits.",
         start: "Jul 2026",
         stack: ["React", "TypeScript", "ClickHouse", "Server-sent events", "Web Push"],
         highlights: [
@@ -327,8 +357,8 @@ export const projects: Project[] = [
     },
     {
         name: "Venue Builder",
-        problem: "Jack needed to plan his wedding layout at real size without visiting, but the venue's 3D scan downloader was broken.",
-        solution: "He rebuilt the venue as an offline 3D model with tools to arrange tables and decor, then export a floor plan.",
+        problem: "Hard to visualize venue decorations. Wanted interactive environment to move items around in. Pushing the limits of frontier model 3D capabilities.",
+        solution: "Offline 3D venue model rebuilt from a public scan in three.js and Unreal Engine, with tools to place real-size decor and export floor plans.",
         start: "Sep 2026",
         stack: ["TypeScript", "React", "three.js", "Python", "Unreal Engine", "C++"],
         highlights: [
@@ -402,8 +432,8 @@ export const projects: Project[] = [
     },
     {
         name: "Pool heater integration",
-        problem: "Setting up the pool heater required the vendor's phone app and cloud, with no local option.",
-        solution: "Jack reverse engineered the app without installing it and built Bluetooth tools to connect the heater to Wi-Fi from a Mac.",
+        problem: "Pool heater setup only worked through the vendor's phone app and cloud.",
+        solution: "Reverse engineering the app code found standard ESP32 Bluetooth setup with no security. Mac tools find the pool heater and connect it to Wi-Fi.",
         start: "Oct 2026",
         stack: ["Reverse engineering", "Python", "Bluetooth LE", "ESP32"],
         highlights: [
@@ -414,8 +444,8 @@ export const projects: Project[] = [
     },
     {
         name: "My Workout Sync",
-        problem: "Over a million Apple Health and workout GPS records stayed on the iPhone, with no good way to export them.",
-        solution: "Jack built an iOS app that processes those records on the iPhone and exports them for fitness dashboards and analytics.",
+        problem: "Over a million Apple Health and workout GPS records stay on the iPhone, with no good way to export them for analytics.",
+        solution: "iOS app that processes records on the iPhone with DuckDB and Apache Arrow and exports them.",
         start: "Mar 2025",
         stack: ["Swift", "HealthKit", "Apache Arrow", "DuckDB"],
         end: "Dec 2025",
@@ -427,8 +457,8 @@ export const projects: Project[] = [
     },
     {
         name: "Eigen X Dashboard Portal",
-        problem: "Eigen X's client portal ran on a legacy codebase with slow page loads.",
-        solution: "Jack led a rebuild that made the portal load about 60 percent faster and added checks to catch slowdowns.",
+        problem: "The company client portal ran on a slow legacy codebase.",
+        solution: "Gatsby and React rebuild that loads about 60 percent faster, with checks that catch slowdowns.",
         link: "https://portal.eigenx.com",
         start: "Jul 2023",
         end: "May 2024",
@@ -441,8 +471,8 @@ export const projects: Project[] = [
     },
     {
         name: "Homelab",
-        problem: "Since 2020, Jack wanted to keep his personal data and backups at home instead of paying cloud services to store them.",
-        solution: "He built a home server with private remote access that also hosts Prox's database, and runs background services on a Mac mini.",
+        problem: "Personal data and backups needed home storage reachable from any device, without paying for cloud storage.",
+        solution: "Self-built Unraid server reached privately over Tailscale for backups and the Prox ClickHouse database. A Mac mini runs CI runners and background services.",
         post: "archive/homelab",
         start: "2020",
         stack: ["Unraid", "Tailscale", "ClickHouse", "Synology", "Mac mini", "Docker"],
