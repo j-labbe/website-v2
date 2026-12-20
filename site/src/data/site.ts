@@ -1,8 +1,7 @@
 /*
  * Words on the site.
  *
- * PLACEHOLDER COPY: lines marked "placeholder" are stand-ins written while Gemini 4 Neon was out of quota
- * (2026-12-15). The bio is Jack's text from the previous site. Replace the placeholders before launch.
+ * Gemini 4 Neon wrote the page copy (2026-12-20). The bio and the activity note are Jack's own words.
  */
 
 export const site = {
@@ -10,8 +9,7 @@ export const site = {
     role: "Full Stack & AI Engineer",
     url: "https://jacklabbe.com",
     email: "jack.labbe@icloud.com",
-    // placeholder
-    description: "Jack Labbe is a software and AI engineer working across data, AI, and full-stack engineering.",
+    description: "Jack Labbe is a full-stack and AI engineer. He builds data platforms, APIs, AI workflows, and apps.",
     bio: [
         "I'm a full-stack and AI engineer who builds systems that solve real problems. I work across data platforms, backend APIs, AI workflows, and frontend apps, building everything from enterprise search and ingestion tools to macOS utilities and iOS apps that people actually use.",
         "Lately, I've been focused on making AI reliable in production. That includes designing agentic workflows with human-in-the-loop review, pairing LLMs with deterministic checks and formal verification, and building custom observability tools to track how models actually perform.",
@@ -26,10 +24,10 @@ export interface PageLink {
 }
 
 export const pages: PageLink[] = [
-    { href: "/resume", label: "Resume", description: "Experience, skills, and education" }, // placeholder
-    { href: "/blog", label: "Blog", description: "Notes and write-ups" }, // placeholder
-    { href: "/projects", label: "Projects", description: "Client work and open source" }, // placeholder
-    { href: "/contact", label: "Contact", description: "Email and profiles" }, // placeholder
+    { href: "/resume", label: "Resume", description: "Experience, skills, education, and PDF" },
+    { href: "/blog", label: "Blog", description: "Posts and archive" },
+    { href: "/projects", label: "Projects", description: "Client, personal, and open-source projects" },
+    { href: "/contact", label: "Contact", description: "Email, GitHub, and LinkedIn" },
 ];
 
 export const profiles = [
@@ -41,14 +39,12 @@ export const profiles = [
 /** Public repositories to leave off the Projects page. */
 export const hiddenRepos = ["neetcode-submissions", "git-demo", "website-v2", "wedding-website"];
 
-// placeholder
 export const contact = {
-    intro: "Email is the best way to reach me.",
+    intro: "You can email me or find me on GitHub and LinkedIn.",
 };
 
-// placeholder
 export const projectsCopy = {
-    clientNote: "Client work is written up without client names, and screenshots are redacted.",
+    clientNote: "These write-ups leave out client names and show blurred or redacted screenshots.",
     activityNote:
         "Activity for the last year, scored 0 to 100 against my own busiest days.",
 };
