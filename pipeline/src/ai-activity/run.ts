@@ -33,6 +33,11 @@ function clickhouseUrl(): string {
 /**
  * Active 15-minute periods per local day. Counting periods with any request, rather than requests or tokens, measures
  * time spent working and isn't inflated when several capture sources record the same request.
+ *
+ * It reads request times from the base tables, not the usage view proxlytics uses. The view removes copies of a request
+ * seen by more than one capture source with joins that run the NAS's ClickHouse out of memory, and a copy can't add a
+ * period that its original didn't. The tables are requests (every captured request) and request_enrichment rows that
+ * matched no request (requests seen only through OpenTelemetry), which is what the view combines.
  */
 async function activePeriodsPerDay(start: string, end: string): Promise<Map<string, number>> {
     const passwordFile = home(process.env.PROX_CAPTURE_CLICKHOUSE_PASSWORD_FILE ?? "~/.prox-clickhouse-password");
@@ -52,9 +57,13 @@ async function activePeriodsPerDay(start: string, end: string): Promise<Map<stri
             "X-ClickHouse-Key": readFileSync(passwordFile, "utf8").trim(),
         },
         body: `SELECT toString(toDate(ts, {tz:String})) AS day, uniqExact(toStartOfFifteenMinutes(ts)) AS periods
-               FROM usage
-               WHERE ts >= toDateTime({start:Date}, {tz:String}) - INTERVAL 1 DAY
-                 AND toDate(ts, {tz:String}) BETWEEN {start:Date} AND {end:Date}
+               FROM (
+                   SELECT ts FROM requests WHERE ts >= toDateTime({start:Date}, {tz:String}) - INTERVAL 1 DAY
+                   UNION ALL
+                   SELECT at AS ts FROM request_enrichment
+                   WHERE active AND matched_request_key = '' AND at >= toDateTime({start:Date}, {tz:String}) - INTERVAL 1 DAY
+               )
+               WHERE toDate(ts, {tz:String}) BETWEEN {start:Date} AND {end:Date}
                GROUP BY day
                FORMAT JSONEachRow`,
         signal: AbortSignal.timeout(150_000),

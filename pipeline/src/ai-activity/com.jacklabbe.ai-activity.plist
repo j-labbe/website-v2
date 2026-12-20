@@ -2,7 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <!-- Daily AI activity upload. Install steps are in README.md next to this file.
      Node comes from nvm, like the proxlytics LaunchAgent: macOS grants local network access per program, and only that
-     Node may reach ClickHouse on the NAS. Update the version in PATH after changing nvm's Node. -->
+     Node may reach ClickHouse on the NAS. Update the version in PATH after changing nvm's Node.
+     It runs master, or feat/redesign while master doesn't have the activity job yet (until the redesign merges). -->
 <plist version="1.0">
 <dict>
     <key>Label</key>
@@ -11,7 +12,7 @@
     <array>
         <string>/bin/zsh</string>
         <string>-lc</string>
-        <string>export PATH="$HOME/.nvm/versions/node/v26.13.0/bin:$HOME/Library/pnpm:/opt/homebrew/bin:$PATH"; cd "$HOME/.local/share/jacklabbe-ai-activity" &amp;&amp; git fetch -q origin master &amp;&amp; git checkout -q --detach origin/master &amp;&amp; pnpm install --frozen-lockfile --silent &amp;&amp; pnpm --filter @jacklabbe/pipeline ai-activity --upload</string>
+        <string>export PATH="$HOME/.nvm/versions/node/v26.15.1/bin:$HOME/Library/pnpm:/opt/homebrew/bin:$PATH"; cd "$HOME/.local/share/jacklabbe-ai-activity" &amp;&amp; git fetch -q origin master &amp;&amp; { git fetch -q origin feat/redesign 2&gt;/dev/null; ref=origin/master; git cat-file -e origin/master:pipeline/src/ai-activity/run.ts 2&gt;/dev/null || ref=origin/feat/redesign; } &amp;&amp; git checkout -q --detach "$ref" &amp;&amp; pnpm install --frozen-lockfile --silent &amp;&amp; pnpm --filter @jacklabbe/pipeline ai-activity --upload</string>
     </array>
     <!-- 00:30 local time, after the day ends and before the site's 06:30 UTC deploy. A run missed during sleep happens
          on wake; one missed while logged out is skipped, and the next run recomputes the whole year. -->
