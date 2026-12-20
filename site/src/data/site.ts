@@ -36,26 +36,13 @@ export const profiles = [
     { href: `mailto:${site.email}`, label: "Email" },
 ];
 
-/**
- * Pull requests to other people's open source projects, newest first. The Projects page lists them above Jack's own
- * repositories. The title is the pull request's own; state says whether it was merged, so the row never overstates it.
- */
-export const contributions: {
-    repo: string;
-    number: number;
-    title: string;
-    language: string;
-    /** "YYYY-MM" */
-    opened: string;
-    state: "open" | "merged" | "closed";
-}[] = [
+/** Open source projects Jack contributed to, listed above his own repositories. Each links to his pull request. */
+export const contributions = [
     {
-        repo: "Kludex/starlette",
-        number: 3262,
-        title: "Support reading config files from FIFO (Unix)",
+        name: "starlette",
+        description: "Support reading config files from FIFO (Unix)",
         language: "Python",
-        opened: "2026-05",
-        state: "closed",
+        url: "https://github.com/Kludex/starlette/pull/3262",
     },
 ];
 

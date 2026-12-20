@@ -14,7 +14,6 @@ const { graph, projects, aiActivity } = await loadPortfolio();
 const activity = buildActivity(graph, aiActivity);
 const repos = publicRepos(projects);
 const monthYear = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
-const STATE = { open: "open", merged: "merged", closed: "not merged" };
 ---
 
 <Base title="Projects" description="Client work, personal projects and open source by Jack Labbe.">
@@ -57,19 +56,13 @@ const STATE = { open: "open", merged: "merged", closed: "not merged" };
             {
                 (contributions.length > 0 || repos.length > 0) && (
                     <ul class="rows repos">
-                        {contributions.map((pr) => (
+                        {contributions.map((project) => (
                             <li>
-                                <a class="row" href={`https://github.com/${pr.repo}/pull/${pr.number}`} data-external>
-                                    <span class="repo-name mono">
-                                        {pr.repo.split("/")[1]} #{pr.number}
-                                    </span>
+                                <a class="row" href={project.url} data-external>
+                                    <span class="repo-name mono">{project.name}</span>
                                     <span class="repo-body">
-                                        <span class="repo-desc">{pr.title}</span>
-                                        <span class="repo-meta mono">
-                                            {pr.language} · pull request to {pr.repo}
-                                            <span aria-hidden="true">—</span>
-                                            opened {monthYear.format(new Date(`${pr.opened}-01T00:00:00Z`))}, {STATE[pr.state]}
-                                        </span>
+                                        <span class="repo-desc">{project.description}</span>
+                                        <span class="repo-meta mono">{project.language}</span>
                                     </span>
                                     <svg class="row-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
                                         <path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" stroke-width="1.25" />

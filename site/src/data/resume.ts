@@ -9,6 +9,7 @@ import proxlyticsLimits from "../assets/projects/proxlytics/limits.png";
 import proxlyticsModels from "../assets/projects/proxlytics/models.png";
 import proxlyticsProjects from "../assets/projects/proxlytics/projects.png";
 import proxlyticsUsage from "../assets/projects/proxlytics/usage.png";
+import tartletHero from "../assets/projects/tartlet/hero.png";
 
 /** Every Venue Builder render, by file name. */
 const venueRenders = import.meta.glob<{ default: ImageMetadata }>("../assets/projects/venue-builder/*.webp", {
@@ -313,6 +314,29 @@ export const engagements: Engagement[] = [
 export const projects: Project[] = [
     // Personal project bullets written by Muse Wonder (Dec 2026). Problem and solution lines here and above by Gemini 4 Neon
     // (Dec 20 2026); the Venue Builder problem is Jack's own.
+    {
+        name: "Tartlet",
+        link: "https://tartlet.io",
+        start: "Nov 2026",
+        stack: ["TypeScript", "React", "Express", "Cloudflare Workers", "WorkOS", "MCP"],
+        problem:
+            "Linux sandboxes cannot run Xcode or native Mac apps. A coding agent on a local Mac takes over the mouse and keyboard.",
+        solution:
+            "Self-hosted macOS VM server on a company Mac fleet. Coding agents request VMs through MCP, work over SSH or Screen Sharing, and release them.",
+        // Tartlet's lines and bullets by Gemini 4 Neon (Dec 20 2026).
+        highlights: [
+            "Built a TypeScript, React, and Express admin console on Tart and Orchard that places VMs in two bays per Mac and logs every admin action.",
+            "Created Tartlet Cloud on Cloudflare Workers and WorkOS to sign people in and enroll servers by device code without seeing VM data or sending commands.",
+            "Released @tartlet/cli on npm with trusted publishing and provenance for signing in, opening SSH sessions, copying files, and connecting VS Code to VMs.",
+        ],
+        // The tartlet.io hero (Dec 20 2026).
+        images: [
+            {
+                src: tartletHero,
+                alt: "The tartlet.io hero: \"The control center for your agents' Macs\", above a Mac host card with one running agent VM and one empty bay.",
+            },
+        ],
+    },
     {
         name: "Prox",
         problem: "AI requests from coding agents across multiple Macs had no central log.",
