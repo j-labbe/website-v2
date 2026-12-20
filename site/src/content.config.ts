@@ -18,8 +18,6 @@ const blog = defineCollection({
             .optional(),
         /** An old post from the 2022 site. Listed under Archive at the bottom of the blog, and left out of RSS. */
         archived: z.boolean().default(false),
-        /** A sample post for refining the design. Delete these before real posts go up. */
-        placeholder: z.boolean().default(false),
         draft: z.boolean().default(false),
     }),
 });
