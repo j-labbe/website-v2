@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- The site's nightly data job. Install steps are in README.md next to this file.
+     Node comes from nvm, like the proxlytics LaunchAgent: macOS grants local network access per program, and only that
+     Node may reach ClickHouse on the NAS. Update the version in PATH after changing nvm's Node.
+     It runs master, or feat/redesign while master doesn't have this job yet (until the redesign merges). -->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.jacklabbe.site-data</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/zsh</string>
+        <string>-lc</string>
+        <string>export PATH="$HOME/.nvm/versions/node/v26.15.1/bin:$HOME/Library/pnpm:/opt/homebrew/bin:$PATH"; cd "$HOME/.local/share/jacklabbe-site-data" &amp;&amp; git fetch -q origin master &amp;&amp; { git fetch -q origin feat/redesign 2&gt;/dev/null; ref=origin/master; git cat-file -e origin/master:pipeline/nightly/run.sh 2&gt;/dev/null || ref=origin/feat/redesign; } &amp;&amp; git checkout -q --detach "$ref" &amp;&amp; pnpm install --frozen-lockfile --silent &amp;&amp; exec /bin/bash pipeline/nightly/run.sh</string>
+    </array>
+    <!-- 00:30 local time, after the day ends. A run missed during sleep happens on wake; one missed while logged out is
+         skipped, and the next run recomputes everything. -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>0</integer>
+        <key>Minute</key>
+        <integer>30</integer>
+    </dict>
+    <key>StandardOutPath</key>
+    <string>/Users/jacklabbe/Library/Logs/jacklabbe-site-data.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/jacklabbe/Library/Logs/jacklabbe-site-data.log</string>
+</dict>
+</plist>

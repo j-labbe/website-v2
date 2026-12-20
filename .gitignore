@@ -11,6 +11,7 @@ worker/output/
 # Cloudflare
 .wrangler/
 .dev.vars
+secret.txt
 
 # TypeScript
 *.tsbuildinfo
