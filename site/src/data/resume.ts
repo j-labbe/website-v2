@@ -343,10 +343,10 @@ export const projects: Project[] = [
         start: "Jul 2026",
         stack: ["Go", "Swift", "ClickHouse", "OpenTelemetry", "Tailscale"],
         highlights: [
-            "Adapted an open source Go project into Prox for private use, then added OpenTelemetry token parsing and resumable scanning that reads new transcript entries instead of full files.",
-            "Built the hub to receive data over Tailscale, clean it, and write live and recovered data into ClickHouse on a home storage server so ClickHouse holds the latest version.",
-            "Wrote the companion app in Swift for the macOS menu bar with on-disk queueing, alerts when the hub or ClickHouse is unreachable, and a live capture diagram across every Mac.",
-            "Wrote a spec with acceptance checks to read usage data on each Mac without a proxy, and had an agent assign the work to other agents and verify their code.",
+            "Extended an open source Go proxy to read coding tool databases, logs, and OpenTelemetry events, redact secrets, and send usage over Tailscale through a hub to ClickHouse; a Swift menu bar app shows status.",
+            "Queued batches on disk at each Mac until a hub acknowledges them and at the hub until ClickHouse confirms inserts, with segment deduplication tokens so crash retries do not create duplicates.",
+            "Replaced full SQL rebuilds with incremental Go updates for changed telemetry and cut median refresh time in a local test for 10 new requests from 2.6 seconds to 95 milliseconds.",
+            "Set design decisions and acceptance checks to move capture off a request-path proxy without reading provider tokens, and compared output against old proxy data while agents built to those checks.",
         ],
     },
     {
@@ -356,9 +356,10 @@ export const projects: Project[] = [
         start: "Jul 2026",
         stack: ["React", "TypeScript", "ClickHouse", "Server-sent events", "Web Push", "PWA", "Tailscale"],
         highlights: [
-            "Built Proxlytics in React and TypeScript with an API in the same process and kept every ClickHouse query read-only with bound parameters and per-query memory and row limits.",
-            "Added a live tab that streams new captures over server-sent events and configured encrypted Web Push alerts to the phone at 90 percent of weekly subscription usage.",
-            "Directed Gemini 4 Neon and Opus 5.5 agents on features and faster refreshes, checking new code against old by replaying dashboard steps on a local ClickHouse copy with real memory limits.",
+            "Built a React and TypeScript dashboard with an in-process ClickHouse API that runs on a phone over Tailscale and sends encrypted Web Push alerts at 90 percent of weekly subscription usage.",
+            "Redesigned 16-query refreshes that hit a small NAS memory cap by combining read-only ClickHouse queries, caching past days separately from today, serializing heavy queries, and canceling queries with no waiting browser.",
+            "Streamed new captures to the live tab over server-sent events, where viewers with the same filter share one polling loop that reads only newly inserted data and removes duplicates.",
+            "Replayed dashboard steps on old and new code against a memory-capped local ClickHouse copy, found wrong totals that showed no error, stopped caching mid-response errors as empty results, and added a regression test.",
         ],
         // From Jack's MacBook screenshots (Dec 16 2026). The project names in the projects view are pixelated and
         // blurred, because they name private and client repositories.
