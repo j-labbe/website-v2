@@ -346,6 +346,7 @@ export const projects: Project[] = [
             "Adapted an open source Go project into Prox for private use, then added OpenTelemetry token parsing and resumable scanning that reads new transcript entries instead of full files.",
             "Built the hub to receive data over Tailscale, clean it, and write live and recovered data into ClickHouse on a home storage server so ClickHouse holds the latest version.",
             "Wrote the companion app in Swift for the macOS menu bar with on-disk queueing, alerts when the hub or ClickHouse is unreachable, and a live capture diagram across every Mac.",
+            "Wrote a spec with acceptance checks to read usage data on each Mac without a proxy, and had an agent assign the work to other agents and verify their code.",
         ],
     },
     {
@@ -357,7 +358,7 @@ export const projects: Project[] = [
         highlights: [
             "Built Proxlytics in React and TypeScript with an API in the same process and kept every ClickHouse query read-only with bound parameters and per-query memory and row limits.",
             "Added a live tab that streams new captures over server-sent events and configured encrypted Web Push alerts to the phone at 90 percent of weekly subscription usage.",
-            "Improved Proxlytics performance and iterated on design and feature ideas with Gemini 4 Neon and Opus 5.5 to find optimizations for agent runs and new agent tools.",
+            "Directed Gemini 4 Neon and Opus 5.5 agents on features and faster refreshes, checking new code against old by replaying dashboard steps on a local ClickHouse copy with real memory limits.",
         ],
         // From Jack's MacBook screenshots (Dec 16 2026). The project names in the projects view are pixelated and
         // blurred, because they name private and client repositories.
