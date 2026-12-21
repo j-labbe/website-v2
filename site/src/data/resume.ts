@@ -113,7 +113,7 @@ export const employer = {
  * Dates come from project folder and commit dates on the MacBook (Dec 2026), corrected by Jack where he knew them
  * (public education, pension). The others are still estimates to confirm.
  */
-// Problem and solution lines by Gemini 4 Neon (Dec 20 2026).
+// Problem and solution lines by Gemini 4 Neon (Dec 20 2026). Jack rewrote many of them himself (Dec 21 2026).
 export const engagements: Engagement[] = [
     {
         client: "International environmental non-profit",
@@ -127,8 +127,8 @@ export const engagements: Engagement[] = [
         projects: [
             {
                 name: "Grant data ingestion application",
-                problem: "Grant data arrived in unknown, varied shapes and needed manual work before loading into downstream systems.",
-                solution: "AI ingestion app using LangGraph to map unknown grant data to a standard schema. Uncertain mappings go to a React review screen before upload.",
+                problem: "Three problems: 1. Grant data arrives in unknown, varied shapes and needs a lot of manual work before loading into database, 2. Search tagging took hours of expert human time, 3. Organization research took hours of expert human time.",
+                solution: "AI powered ingestion app with agents to: map unknown grant data to a standard schema, draft & research organization info. OpenAI Decisions for automated grant data tagging.",
                 kind: "Software, AI, and architecture",
                 start: "2026-05",
                 lead: "lead",
@@ -146,8 +146,8 @@ export const engagements: Engagement[] = [
             },
             {
                 name: "Grant search platform",
-                problem: "No good way to search across 80,000 grants and 250,000 keywords.",
-                solution: "Internal search platform using NLP extraction, relevance scoring, and custom indexing, with a React frontend and API running in Docker.",
+                problem: "Previous method of searching 80k grants and 250k keywords was not accurate, took a long time to refine criteria, and had limitations in results.",
+                solution: "Internal search platform using NLP extraction, relevance scoring, and custom indexing, with a React frontend and API running hosted in Snowflake (due to constraints).",
                 kind: "Software engineering",
                 start: "2025-03",
                 end: "2025-08",
@@ -160,8 +160,6 @@ export const engagements: Engagement[] = [
             },
             {
                 name: "Analytics and organization-wide data platform",
-                problem: "Salesforce data had to reach Snowflake reliably, and building reports depended on engineering work.",
-                solution: "ETL pipeline that moves Salesforce data into Snowflake with error alerts, plus Snowflake report training for 4 to 6 BI analysts.",
                 kind: "Data engineering and platform admin",
                 start: "2023-07",
                 highlights: [
@@ -173,8 +171,8 @@ export const engagements: Engagement[] = [
             },
             {
                 name: "Analytics hub modernization",
-                problem: "Reporting ran on Qlik, and data transformations in Tableau Prep were slow and hard to manage.",
-                solution: "Reporting moved to Tableau backed by Snowflake. Moving data transformations into Snowflake improved efficiency by 98 percent.",
+                problem: "Organization moving reporting from Qlik to Tableau. Data was spread across many disparate systems.",
+                solution: "Deployed Snowflake as the central data repository and moved and improved data transformations into Snowflake for efficiency and scalability.",
                 kind: "Data engineering",
                 start: "2023-07",
                 highlights: [
@@ -186,8 +184,8 @@ export const engagements: Engagement[] = [
     },
     {
         client: "AI RFP response platform",
-        problem: "RFP responses were written by hand from several hundred past RFPs.",
-        solution: "AI platform that searches past RFPs and requires strategy review and approval before generating documents, with swappable Anthropic, OpenAI, and local models.",
+        problem: "RFP responses were written by hand and would take days to produce. AI could generate them, but the output was unreliable and needed human review.",
+        solution: "AI platform that uses a mix of custom tools, instructions, a corpus of past RFP documents indexed and vectorized by tags, and organized into a folder structure making it easy for agents to search and find relevant information. Writing agents generated drafts using company tone and style.",
         sector: "Internal product",
         internal: true,
         start: "2026-03",
@@ -205,8 +203,8 @@ export const engagements: Engagement[] = [
     },
     {
         client: "Specialty pharmaceutical company",
-        problem: "A PDF API service on a t2.micro EC2 instance had to handle peaks near 800 concurrent users.",
-        solution: "Redis caching brought response times under 5 milliseconds. A bounded worker queue and distributed locks coordinated rendering, and prebuilt Docker images stabilized deploys.",
+        problem: "Vendor and platform migration due to contract expiration resulting from unreliability. PDF API needed to serve files adhering to strict legal and compliance requirements, with a constrained EC2 instance and high concurrency.",
+        solution: "Intelligent coordination of caching with distributed locking and a bounded worker queue rendering PDFs on a constrained EC2 instance (political reasons) with semi-automated CD pipeline.",
         sector: "Pharmaceutical",
         start: "2026-01",
         end: "2026-04",
@@ -214,7 +212,7 @@ export const engagements: Engagement[] = [
         lead: "lead",
         stack: ["AWS EC2", "Redis", "Docker", "Load testing"],
         highlights: [
-            "Led end-to-end design, load testing, releases, and support for a PDF API service on a constrained t2.micro EC2 instance, sized for client-estimated peaks near 800 concurrent users.",
+            "Led end-to-end architecture & design, load testing, releases, and support for a PDF API service on a constrained t2.micro EC2 instance, sized for client-estimated peaks near 800 concurrent users.",
             "Reduced response times to under 5 ms by adding a Redis cache.",
             "Implemented a bounded worker-thread queue and distributed locks to coordinate concurrent rendering and cache refreshes.",
             "Established a CD pipeline using prebuilt Docker images to stabilize deployments on the constrained instance.",
@@ -222,13 +220,13 @@ export const engagements: Engagement[] = [
     },
     {
         client: "Employee experience application",
-        problem: "An internal app with over 300 daily users needed a backend API that stayed fast when switching reporting periods.",
+        problem: "Employee metrics and reporting were inaccessible and slow. Joined a team that began building a new internal application, but didn't know how to optimize performance between database and frontend, while maintaining row-level security.",
         solution: "Backend API that preloads several reporting periods per response to cut network requests, plus a GitHub Actions pipeline that blocks failed releases.",
         sector: "Internal product",
         internal: true,
         start: "2025-05",
         end: "2026-07",
-        stack: ["DuckDB", "Snowflake", "Apache Iceberg", "GitHub Actions", "Docker"],
+        stack: ["DuckDB", "Snowflake", "Apache Iceberg", "GitHub Actions", "Docker", "React", "TypeScript"],
         highlights: [
             "Led backend API delivery and load testing for an employee application used by 300+ people daily.",
             "Partnered with data and frontend engineers to launch the application, then handled most releases and shared production support.",
@@ -238,8 +236,8 @@ export const engagements: Engagement[] = [
     },
     {
         client: "Large United States public education institution",
-        problem: "Informatica jobs ran one after another, delaying downstream data and failing when upstream data was not ready. An ERP cutover had a one-month deadline.",
-        solution: "Multithreaded Python in Snowflake cut downstream latency 40 percent and validated upstream data before jobs ran. REST and SOAP integrations supported the ERP cutover.",
+        problem: "Data hub moving to Snowflake + Informatica. Massive constraints due to improper communication by outside parties.",
+        solution: "Pivoted mid-project to use a multithreaded Python data pipeline in Snowflake which cut downstream latency 40 percent, validated upstream data before jobs running, and reduced manual intervention. REST and SOAP integrations supported an ERP cutover.",
         sector: "Education",
         start: "2024-12",
         end: "2025-07",
@@ -268,8 +266,8 @@ export const engagements: Engagement[] = [
     },
     {
         client: "Fortune 500 security company",
-        problem: "Data was split across six external platforms, manual workflows took over 100 hours a month, and trust in the data was low.",
-        solution: "Secure Snowflake environment using Snowpark pipelines to combine all six platforms, with automated ETL, audit logging, and a master data management web app.",
+        problem: "Data was split across six external platforms, manual workflows took over 100 hours a month, and trust in the reporting data was low.",
+        solution: "Secure environment using python pipelines to combine all six platforms, with automated ETL, audit logging, and a master data management web app, all feeding a suite of reporting dashboards.",
         sector: "Security",
         start: "2023-09",
         end: "2025-04",
@@ -286,7 +284,7 @@ export const engagements: Engagement[] = [
     {
         client: "United States government-chartered banking institution",
         problem: "Regulated reports over tens of millions of Sybase rows had to move to a replacement system before a congressional deadline.",
-        solution: "On-time report migration with no disruption, backed by logging, alerts, and monitoring, plus architecture for a real-time Apache Kafka platform.",
+        solution: "On-time report migration with no disruption, backed by logging, alerts, and monitoring, plus laid groundwork for a real-time Apache Kafka platform.",
         sector: "Banking",
         start: "2024-02",
         end: "2024-08",
@@ -300,7 +298,7 @@ export const engagements: Engagement[] = [
     {
         client: "National public retirement pension",
         problem: "Platform restrictions blocked embedded analytics for over 2,000 monthly users.",
-        solution: "Custom authentication broker using a JWT handshake between two services to enable embedded analytics.",
+        solution: "Custom authentication broker service using a handshake between two services to enable embedded analytics.",
         sector: "Public pension",
         start: "2024-09",
         end: "2024-09",
@@ -313,17 +311,17 @@ export const engagements: Engagement[] = [
 
 export const projects: Project[] = [
     // Personal project bullets written by Muse Wonder (Dec 2026). Problem and solution lines here and above by Gemini 4 Neon
-    // (Dec 20 2026); the Venue Builder problem is Jack's own.
+    // (Dec 20 2026); the Venue Builder problem and Tartlet's problem and solution are Jack's own.
     {
         name: "Tartlet",
         link: "https://tartlet.io",
         start: "Nov 2026",
         stack: ["TypeScript", "React", "Express", "Cloudflare Workers", "WorkOS", "MCP"],
         problem:
-            "Linux sandboxes cannot run Xcode or native Mac apps. A coding agent on a local Mac takes over the mouse and keyboard.",
+            "Agents run on the machine they're installed on. Some agents need to perform long-running tasks that tie up the host machine.",
         solution:
-            "Self-hosted macOS VM server on a company Mac fleet. Coding agents request VMs through MCP, work over SSH or Screen Sharing, and release them.",
-        // Tartlet's lines and bullets by Gemini 4 Neon (Dec 20 2026).
+            "Created Tartlet, an agents-first platform that provides a way for IT admins to allow agents to spin up and down their own virtual machines on a host Mac, isolating workloads on self-hosted hardware. Distributes storage across multiple hosts using intelligent file syncing.",
+        // Tartlet's bullets by Gemini 4 Neon (Dec 20 2026).
         highlights: [
             "Built a TypeScript, React, and Express admin console on Tart and Orchard that places VMs in two bays per Mac and logs every admin action.",
             "Created Tartlet Cloud on Cloudflare Workers and WorkOS to sign people in and enroll servers by device code without seeing VM data or sending commands.",
@@ -339,26 +337,27 @@ export const projects: Project[] = [
     },
     {
         name: "Prox",
-        problem: "AI requests from coding agents across multiple Macs had no central log.",
-        solution: "Go proxy that saves AI requests from each Mac to ClickHouse on a home NAS. Per-Mac outboxes hold requests while offline.",
+        // Prox and Proxlytics lines and bullets by Gemini 4 Neon from Jack's descriptions (Dec 21 2026).
+        problem: "AI tools write request logs and local databases on each Mac. Nothing collects that data into one place for usage analysis or future training.",
+        solution: "Prox reads those logs and databases on each Mac as requests run and sends the data over Tailscale to the hub. The hub cleans the data and writes it into ClickHouse.",
         start: "Jul 2026",
-        stack: ["Go", "Swift", "ClickHouse", "OpenTelemetry"],
+        stack: ["Go", "Swift", "ClickHouse", "OpenTelemetry", "Tailscale"],
         highlights: [
-            "Forked an open source Go proxy. Extended it to capture AI requests from all Macs into ClickHouse on home NAS.",
-            "Contributed 98 commits that added OpenTelemetry token parsing, durable per host outboxes, and incremental resumable transcript scanning.",
-            "Built a Swift macOS menu bar companion that shows a live capture flow diagram across every Mac.",
+            "Adapted an open source Go project into Prox for private use, then added OpenTelemetry token parsing and resumable scanning that reads new transcript entries instead of full files.",
+            "Built the hub to receive data over Tailscale, clean it, and write live and recovered data into ClickHouse on a home storage server so ClickHouse holds the latest version.",
+            "Wrote the companion app in Swift for the macOS menu bar with on-disk queueing, alerts when the hub or ClickHouse is unreachable, and a live capture diagram across every Mac.",
         ],
     },
     {
         name: "Proxlytics",
-        problem: "Raw captures in ClickHouse were hard to read, with no view of tokens, models, cost, or AI subscription limits.",
-        solution: "React dashboard over the ClickHouse captures, with a live view and phone push alerts at 90 percent of weekly subscription limits.",
+        problem: "AI usage spans multiple model providers with no single view of requests, tokens, tools, or subscription limits. Raw data in ClickHouse does not show how to make agent runs and tools more efficient.",
+        solution: "Proxlytics is a dashboard that reads data from ClickHouse to track requests, tokens, models, tools, sessions, and subscription limits over time. It runs as a progressive web app on a phone over Tailscale.",
         start: "Jul 2026",
-        stack: ["React", "TypeScript", "ClickHouse", "Server-sent events", "Web Push"],
+        stack: ["React", "TypeScript", "ClickHouse", "Server-sent events", "Web Push", "PWA", "Tailscale"],
         highlights: [
-            "Built a React and TypeScript dashboard with an API in the same process to track requests, tokens, models, tools, sessions, and subscription limits over time.",
-            "Restricted every ClickHouse query to read only access with bound parameters and set per query memory and row limits.",
-            "Streamed new captures to a live tab over server sent events with deduplication. Sent encrypted Web Push alerts to phone at 90 percent weekly subscription usage.",
+            "Built Proxlytics in React and TypeScript with an API in the same process and kept every ClickHouse query read-only with bound parameters and per-query memory and row limits.",
+            "Added a live tab that streams new captures over server-sent events and configured encrypted Web Push alerts to the phone at 90 percent of weekly subscription usage.",
+            "Improved Proxlytics performance and iterated on design and feature ideas with Gemini 4 Neon and Opus 5.5 to find optimizations for agent runs and new agent tools.",
         ],
         // From Jack's MacBook screenshots (Dec 16 2026). The project names in the projects view are pixelated and
         // blurred, because they name private and client repositories.
