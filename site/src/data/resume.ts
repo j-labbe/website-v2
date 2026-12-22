@@ -147,7 +147,7 @@ export const engagements: Engagement[] = [
             {
                 name: "Grant search platform",
                 problem: "Previous method of searching 80k grants and 250k keywords was not accurate, took a long time to refine criteria, and had limitations in results.",
-                solution: "Internal search platform using NLP extraction, relevance scoring, and custom indexing, with a React frontend and API running hosted in Snowflake (due to constraints).",
+                solution: "Internal search platform using NLP extraction, relevance scoring, and custom indexing, with a React frontend and API running in Snowflake (due to constraints).",
                 kind: "Software engineering",
                 start: "2025-03",
                 end: "2025-08",
@@ -237,7 +237,7 @@ export const engagements: Engagement[] = [
     {
         client: "Large United States public education institution",
         problem: "Data hub moving to Snowflake + Informatica. Massive constraints due to improper communication by outside parties.",
-        solution: "Pivoted mid-project to use a multithreaded Python data pipeline in Snowflake which cut downstream latency 40 percent, validated upstream data before jobs running, and reduced manual intervention. REST and SOAP integrations supported an ERP cutover.",
+        solution: "Pivoted mid-project to use a multithreaded Python data pipeline in Snowflake which cut downstream latency 40 percent, validated upstream data before jobs ran, and reduced manual intervention. REST and SOAP integrations supported an ERP cutover.",
         sector: "Education",
         start: "2024-12",
         end: "2025-07",
