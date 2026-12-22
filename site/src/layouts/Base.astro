@@ -1,0 +1,67 @@
+---
+import PageTransitions from "../components/PageTransitions.astro";
+import "@fontsource-variable/inter/opsz.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
+import interLatin from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { site } from "../data/site";
+import "../styles/global.css";
+
+interface Props {
+    /** Page name, shown before the site name in the tab. Omit on the home page. */
+    title?: string;
+    description?: string;
+    /** Set on the home page, which is its own navigation. */
+    bare?: boolean;
+    ogType?: "website" | "article";
+}
+
+const { title, description = site.description, bare = false, ogType = "website" } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
+const canonical = new URL(Astro.url.pathname.replace(/\.html$/, ""), Astro.site);
+const webmcp = import.meta.env.PUBLIC_ENABLE_WEBMCP === "true";
+---
+
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="theme-color" content="#000000" />
+        <title>{fullTitle}</title>
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="alternate" type="application/rss+xml" title={`${site.name} · Blog`} href="/rss.xml" />
+        <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
+
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content={ogType} />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:title" content={fullTitle} />
+        <meta name="twitter:description" content={description} />
+        <PageTransitions />
+    </head>
+    <body>
+        <div class="rules" aria-hidden="true"></div>
+        <a class="skip-link" href="#main">Skip to content</a>
+        {!bare && <Header />}
+        <main id="main">
+            <slot />
+        </main>
+        <Footer />
+        {
+            webmcp && (
+                <script>
+                    import { installWebMCP } from "../lib/webmcp";
+                    import { loadSnapshot } from "../lib/webmcp/snapshot";
+
+                    installWebMCP(loadSnapshot);
+                </script>
+            )
+        }
+    </body>
+</html>

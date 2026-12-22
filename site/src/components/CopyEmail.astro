@@ -1,0 +1,76 @@
+---
+import { site } from "../data/site";
+---
+
+<button class="btn copy-email" type="button" data-email={site.email} aria-label={`Copy ${site.email}`}>
+    <span class="swap">
+        <span class="mono" data-face="idle">{site.email}</span>
+        <span class="mono" data-face="done" aria-hidden="true">Copied to clipboard</span>
+    </span>
+</button>
+<span class="visually-hidden" role="status"></span>
+
+<script>
+    for (const button of document.querySelectorAll<HTMLButtonElement>(".copy-email")) {
+        let timer: number | undefined;
+        button.addEventListener("click", async () => {
+            const email = button.dataset.email ?? "";
+            try {
+                await navigator.clipboard.writeText(email);
+            } catch {
+                window.location.href = `mailto:${email}`;
+                return;
+            }
+            button.dataset.copied = "";
+            const status = button.nextElementSibling;
+            if (status) status.textContent = "Email address copied";
+            window.clearTimeout(timer);
+            timer = window.setTimeout(() => {
+                delete button.dataset.copied;
+                if (status) status.textContent = "";
+            }, 1800);
+        });
+    }
+</script>
+
+<style>
+    /* Both labels share one grid cell, so the button keeps the width of the longer one and never jumps. */
+    .swap {
+        display: inline-grid;
+    }
+
+    .swap > span {
+        grid-area: 1 / 1;
+        text-align: center;
+        transition:
+            opacity 180ms ease,
+            filter 180ms ease,
+            transform 180ms var(--ease-out);
+    }
+
+    [data-face="done"] {
+        opacity: 0;
+        filter: blur(2px);
+        transform: translateY(4px);
+        color: var(--ok);
+    }
+
+    .copy-email[data-copied] [data-face="idle"] {
+        opacity: 0;
+        filter: blur(2px);
+        transform: translateY(-4px);
+    }
+
+    .copy-email[data-copied] [data-face="done"] {
+        opacity: 1;
+        filter: none;
+        transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .swap > span {
+            transform: none !important;
+            filter: none !important;
+        }
+    }
+</style>

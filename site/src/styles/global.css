@@ -1,0 +1,518 @@
+/*
+ * jacklabbe.com
+ *
+ * Pure black, hairline rules, square corners. Every line sits in one centered box: two vertical rules bound the column
+ * for the full height of the page, and each band's rule runs only between them.
+ * Hierarchy comes from type and tone. The one accent is for links on hover, keyboard focus, and the
+ * activity chart; green only confirms a copy.
+ */
+
+:root {
+    color-scheme: dark;
+
+    --bg: #000;
+    --surface: #0a0a0a;
+    --surface-2: #131313;
+    --line: #1c1c1c;
+    --line-strong: #2c2c2c;
+    --ink: #ededed;
+    --ink-2: #b3b3b3;
+    --muted: #808080;
+    --accent: #7ea6ff;
+    --accent-wash: color-mix(in srgb, #7ea6ff 22%, transparent);
+    --ok: #6fbf73;
+
+    --font: "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    --col: 760px;
+    --pad: 40px;
+
+    /* Strong curves: ease-out for things entering or answering a press, ease-in-out for things moving on screen. */
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@media (max-width: 640px) {
+    :root {
+        --pad: 20px;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    /* No background here: html paints the page black, so the rules below (z-index -1) show through. */
+    color: var(--ink);
+    font: 400 15px/1.6 var(--font);
+    font-optical-sizing: auto;
+    font-feature-settings: "cv11", "ss03";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+/* The two vertical rules. Fixed, so they run the full height however short the page is. A real element rather than a
+   pseudo-element so page transitions can hold it still (view-transition-name: rules). */
+.rules {
+    view-transition-name: rules;
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    margin-inline: auto;
+    width: min(var(--col), 100%);
+    border-inline: 1px solid var(--line);
+}
+
+h1,
+h2,
+h3 {
+    margin: 0;
+    font-weight: 560;
+    color: var(--ink);
+    text-wrap: balance;
+}
+
+p {
+    margin: 0;
+    text-wrap: pretty;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul,
+ol {
+    margin: 0;
+    padding: 0;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+    color: inherit;
+}
+
+::selection {
+    background: var(--accent-wash);
+    color: var(--ink);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.mono {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 10;
+    padding: 8px 12px;
+    background: var(--ink);
+    color: var(--bg);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+    transform: none;
+}
+
+/* ── Bands ────────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.col {
+    position: relative;
+    width: min(var(--col), 100%);
+    margin-inline: auto;
+    padding: var(--pad);
+}
+
+/* Each band's rule runs only between the column's two rules, so every line stays inside one centered box. */
+.band > .col {
+    border-top: 1px solid var(--line);
+}
+
+/* No rule above the first band: the header, or the landing page's intro. */
+.site-header > .col,
+body:not(:has(.site-header)) main > .band:first-child > .col {
+    border-top: 0;
+}
+
+/* The last band stretches, so the footer sits on the bottom of a short page. */
+.band-fill {
+    flex: 1;
+}
+
+/* ── Page heading ─────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.page-head {
+    display: grid;
+    gap: 14px;
+    padding-top: 72px;
+    padding-bottom: 48px;
+}
+
+.page-title {
+    width: fit-content;
+    font-size: 34px;
+    line-height: 1.1;
+    letter-spacing: -0.032em;
+}
+
+.page-lede {
+    max-width: 58ch;
+    font-size: 16px;
+    color: var(--ink-2);
+}
+
+@media (max-width: 640px) {
+    .page-head {
+        padding-top: 48px;
+        padding-bottom: 36px;
+    }
+
+    .page-title {
+        font-size: 30px;
+    }
+}
+
+/* A section inside a page: a quiet label, then its content. */
+.section {
+    display: grid;
+    gap: 20px;
+}
+
+.section-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: 0;
+}
+
+/* ── Rows: a ruled list of links ──────────────────────────────────────────────────────────────────────────────── */
+
+.rows {
+    list-style: none;
+    border-top: 1px solid var(--line);
+}
+
+.rows > li {
+    border-bottom: 1px solid var(--line);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: var(--row-lead, 140px) minmax(0, 1fr) 16px;
+    align-items: baseline;
+    gap: 4px 24px;
+    padding: 16px 12px;
+    margin-inline: -12px;
+    transition: background-color 150ms ease;
+}
+
+.row-arrow {
+    align-self: center;
+    color: var(--muted);
+    transition:
+        color 150ms ease,
+        transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    a.row:hover {
+        background: var(--surface);
+    }
+
+    a.row:hover .row-arrow {
+        color: var(--ink);
+        transform: translateX(2px);
+    }
+
+    a.row[data-external]:hover .row-arrow {
+        transform: translate(2px, -2px);
+    }
+}
+
+a.row:active {
+    background: var(--surface-2);
+}
+
+@media (max-width: 640px) {
+    .row {
+        grid-template-columns: minmax(0, 1fr) 16px;
+        margin-inline: 0;
+        padding-inline: 0;
+    }
+
+    .row > :first-child {
+        grid-column: 1 / -1;
+    }
+
+    .row-arrow {
+        grid-row: 2;
+        grid-column: 2;
+    }
+}
+
+/* ── Tiles: cells divided by 1px rules ────────────────────────────────────────────────────────────────────────── */
+
+.tiles {
+    display: grid;
+    grid-template-columns: repeat(var(--tiles, 3), minmax(0, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    list-style: none;
+}
+
+.tile {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    padding: 20px 22px 22px;
+    background: var(--bg);
+}
+
+.tile-title {
+    font-size: 15px;
+    font-weight: 540;
+    letter-spacing: -0.01em;
+}
+
+.tile p {
+    color: var(--ink-2);
+    font-size: 14px;
+}
+
+@media (max-width: 640px) {
+    .tiles {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* ── Buttons ──────────────────────────────────────────────────────────────────────────────────────────────────── */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color 150ms ease,
+        border-color 150ms ease,
+        transform 140ms var(--ease-out);
+}
+
+.btn-solid {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover {
+        background: var(--surface-2);
+        border-color: #3a3a3a;
+    }
+
+    .btn-solid:hover {
+        background: #fff;
+        border-color: #fff;
+    }
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* ── Page transitions ─────────────────────────────────────────────────────────────────────────────────────────────
+ * Same-site links cross-fade with the View Transitions API. The old page lifts away quickly and the new one settles
+ * in a little slower. The link you clicked moves into place as the next page's heading, and the heading you left
+ * settles into the link back to it (PageTransitions.astro names those two pairs). Everything runs on opacity and
+ * transform only, so the compositor can draw it at the display's full rate. Browsers without support navigate
+ * normally.
+ */
+
+@view-transition {
+    navigation: auto;
+}
+
+html[data-vt] * {
+    transition: none !important;
+}
+
+::view-transition-group(root) {
+    animation: none;
+}
+
+::view-transition-old(root),
+::view-transition-old(*):only-child {
+    animation: vt-leave 150ms var(--ease-out) both;
+}
+
+::view-transition-new(root),
+::view-transition-new(*):only-child {
+    animation: vt-enter 280ms var(--ease-out) 60ms both;
+}
+
+/* The moving pairs decelerate like an iOS push, and swap their snapshots fast so two copies of a title never linger. */
+::view-transition-group(vt-dest),
+::view-transition-group(vt-src) {
+    animation-duration: 360ms;
+    animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+    transform-origin: 0 0;
+}
+
+::view-transition-old(vt-dest),
+::view-transition-old(vt-src),
+::view-transition-new(vt-dest),
+::view-transition-new(vt-src) {
+    animation-duration: 140ms;
+    animation-timing-function: linear;
+}
+
+/* A heading or link whose partner wasn't on screen moves with its page instead. */
+::view-transition-old(vt-dest):only-child,
+::view-transition-old(vt-src):only-child {
+    animation: vt-leave 150ms var(--ease-out) both;
+}
+
+::view-transition-new(vt-dest):only-child,
+::view-transition-new(vt-src):only-child {
+    animation: vt-enter 280ms var(--ease-out) 60ms both;
+}
+
+@keyframes vt-leave {
+    to {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes vt-enter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation-duration: 0s !important;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-old(*):only-child {
+        animation: vt-fade-out 150ms ease both !important;
+    }
+
+    ::view-transition-new(root),
+    ::view-transition-new(*):only-child {
+        animation: vt-fade-in 200ms ease both !important;
+    }
+
+    @keyframes vt-fade-out {
+        to {
+            opacity: 0;
+        }
+    }
+
+    @keyframes vt-fade-in {
+        from {
+            opacity: 0;
+        }
+    }
+
+    .row-arrow,
+    .btn {
+        transition-property: color, background-color, border-color;
+    }
+}
+
+/* The header and the vertical rules stay put while the page under them changes. Old and new are the same picture, so
+   the new one shows from the first frame with no cross-fade. */
+.site-header {
+    view-transition-name: site-header;
+}
+
+::view-transition-group(site-header),
+::view-transition-group(rules),
+::view-transition-new(site-header),
+::view-transition-new(rules) {
+    animation: none;
+}
+
+::view-transition-old(site-header),
+::view-transition-old(rules) {
+    display: none;
+}
+
+/* Leaving or reaching the landing page, which has no header, the header goes and comes with the page. */
+::view-transition-old(site-header):only-child {
+    display: block;
+    animation: vt-leave 150ms var(--ease-out) both;
+}
+
+::view-transition-new(site-header):only-child {
+    animation: vt-enter 280ms var(--ease-out) 60ms both;
+}

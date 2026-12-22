@@ -1,0 +1,153 @@
+---
+import PageHead from "../../components/PageHead.astro";
+import PostRows from "../../components/PostRows.astro";
+import Base from "../../layouts/Base.astro";
+import { getPostGroups } from "../../lib/posts";
+
+const { current, archived } = await getPostGroups();
+---
+
+<Base title="Blog" description="Notes and write-ups by Jack Labbe.">
+    <PageHead title="Blog" href="/blog">
+        <a class="feed mono" href="/rss.xml">RSS feed</a>
+    </PageHead>
+    <section class={archived.length > 0 ? "band" : "band band-fill"}>
+        <div class="col">
+            {current.length > 0 ? <PostRows posts={current} /> : <p class="muted">No posts yet.</p>}
+        </div>
+    </section>
+    {
+        archived.length > 0 && (
+            <section class="band band-fill" aria-label="Archive">
+                <div class="col">
+                    <details class="archive">
+                        <summary>
+                            <span class="archive-title">Archive</span>
+                            <span class="archive-note mono">
+                                
+                            </span>
+                            <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                                <path d="M6 3.5l4.5 4.5L6 12.5" fill="none" stroke="currentColor" stroke-width="1.25" />
+                            </svg>
+                        </summary>
+                        <div class="archive-body">
+                            <PostRows posts={archived} />
+                        </div>
+                    </details>
+                </div>
+            </section>
+        )
+    }
+</Base>
+
+<style>
+    .feed {
+        width: fit-content;
+        color: var(--muted);
+        transition: color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .feed:hover {
+            color: var(--ink);
+        }
+    }
+
+    /* The archive opens in place. Browsers that can animate to height: auto slide it open; others just open it. */
+    .archive {
+        interpolate-size: allow-keywords;
+    }
+
+    .archive::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition:
+            block-size 260ms var(--ease-out),
+            content-visibility 260ms allow-discrete;
+    }
+
+    .archive[open]::details-content {
+        block-size: auto;
+    }
+
+    summary {
+        display: grid;
+        grid-template-columns: 120px minmax(0, 1fr) 16px;
+        align-items: baseline;
+        gap: 4px 24px;
+        padding: 14px 12px;
+        margin-inline: -12px;
+        cursor: pointer;
+        list-style: none;
+        transition: background-color 150ms ease;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .archive-title {
+        font-size: 16px;
+        font-weight: 540;
+        letter-spacing: -0.012em;
+    }
+
+    .archive-note {
+        color: var(--muted);
+    }
+
+    .chevron {
+        align-self: center;
+        color: var(--muted);
+        transition:
+            transform 200ms var(--ease-out),
+            color 150ms ease;
+    }
+
+    .archive[open] .chevron {
+        transform: rotate(90deg);
+        color: var(--ink);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        summary:hover {
+            background: var(--surface);
+        }
+
+        summary:hover .chevron {
+            color: var(--ink);
+        }
+    }
+
+    .archive-body {
+        padding-top: 8px;
+    }
+
+    @media (max-width: 640px) {
+        summary {
+            grid-template-columns: minmax(0, 1fr) 16px;
+            margin-inline: 0;
+            padding-inline: 0;
+        }
+
+        .archive-title {
+            grid-column: 1;
+        }
+
+        .archive-note {
+            grid-row: 2;
+        }
+
+        .chevron {
+            grid-row: 1 / span 2;
+            grid-column: 2;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .archive::details-content,
+        .chevron {
+            transition: none;
+        }
+    }
+</style>

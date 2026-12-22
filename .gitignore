@@ -3,7 +3,7 @@ node_modules/
 
 # Build output
 dist/
-site/src/generated/
+site/.astro/
 
 # Pipeline output
 worker/output/
@@ -11,6 +11,7 @@ worker/output/
 # Cloudflare
 .wrangler/
 .dev.vars
+secret.txt
 
 # TypeScript
 *.tsbuildinfo
@@ -39,3 +40,9 @@ Thumbs.db
 
 .claude
 CLAUDE.md
+
+# Pipeline output (uploaded to R2, never committed)
+pipeline/output/
+
+# Jack's private notes for resume and blog work (may name clients)
+private/

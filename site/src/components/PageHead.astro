@@ -1,0 +1,17 @@
+---
+interface Props {
+    title: string;
+    /** The page's path. A link to it on the page before morphs into this heading (see PageTransitions). */
+    href?: string;
+}
+
+const { title, href } = Astro.props;
+---
+
+<section class="band">
+    <div class="col page-head">
+        <slot name="above" />
+        <h1 class="page-title" data-vt-title={href}>{title}</h1>
+        <slot />
+    </div>
+</section>

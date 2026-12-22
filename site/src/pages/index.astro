@@ -1,0 +1,142 @@
+---
+import Base from "../layouts/Base.astro";
+import { pages, site } from "../data/site";
+
+---
+
+<Base bare>
+    <section class="band intro-band">
+        <div class="col intro">
+            <img class="portrait" src="/headshot.webp" alt={site.name} width="72" height="72" />
+            <div class="who">
+                <h1>{site.name}</h1>
+                <p class="role">{site.role}</p>
+            </div>
+            <div class="bio">
+                {site.bio.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+        </div>
+    </section>
+
+    <section class="band band-fill" aria-label="Pages">
+        <div class="col">
+            <ul class="rows">
+                {
+                    pages.map((page) => (
+                        <li>
+                            <a class="row" href={page.href}>
+                                <span class="label" data-vt-link={page.href}>
+                                    {page.label}
+                                </span>
+                                <span class="desc">{page.description}</span>
+                                <svg class="row-arrow" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                                    <path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.25" />
+                                </svg>
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    </section>
+
+</Base>
+
+<style>
+    .intro {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        gap: 24px 20px;
+        padding-top: 64px;
+        padding-bottom: 36px;
+    }
+
+    .portrait {
+        width: 72px;
+        height: 72px;
+        object-fit: cover;
+        border: 1px solid var(--line-strong);
+        filter: grayscale(1) contrast(1.05);
+    }
+
+    .who {
+        display: grid;
+        gap: 2px;
+    }
+
+    h1 {
+        font-size: 34px;
+        line-height: 1.1;
+        letter-spacing: -0.034em;
+    }
+
+    .role {
+        font-size: 16px;
+        color: var(--muted);
+        letter-spacing: -0.01em;
+    }
+
+    .bio {
+        grid-column: 1 / -1;
+        display: grid;
+        gap: 14px;
+        max-width: 62ch;
+        font-size: 16px;
+        line-height: 1.65;
+        color: var(--ink-2);
+    }
+
+    .rows {
+        --row-lead: 150px;
+        border-top: 0;
+    }
+
+    .rows > li:last-child {
+        border-bottom: 0;
+    }
+
+    .col:has(> .rows) {
+        padding-block: 8px;
+    }
+
+    .label {
+        width: fit-content;
+        font-size: 16px;
+        font-weight: 540;
+        letter-spacing: -0.012em;
+    }
+
+    .desc {
+        font-size: 14.5px;
+        color: var(--muted);
+    }
+
+    .row {
+        padding-block: 15px;
+    }
+
+    @media (max-width: 640px) {
+        .intro {
+            padding-top: 40px;
+            gap: 20px 16px;
+        }
+
+        .portrait {
+            width: 60px;
+            height: 60px;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        .bio {
+            font-size: 15.5px;
+        }
+
+        .row {
+            padding-block: 14px;
+        }
+    }
+</style>

@@ -1,0 +1,317 @@
+---
+import EngagementCards from "../components/EngagementCards.astro";
+import PageHead from "../components/PageHead.astro";
+import ProjectList from "../components/ProjectList.astro";
+import { education, employer, engagements, projects, skills, summary } from "../data/resume";
+import { profiles, site } from "../data/site";
+import Base from "../layouts/Base.astro";
+import { getPosts } from "../lib/posts";
+
+// A resume entry that names a blog post must name one that exists, so a typo fails the build instead of shipping.
+const postIds = new Set((await getPosts()).map((post) => post.id));
+const subProjects = engagements.flatMap((engagement) => engagement.projects ?? []);
+for (const entry of [...engagements, ...subProjects, ...projects]) {
+    if (entry.post && !postIds.has(entry.post)) {
+        throw new Error(`resume.ts: "${entry.post}" is not a blog post (check site/src/content/blog)`);
+    }
+}
+
+const span = (start: string, end?: string) => `${start} – ${end ?? "Now"}`;
+---
+
+<Base title="Resume" description={`Resume of ${site.name}, ${site.role}.`}>
+    <PageHead title="Resume" href="/resume">
+        <p slot="above" class="print-name">{site.name}</p>
+        {summary && <p class="page-lede">{summary}</p>}
+        <div class="actions">
+            <button class="btn" type="button" data-print>Save as PDF</button>
+            <p class="contact mono">
+                {
+                    profiles.map((profile) => (
+                        <a href={profile.href}>
+                            {profile.href.startsWith("mailto:") ? site.email : profile.href.replace(/^https:\/\//, "")}
+                        </a>
+                    ))
+                }
+            </p>
+        </div>
+    </PageHead>
+
+    <section class="band">
+        <div class="col section">
+            <h2 class="section-label">Experience</h2>
+            <div class="employer">
+                <p class="employer-name">
+                    {employer.name}
+                    <span class="company">{employer.location}</span>
+                </p>
+                <ol class="titles">
+                    {
+                        employer.roles.map((role) => (
+                            <li>
+                                <span class="dates mono">{span(role.start, role.end)}</span>
+                                <span>{role.title}</span>
+                            </li>
+                        ))
+                    }
+                </ol>
+            </div>
+            <EngagementCards engagements={engagements} />
+        </div>
+    </section>
+
+    <section class="band">
+        <div class="col section">
+            <h2 class="section-label">Projects</h2>
+            <ProjectList />
+        </div>
+    </section>
+
+    <section class="band">
+        <div class="col section">
+            <h2 class="section-label">Skills</h2>
+            <dl class="tiles skills">
+                {
+                    skills.map((skill) => (
+                        <div class="tile">
+                            <dt class="muted">{skill.group}</dt>
+                            <dd>{skill.items.join(", ")}</dd>
+                        </div>
+                    ))
+                }
+            </dl>
+        </div>
+    </section>
+
+    <section class="band band-fill">
+        <div class="col section">
+            <h2 class="section-label">Education</h2>
+            <ul class="roles">
+                {
+                    education.map((item) => (
+                        <li class="role">
+                            <p class="dates mono">{item.year}</p>
+                            <div class="role-body">
+                                <h3>
+                                    {item.degree}
+                                    <span class="company">
+                                        {item.school} · {item.detail}
+                                    </span>
+                                </h3>
+                            </div>
+                        </li>
+                    ))
+                }
+            </ul>
+        </div>
+    </section>
+</Base>
+
+<script>
+    document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
+</script>
+
+<style>
+    .print-name {
+        display: none;
+    }
+
+    .actions {
+        display: flex;
+        align-items: center;
+        gap: 12px 24px;
+        flex-wrap: wrap;
+        margin-top: 8px;
+    }
+
+    .contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 18px;
+        color: var(--muted);
+    }
+
+    .contact a {
+        transition: color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+        .contact a:hover {
+            color: var(--ink);
+        }
+    }
+
+    .employer {
+        display: grid;
+        gap: 4px;
+    }
+
+    .employer-name {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 4px 12px;
+        padding-bottom: 12px;
+        font-size: 17px;
+        font-weight: 560;
+        letter-spacing: -0.015em;
+    }
+
+    .roles {
+        list-style: none;
+        display: grid;
+    }
+
+    .titles {
+        display: grid;
+        gap: 6px;
+        list-style: none;
+    }
+
+    .titles li {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 4px 24px;
+        align-items: baseline;
+        font-size: 15px;
+    }
+
+    @media (max-width: 640px) {
+        .titles li {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    .role {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 6px 24px;
+        padding-block: 20px;
+        border-top: 1px solid var(--line);
+    }
+
+    .role:first-child {
+        border-top: 0;
+        padding-top: 0;
+    }
+
+    .roles:last-child .role:last-child {
+        padding-bottom: 0;
+    }
+
+    .dates {
+        padding-top: 2px;
+        color: var(--muted);
+        white-space: nowrap;
+    }
+
+    .role-body {
+        display: grid;
+        gap: 10px;
+    }
+
+    h3 {
+        display: grid;
+        gap: 2px;
+        font-size: 16px;
+        font-weight: 540;
+        letter-spacing: -0.012em;
+    }
+
+    .company {
+        font-size: 14.5px;
+        font-weight: 400;
+        letter-spacing: 0;
+        color: var(--muted);
+    }
+
+    .skills {
+        --tiles: 2;
+        margin: 0;
+    }
+
+    .skills dd {
+        margin: 0;
+        font-size: 14.5px;
+        color: var(--ink);
+    }
+
+    .skills dt {
+        font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+        .role {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    /* Printing (Save as PDF): black on white, only the resume. */
+    @media print {
+        :global(html),
+        :global(body) {
+            background: #fff !important;
+            color: #000;
+        }
+
+        :global(.rules),
+        :global(.site-header),
+        :global(footer),
+        .actions .btn {
+            display: none !important;
+        }
+
+        .print-name {
+            display: block;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            color: #000;
+        }
+
+        :global(.band > .col) {
+            border-color: #ddd;
+        }
+
+        :global(.col) {
+            width: 100%;
+            padding: 16px 0;
+        }
+
+        :global(.page-head) {
+            padding-top: 0;
+        }
+
+        :global(.page-title),
+        .employer-name,
+        .titles,
+        h3,
+        .skills dd {
+            color: #000;
+        }
+
+        :global(.page-lede),
+        .contact,
+        .company,
+        .dates,
+        :global(.section-label),
+        .skills dt {
+            color: #333;
+        }
+
+        .tiles,
+        .tile {
+            background: #fff;
+            border-color: #ddd;
+        }
+
+        .tiles {
+            gap: 0;
+        }
+
+        .role {
+            break-inside: avoid;
+            border-color: #ddd;
+        }
+    }
+</style>
